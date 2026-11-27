@@ -104,6 +104,17 @@ UI 体验与移动端适配（统一放在 `client/ui-optimization/`）。
 | 手机 / 触控 | + 按钮键盘 guard（点击 + 不弹 IME，菜单依然一键弹出） |
 | 手机侧栏 | 删除弹窗正确置顶（`[data-shell-overlay]` z-index 80） |
 
+## 安装
+
+```sh
+npm install https://github.com/wjwalpha/dshyes/releases/download/v0.1.0/dshyes-0.1.0.tgz
+```
+
+- 或从 Release 页下载 tarball 后本地 `npm install ./dshyes-0.1.0.tgz`
+- 最新版本请见 <https://github.com/wjwalpha/dshyes/releases>
+
+---
+
 ## 使用
 
 ```sh
