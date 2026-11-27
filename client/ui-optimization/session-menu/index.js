@@ -1,1 +1,163 @@
-CQlmdW5jdGlvbiBpbml0U2Vzc2lvbk1lbnUoKSB7CgkJCXZhciBMT05HX1BSRVNTX01TID0gNTUwOwoJCQl2YXIgdGltZXIgPSBudWxsOwoJCQl2YXIgbWVudSA9IG51bGw7CgoJCQlmdW5jdGlvbiBmaW5kU2Vzc2lvbkl0ZW1zKCkgewoJCQkJcmV0dXJuIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tkYXRhLXNlc3Npb24taWRdLCBbY2xhc3MqPSJzZXNzaW9uLWl0ZW0iXSwgW2NsYXNzKj0iU2Vzc2lvbkl0ZW0iXSwgW2NsYXNzKj0ic2Vzc2lvblJvdyJdLCBbcm9sZT0ibWVudWl0ZW0iXVtjbGFzcyo9InNlc3Npb24iXScpOwoJCQl9CgkJCS8vIFRoZSBob3N0J3MgcmVhbCByb3cgaXMgW2NsYXNzKj0ic2Vzc2lvblJvdyJdIChoYXNoZWQgQ1NTIG1vZHVsZSwKCQkJLy8gZS5nLiBZRFhlQmFfc2Vzc2lvblJvdykgY2FycnlpbmcgZGF0YS1yb3cta2V5PSJzZXNzaW9uOjxpZD4iOwoJCQkvLyBbZGF0YS1zZXNzaW9uLWlkXSBhbG9uZSBpcyB0aGUgZGlzcGxheTpub25lIHN0YXIgc2xvdCBpbnNpZGUgdGhlCgkJCS8vIHJvdywgc28gY2xvc2VzdCgpIG9uIGl0IG5ldmVyIG1hdGNoZXMgYSB0b3VjaCB0YXJnZXQuCgkJCXZhciBTRVNTSU9OX0hJVCA9ICdbZGF0YS1zZXNzaW9uLWlkXSwgW2NsYXNzKj0ic2Vzc2lvbi1pdGVtIl0sIFtjbGFzcyo9IlNlc3Npb25JdGVtIl0sIFtjbGFzcyo9InNlc3Npb25Sb3ciXSc7CgkJCWZ1bmN0aW9uIHNlc3Npb25JZE9mKGl0ZW0pIHsKCQkJCXZhciBrZXkgPSBpdGVtLmdldEF0dHJpYnV0ZSgiZGF0YS1yb3cta2V5IikgfHwgIiI7CgkJCQlpZiAoa2V5LnN0YXJ0c1dpdGgoInNlc3Npb246IikpIHJldHVybiBrZXkuc2xpY2UoInNlc3Npb246Ii5sZW5ndGgpOwoJCQkJcmV0dXJuIGl0ZW0uZ2V0QXR0cmlidXRlKCJkYXRhLXNlc3Npb24taWQiKSB8fCAiIjsKCQkJfQoJCQlmdW5jdGlvbiBjcmVhdGVNZW51KHgsIHksIHNlc3Npb25JZCwgbGFiZWwpIHsKCQkJCXJlbW92ZU1lbnUoKTsKCQkJCW1lbnUgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJkaXYiKTsKCQkJCW1lbnUuc3R5bGUuY3NzVGV4dCA9ICJwb3NpdGlvbjpmaXhlZDt6LWluZGV4OjEwMDAwO21pbi13aWR0aDoxNjBweDtiYWNrZ3JvdW5kOnZhcigtLWRzdy1hbGlhcy1iZy1sYXllci0xLCMxZTFlMWUpO2JvcmRlcjoxcHggc29saWQgdmFyKC0tZHN3LWFsaWFzLWJvcmRlci1sMiwjMzMzKTtib3JkZXItcmFkaXVzOjEwcHg7cGFkZGluZzo2cHggMDtib3gtc2hhZG93OjAgOHB4IDMycHggcmdiYSgwLDAsMCwwLjQpO2ZvbnQtc2l6ZToxNHB4OyI7CgkJCQltZW51LnNldEF0dHJpYnV0ZSgiZGF0YS1kc2h5ZXMtbWVudSIsICIxIik7CgoJCQkJdmFyIGl0ZW1zID0gWwoJCQkJCXsgbGFiZWw6ICLph43lkb3lkI0iLCBhY3Rpb246ICJyZW5hbWUiIH0sCgkJCQkJeyBsYWJlbDogIuWvvOWHuiBKU09OIiwgYWN0aW9uOiAiZXhwb3J0IiB9LAoJCQkJCXsgbGFiZWw6ICLliKDpmaQiLCBhY3Rpb246ICJkZWxldGUiLCBkYW5nZXI6IHRydWUgfQoJCQkJXTsKCQkJCWl0ZW1zLmZvckVhY2goZnVuY3Rpb24gKGl0ZW0pIHsKCQkJCQl2YXIgYnRuID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiZGl2Iik7CgkJCQkJYnRuLnN0eWxlLmNzc1RleHQgPSAicGFkZGluZzoxMHB4IDE2cHg7Y3Vyc29yOnBvaW50ZXI7Y29sb3I6IiArIChpdGVtLmRhbmdlciA/ICIjZWY0NDQ0IiA6ICJ2YXIoLS1kc3ctYWxpYXMtdGV4dC1wcmltYXJ5LCNlZWUpIikgKyAiOyI7CgkJCQkJYnRuLnRleHRDb250ZW50ID0gaXRlbS5sYWJlbDsKCQkJCQlidG4uYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLCBmdW5jdGlvbiAoZSkgewoJCQkJCQllLnN0b3BQcm9wYWdhdGlvbigpOwoJCQkJCQlyZW1vdmVNZW51KCk7CgkJCQkJCWRvQWN0aW9uKGl0ZW0uYWN0aW9uLCBzZXNzaW9uSWQsIGxhYmVsKTsKCQkJCQl9KTsKCQkJCQltZW51LmFwcGVuZENoaWxkKGJ0bik7CgkJCQl9KTsKCgkJCQkvLyBQb3NpdGlvbiAoa2VlcCBvbiBzY3JlZW4pCgkJCQl2YXIgbXcgPSAxNjAsIG1oID0gaXRlbXMubGVuZ3RoICogNDIgKyAxMjsKCQkJCXZhciBweCA9IE1hdGgubWluKHgsIHdpbmRvdy5pbm5lcldpZHRoIC0gbXcgLSA4KTsKCQkJCXZhciBweSA9IE1hdGgubWluKHksIHdpbmRvdy5pbm5lckhlaWdodCAtIG1oIC0gOCk7CgkJCQltZW51LnN0eWxlLmxlZnQgPSBweCArICJweCI7CgkJCQltZW51LnN0eWxlLnRvcCA9IHB5ICsgInB4IjsKCQkJCWRvY3VtZW50LmJvZHkuYXBwZW5kQ2hpbGQobWVudSk7CgoJCQkJLy8gQ2xvc2Ugb24gdGhlIE5FWFQgZ2VzdHVyZSdzIHBvaW50ZXJkb3duIG91dHNpZGUgdGhlIG1lbnUuCgkJCQkvLyBBIGNsaWNrLWJhc2VkIGNsb3NlIGlzIGtpbGxlZCBieSB0aGUgc3ludGhldGljIGNsaWNrIHRoYXQKCQkJCS8vIGZvbGxvd3MgdG91Y2hlbmQgb2YgdGhlIGxvbmctcHJlc3MgaXRzZWxmIChtZW51IHZhbmlzaGVkIG9uCgkJCQkvLyBmaW5nZXIgbGlmdCBpbiBoZWFkbGVzcyBDRFA7IHBvaW50ZXJkb3duIG9mIGEgbmV3IGdlc3R1cmUKCQkJCS8vIGNhbm5vdCBiZSBwYXJ0IG9mIHRoZSBvcGVuaW5nIGdlc3R1cmUpLgoJCQkJc2V0VGltZW91dChmdW5jdGlvbiAoKSB7CgkJCQkJZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigicG9pbnRlcmRvd24iLCBmdW5jdGlvbiBjbG9zZShldikgewoJCQkJCQlpZiAobWVudSAmJiAhbWVudS5jb250YWlucyhldi50YXJnZXQpKSB7CgkJCQkJCQlyZW1vdmVNZW51KCk7CgkJCQkJCX0KCQkJCQkJZG9jdW1lbnQucmVtb3ZlRXZlbnRMaXN0ZW5lcigicG9pbnRlcmRvd24iLCBjbG9zZSk7CgkJCQkJfSwgeyBjYXB0dXJlOiB0cnVlIH0pOwoJCQkJfSwgMCk7CgkJCX0KCQkJZnVuY3Rpb24gcmVtb3ZlTWVudSgpIHsKCQkJCWlmIChtZW51KSB7IG1lbnUucmVtb3ZlKCk7IG1lbnUgPSBudWxsOyB9CgkJCX0KCQkJLy8gQ3VzdG9tIGNvbmZpcm1hdGlvbiBtb2RhbCDigJQgbmF0aXZlIGNvbmZpcm0oKSBnZXRzIGNvdmVyZWQgYnkgdGhlCgkJCS8vIHNpZGViYXIgb3ZlcmxheSBvbiBtb2JpbGUuIFVzZXMgei1pbmRleCAxMDAwMDAgdG8gc2l0IG9uIHRvcC4KCQkJZnVuY3Rpb24gc2hvd0NvbmZpcm0obWVzc2FnZSkgewoJCQkJcmV0dXJuIG5ldyBQcm9taXNlKGZ1bmN0aW9uIChyZXNvbHZlKSB7CgkJCQkJdmFyIG92ZXJsYXkgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJkaXYiKTsKCQkJCQlvdmVybGF5LnN0eWxlLmNzc1RleHQgPSAicG9zaXRpb246Zml4ZWQ7aW5zZXQ6MDt6LWluZGV4OjEwMDAwMDtiYWNrZ3JvdW5kOnJnYmEoMCwwLDAsMC43KTtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpjZW50ZXI7cGFkZGluZzoyMHB4OyI7CgkJCQkJdmFyIGJveCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImRpdiIpOwoJCQkJCWJveC5zdHlsZS5jc3NUZXh0ID0gImJhY2tncm91bmQ6dmFyKC0tZHN3LWFsaWFzLWJnLWxheWVyLTEsIzFlMWUxZSk7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1kc3ctYWxpYXMtYm9yZGVyLWwyLCMzMzMpO2JvcmRlci1yYWRpdXM6MTJweDtwYWRkaW5nOjIwcHg7bWF4LXdpZHRoOjMyMHB4O3dpZHRoOjEwMCU7Ym94LXNoYWRvdzowIDEycHggNDhweCByZ2JhKDAsMCwwLDAuNSk7IjsKCQkJCQl2YXIgbXNnID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiZGl2Iik7CgkJCQkJbXNnLnN0eWxlLmNzc1RleHQgPSAiY29sb3I6I2VlZTtmb250LXNpemU6MTVweDtsaW5lLWhlaWdodDoxLjU7bWFyZ2luLWJvdHRvbToxNnB4OyI7CgkJCQkJbXNnLnRleHRDb250ZW50ID0gbWVzc2FnZTsKCQkJCQl2YXIgYnRuUm93ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiZGl2Iik7CgkJCQkJYnRuUm93LnN0eWxlLmNzc1RleHQgPSAiZGlzcGxheTpmbGV4O2dhcDo4cHg7anVzdGlmeS1jb250ZW50OmZsZXgtZW5kOyI7CgkJCQkJdmFyIGNhbmNlbCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImJ1dHRvbiIpOwoJCQkJCWNhbmNlbC50ZXh0Q29udGVudCA9ICLlj5bmtogiOwoJCQkJCWNhbmNlbC5zdHlsZS5jc3NUZXh0ID0gInBhZGRpbmc6OHB4IDE2cHg7Ym9yZGVyLXJhZGl1czo4cHg7Ym9yZGVyOjFweCBzb2xpZCAjNDQ0O2JhY2tncm91bmQ6dHJhbnNwYXJlbnQ7Y29sb3I6I2NjYztmb250LXNpemU6MTRweDtjdXJzb3I6cG9pbnRlcjsiOwoJCQkJCWNhbmNlbC5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0aW9uICgpIHsgb3ZlcmxheS5yZW1vdmUoKTsgcmVzb2x2ZShmYWxzZSk7IH0pOwoJCQkJCXZhciBjb25maXJtQnRuID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYnV0dG9uIik7CgkJCQkJY29uZmlybUJ0bi50ZXh0Q29udGVudCA9ICLliKDpmaQiOwoJCQkJCWNvbmZpcm1CdG4uc3R5bGUuY3NzVGV4dCA9ICJwYWRkaW5nOjhweCAxNnB4O2JvcmRlci1yYWRpdXM6OHB4O2JvcmRlcjpub25lO2JhY2tncm91bmQ6I2VmNDQ0NDtjb2xvcjojZmZmO2ZvbnQtc2l6ZToxNHB4O2ZvbnQtd2VpZ2h0OjYwMDtjdXJzb3I6cG9pbnRlcjsiOwoJCQkJCWNvbmZpcm1CdG4uYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLCBmdW5jdGlvbiAoKSB7IG92ZXJsYXkucmVtb3ZlKCk7IHJlc29sdmUodHJ1ZSk7IH0pOwoJCQkJCWJ0blJvdy5hcHBlbmRDaGlsZChjYW5jZWwpOwoJCQkJCWJ0blJvdy5hcHBlbmRDaGlsZChjb25maXJtQnRuKTsKCQkJCQlib3guYXBwZW5kQ2hpbGQobXNnKTsKCQkJCQlib3guYXBwZW5kQ2hpbGQoYnRuUm93KTsKCQkJCQlvdmVybGF5LmFwcGVuZENoaWxkKGJveCk7CgkJCQkJb3ZlcmxheS5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0aW9uIChlKSB7CgkJCQkJCWlmIChlLnRhcmdldCA9PT0gb3ZlcmxheSkgeyBvdmVybGF5LnJlbW92ZSgpOyByZXNvbHZlKGZhbHNlKTsgfQoJCQkJCX0pOwoJCQkJCWRvY3VtZW50LmJvZHkuYXBwZW5kQ2hpbGQob3ZlcmxheSk7CgkJCQl9KTsKCQkJfQoJCQlhc3luYyBmdW5jdGlvbiBkb0FjdGlvbihhY3Rpb24sIHNlc3Npb25JZCwgbGFiZWwpIHsKCQkJCWlmIChhY3Rpb24gPT09ICJyZW5hbWUiKSB7CgkJCQkJdmFyIG5hbWUgPSBwcm9tcHQoIumHjeWRveWQjeS8muivnToiLCBsYWJlbCB8fCAiIik7CgkJCQkJaWYgKG5hbWUgJiYgbmFtZS50cmltKCkpIHsKCQkJCQkJYXdhaXQgZmV0Y2goIi9kc2h5ZXMvYXBpL3Nlc3Npb24vcmVuYW1lIiwgewoJCQkJCQkJbWV0aG9kOiAiUE9TVCIsCgkJCQkJCQloZWFkZXJzOiB7ICJDb250ZW50LVR5cGUiOiAiYXBwbGljYXRpb24vanNvbiIgfSwKCQkJCQkJCWJvZHk6IEpTT04uc3RyaW5naWZ5KHsgc2Vzc2lvbklkOiBzZXNzaW9uSWQsIG5hbWU6IG5hbWUudHJpbSgpIH0pCgkJCQkJCX0pOwoJCQkJCX0KCQkJCX0gZWxzZSBpZiAoYWN0aW9uID09PSAiZXhwb3J0IikgewoJCQkJCXZhciByZXNwID0gYXdhaXQgZmV0Y2goIi9kc2h5ZXMvYXBpL3Nlc3Npb24vZXhwb3J0P3Nlc3Npb25JZD0iICsgZW5jb2RlVVJJQ29tcG9uZW50KHNlc3Npb25JZCkpOwoJCQkJCWlmIChyZXNwLm9rKSB7CgkJCQkJCXZhciBibG9iID0gYXdhaXQgcmVzcC5ibG9iKCk7CgkJCQkJCXZhciBhID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiYSIpOwoJCQkJCQlhLmhyZWYgPSBVUkwuY3JlYXRlT2JqZWN0VVJMKGJsb2IpOwoJCQkJCQlhLmRvd25sb2FkID0gKGxhYmVsIHx8ICJzZXNzaW9uIikgKyAiLmpzb24iOwoJCQkJCQlhLmNsaWNrKCk7CgkJCQkJCXNldFRpbWVvdXQoZnVuY3Rpb24gKCkgeyBVUkwucmV2b2tlT2JqZWN0VVJMKGEuaHJlZik7IH0sIDUwMDApOwoJCQkJCX0KCQkJCX0gZWxzZSBpZiAoYWN0aW9uID09PSAiZGVsZXRlIikgewoJCQkJCXZhciBvayA9IGF3YWl0IHNob3dDb25maXJtKCLnoa7lrprliKDpmaTkvJror53jgIwiICsgKGxhYmVsIHx8ICIiKSArICLjgI3vvJ8iKTsKCQkJCQlpZiAoIW9rKSByZXR1cm47CgkJCQkJYXdhaXQgZmV0Y2goIi9kc2h5ZXMvYXBpL3Nlc3Npb24vZGVsZXRlIiwgewoJCQkJCQltZXRob2Q6ICJQT1NUIiwKCQkJCQkJaGVhZGVyczogeyAiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb24iIH0sCgkJCQkJCWJvZHk6IEpTT04uc3RyaW5naWZ5KHsgc2Vzc2lvbklkOiBzZXNzaW9uSWQgfSkKCQkJCQl9KTsKCQkJCX0KCQkJfQoKCQkJLy8gTG9uZy1wcmVzcyBkZXRlY3Rpb24gb24gc2Vzc2lvbiBpdGVtcwoJCQl2YXIgZG93blggPSAwLCBkb3duWSA9IDA7CgkJCWZ1bmN0aW9uIG9uUG9pbnRlckRvd24oZSkgewoJCQkJaWYgKGUucG9pbnRlclR5cGUgIT09ICJ0b3VjaCIpIHJldHVybjsKCQkJCXZhciBpdGVtID0gZS50YXJnZXQuY2xvc2VzdChTRVNTSU9OX0hJVCk7CgkJCQlpZiAoIWl0ZW0pIHJldHVybjsKCQkJCXZhciB4ID0gZS5jbGllbnRYLCB5ID0gZS5jbGllbnRZOwoJCQkJZG93blggPSB4OyBkb3duWSA9IHk7CgkJCQl2YXIgc2Vzc2lvbklkID0gc2Vzc2lvbklkT2YoaXRlbSk7CgkJCQl2YXIgbGFiZWwgPSBpdGVtLnRleHRDb250ZW50Py50cmltKCk/LnNsaWNlKDAsIDQwKSB8fCAiIjsKCQkJCXRpbWVyID0gc2V0VGltZW91dChmdW5jdGlvbiAoKSB7CgkJCQkJdGltZXIgPSBudWxsOwoJCQkJCW5hdmlnYXRvci52aWJyYXRlPy4oMTApOwoJCQkJCWNyZWF0ZU1lbnUoeCwgeSwgc2Vzc2lvbklkLCBsYWJlbCk7CgkJCQl9LCBMT05HX1BSRVNTX01TKTsKCQkJfQoJCQlmdW5jdGlvbiBvblBvaW50ZXJNb3ZlKGUpIHsKCQkJCWlmICghdGltZXIpIHJldHVybjsKCQkJCS8vIEFib3J0IHRoZSBsb25nLXByZXNzIG9uY2UgdGhlIGZpbmdlciB0cmF2ZWxzOiB0aGUgb2xkIGNoZWNrCgkJCQkvLyByZWFkIGEgZGF0YXNldC5fc3ggdGhhdCB3YXMgbmV2ZXIgd3JpdHRlbiwgc28gaXQgYWx3YXlzCgkJCQkvLyBjb21wYXJlZCAwIGFuZCBzY3JvbGxpbmcgbmV2ZXIgY2FuY2VsbGVkIHRoZSBtZW51LgoJCQkJaWYgKE1hdGguYWJzKGUuY2xpZW50WCAtIGRvd25YKSA+IDEwIHx8IE1hdGguYWJzKGUuY2xpZW50WSAtIGRvd25ZKSA+IDEwKSB7CgkJCQkJY2xlYXJUaW1lb3V0KHRpbWVyKTsgdGltZXIgPSBudWxsOwoJCQkJfQoJCQl9CgkJCWZ1bmN0aW9uIG9uUG9pbnRlclVwKCkgewoJCQkJaWYgKHRpbWVyKSB7IGNsZWFyVGltZW91dCh0aW1lcik7IHRpbWVyID0gbnVsbDsgfQoJCQl9CgkJCWRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoInBvaW50ZXJkb3duIiwgb25Qb2ludGVyRG93biwgeyBwYXNzaXZlOiB0cnVlIH0pOwoJCQlkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCJwb2ludGVybW92ZSIsIG9uUG9pbnRlck1vdmUsIHsgcGFzc2l2ZTogdHJ1ZSB9KTsKCQkJZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigicG9pbnRlcnVwIiwgb25Qb2ludGVyVXAsIHsgcGFzc2l2ZTogdHJ1ZSB9KTsKCQkJZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigicG9pbnRlcmNhbmNlbCIsIG9uUG9pbnRlclVwLCB7IHBhc3NpdmU6IHRydWUgfSk7CgkJfQoK
+		function initSessionMenu() {
+			var LONG_PRESS_MS = 550;
+			var timer = null;
+			var menu = null;
+
+			function findSessionItems() {
+				return document.querySelectorAll('[data-session-id], [class*="session-item"], [class*="SessionItem"], [class*="sessionRow"], [role="menuitem"][class*="session"]');
+			}
+			// The host's real row is [class*="sessionRow"] (hashed CSS module,
+			// e.g. YDXeBa_sessionRow) carrying data-row-key="session:<id>";
+			// [data-session-id] alone is the display:none star slot inside the
+			// row, so closest() on it never matches a touch target.
+			var SESSION_HIT = '[data-session-id], [class*="session-item"], [class*="SessionItem"], [class*="sessionRow"]';
+			function sessionIdOf(item) {
+				var key = item.getAttribute("data-row-key") || "";
+				if (key.startsWith("session:")) return key.slice("session:".length);
+				return item.getAttribute("data-session-id") || "";
+			}
+			function createMenu(x, y, sessionId, label) {
+				removeMenu();
+				menu = document.createElement("div");
+				menu.style.cssText = "position:fixed;z-index:10000;min-width:160px;background:var(--dsw-alias-bg-layer-1,#1e1e1e);border:1px solid var(--dsw-alias-border-l2,#333);border-radius:10px;padding:6px 0;box-shadow:0 8px 32px rgba(0,0,0,0.4);font-size:14px;";
+				menu.setAttribute("data-dshyes-menu", "1");
+
+				var items = [
+					{ label: "重命名", action: "rename" },
+					{ label: "导出 JSON", action: "export" },
+					{ label: "删除", action: "delete", danger: true }
+				];
+				items.forEach(function (item) {
+					var btn = document.createElement("div");
+					btn.style.cssText = "padding:10px 16px;cursor:pointer;color:" + (item.danger ? "#ef4444" : "var(--dsw-alias-text-primary,#eee)") + ";";
+					btn.textContent = item.label;
+					btn.addEventListener("click", function (e) {
+						e.stopPropagation();
+						removeMenu();
+						doAction(item.action, sessionId, label);
+					});
+					menu.appendChild(btn);
+				});
+
+				// Position (keep on screen)
+				var mw = 160, mh = items.length * 42 + 12;
+				var px = Math.min(x, window.innerWidth - mw - 8);
+				var py = Math.min(y, window.innerHeight - mh - 8);
+				menu.style.left = px + "px";
+				menu.style.top = py + "px";
+				document.body.appendChild(menu);
+
+				// Close on the NEXT gesture's pointerdown outside the menu.
+				// A click-based close is killed by the synthetic click that
+				// follows touchend of the long-press itself (menu vanished on
+				// finger lift in headless CDP; pointerdown of a new gesture
+				// cannot be part of the opening gesture).
+				setTimeout(function () {
+					document.addEventListener("pointerdown", function close(ev) {
+						if (menu && !menu.contains(ev.target)) {
+							removeMenu();
+						}
+						document.removeEventListener("pointerdown", close);
+					}, { capture: true });
+				}, 0);
+			}
+			function removeMenu() {
+				if (menu) { menu.remove(); menu = null; }
+			}
+			// Custom confirmation modal — native confirm() gets covered by the
+			// sidebar overlay on mobile. Uses z-index 100000 to sit on top.
+			function showConfirm(message) {
+				return new Promise(function (resolve) {
+					var overlay = document.createElement("div");
+					overlay.style.cssText = "position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;padding:20px;";
+					var box = document.createElement("div");
+					box.style.cssText = "background:var(--dsw-alias-bg-layer-1,#1e1e1e);border:1px solid var(--dsw-alias-border-l2,#333);border-radius:12px;padding:20px;max-width:320px;width:100%;box-shadow:0 12px 48px rgba(0,0,0,0.5);";
+					var msg = document.createElement("div");
+					msg.style.cssText = "color:#eee;font-size:15px;line-height:1.5;margin-bottom:16px;";
+					msg.textContent = message;
+					var btnRow = document.createElement("div");
+					btnRow.style.cssText = "display:flex;gap:8px;justify-content:flex-end;";
+					var cancel = document.createElement("button");
+					cancel.textContent = "取消";
+					cancel.style.cssText = "padding:8px 16px;border-radius:8px;border:1px solid #444;background:transparent;color:#ccc;font-size:14px;cursor:pointer;";
+					cancel.addEventListener("click", function () { overlay.remove(); resolve(false); });
+					var confirmBtn = document.createElement("button");
+					confirmBtn.textContent = "删除";
+					confirmBtn.style.cssText = "padding:8px 16px;border-radius:8px;border:none;background:#ef4444;color:#fff;font-size:14px;font-weight:600;cursor:pointer;";
+					confirmBtn.addEventListener("click", function () { overlay.remove(); resolve(true); });
+					btnRow.appendChild(cancel);
+					btnRow.appendChild(confirmBtn);
+					box.appendChild(msg);
+					box.appendChild(btnRow);
+					overlay.appendChild(box);
+					overlay.addEventListener("click", function (e) {
+						if (e.target === overlay) { overlay.remove(); resolve(false); }
+					});
+					document.body.appendChild(overlay);
+				});
+			}
+			async function doAction(action, sessionId, label) {
+				if (action === "rename") {
+					var name = prompt("重命名会话:", label || "");
+					if (name && name.trim()) {
+						await fetch("/dshyes/api/session/rename", {
+							method: "POST",
+							headers: { "Content-Type": "application/json" },
+							body: JSON.stringify({ sessionId: sessionId, name: name.trim() })
+						});
+					}
+				} else if (action === "export") {
+					var resp = await fetch("/dshyes/api/session/export?sessionId=" + encodeURIComponent(sessionId));
+					if (resp.ok) {
+						var blob = await resp.blob();
+						var a = document.createElement("a");
+						a.href = URL.createObjectURL(blob);
+						a.download = (label || "session") + ".json";
+						a.click();
+						setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+					}
+				} else if (action === "delete") {
+					var ok = await showConfirm("确定删除会话「" + (label || "") + "」？");
+					if (!ok) return;
+					await fetch("/dshyes/api/session/delete", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({ sessionId: sessionId })
+					});
+				}
+			}
+
+			// Long-press detection on session items
+			var downX = 0, downY = 0;
+			function onPointerDown(e) {
+				if (e.pointerType !== "touch") return;
+				var item = e.target.closest(SESSION_HIT);
+				if (!item) return;
+				var x = e.clientX, y = e.clientY;
+				downX = x; downY = y;
+				var sessionId = sessionIdOf(item);
+				var label = item.textContent?.trim()?.slice(0, 40) || "";
+				timer = setTimeout(function () {
+					timer = null;
+					navigator.vibrate?.(10);
+					createMenu(x, y, sessionId, label);
+				}, LONG_PRESS_MS);
+			}
+			function onPointerMove(e) {
+				if (!timer) return;
+				// Abort the long-press once the finger travels: the old check
+				// read a dataset._sx that was never written, so it always
+				// compared 0 and scrolling never cancelled the menu.
+				if (Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10) {
+					clearTimeout(timer); timer = null;
+				}
+			}
+			function onPointerUp() {
+				if (timer) { clearTimeout(timer); timer = null; }
+			}
+			document.addEventListener("pointerdown", onPointerDown, { passive: true });
+			document.addEventListener("pointermove", onPointerMove, { passive: true });
+			document.addEventListener("pointerup", onPointerUp, { passive: true });
+			document.addEventListener("pointercancel", onPointerUp, { passive: true });
+		}
+

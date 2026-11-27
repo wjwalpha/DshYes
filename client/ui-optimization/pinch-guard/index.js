@@ -1,1 +1,31 @@
-CQlmdW5jdGlvbiBpbml0UGluY2hHdWFyZCgpIHsKCQkJaWYgKHR5cGVvZiBuYXZpZ2F0b3IgPT09ICJ1bmRlZmluZWQiIHx8ICEobmF2aWdhdG9yLm1heFRvdWNoUG9pbnRzID4gMCkpIHJldHVybjsKCQkJLy8gUGFnZSBwaW5jaC16b29tIGlzIGRpc2FibGVkIGJ5IGRlc2lnbiAoMjAyNi0xMS0yMiwgc2luZ2xlIGNvaGVyZW50CgkJCS8vIG1lY2hhbmlzbSDigJQgdGhlIG9sZCBndWFyZCBmb3VnaHQgdmlld3BvcnRNZXRhIGFuZCB0aGUgbGlnaHRib3gpOgoJCQkvLyAgLSBpbml0Vmlld3BvcnRNZXRhIGVuZm9yY2VzIG1heGltdW0tc2NhbGU9MS91c2VyLXNjYWxhYmxlPW5vCgkJCS8vICAgIChBbmRyb2lkIENocm9tZSBob25vcnMgaXQ7IGlPUyBTYWZhcmkgMTArIGlnbm9yZXMgaXQpOwoJCQkvLyAgLSB0b3VjaC1hY3Rpb24gd2l0aG91dCB0aGUgcGluY2gtem9vbSBrZXl3b3JkIGRpc2FibGVzIGJyb3dzZXIKCQkJLy8gICAgcGluY2ggcGVyIHNwZWMuIE5PICFpbXBvcnRhbnQgaGVyZTogdGhlIGxpZ2h0Ym94IGltZydzIGlubGluZQoJCQkvLyAgICB0b3VjaC1hY3Rpb246bm9uZSBtdXN0IHdpbiBzbyBpdHMgb3duIEpTIHBpbmNoLXpvb20ga2VlcHMKCQkJLy8gICAgd29ya2luZyAodGhlIG9sZCBgKnvigKYhaW1wb3J0YW50fWAgY3J1c2hlZCBpdCk7CgkJCS8vICAtIGdlc3R1cmVzdGFydCArIG11bHRpLXRvdWNoIHRvdWNobW92ZSBwcmV2ZW50RGVmYXVsdCBhcmUgdGhlCgkJCS8vICAgIGlPUyBzYWZldHkgbmV0IGZvciBlbGVtZW50cyB3aG9zZSB0b3VjaC1hY3Rpb24gc2xpcHBlZCB0aHJvdWdoLgoJCQkvLyBpT1MgT1MtbGV2ZWwgQWNjZXNzaWJpbGl0eSBab29tIChzeXN0ZW0gbWFnbmlmaWVyKSBpcyB1bmFmZmVjdGVkLgoJCQl2YXIgcyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInN0eWxlIik7CgkJCXMuc2V0QXR0cmlidXRlKCJkYXRhLWRzaHllcyIsICJwaW5jaC1ndWFyZCIpOwoJCQlzLnRleHRDb250ZW50ID0gIip7dG91Y2gtYWN0aW9uOnBhbi14IHBhbi15O30iICsKCQkJCSJbZGF0YS1kb2Nra2l0LWRvY2stc2NyaW1de2Rpc3BsYXk6bm9uZSAhaW1wb3J0YW50O30iOwoJCQkoZnVuY3Rpb24gbW91bnQoKSB7CgkJCQl2YXIgaCA9IGRvY3VtZW50LmhlYWQ7CgkJCQlpZiAoaCkgaC5pbnNlcnRCZWZvcmUocywgaC5maXJzdENoaWxkKTsKCQkJCWVsc2Ugc2V0VGltZW91dChtb3VudCwgMTAwKTsKCQkJfSkoKTsKCQkJZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigiZ2VzdHVyZXN0YXJ0IiwgZnVuY3Rpb24gKGUpIHsKCQkJCWlmIChlLmNhbmNlbGFibGUpIGUucHJldmVudERlZmF1bHQoKTsKCQkJfSwgeyBwYXNzaXZlOiBmYWxzZSB9KTsKCQkJZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigidG91Y2htb3ZlIiwgZnVuY3Rpb24gKGUpIHsKCQkJCWlmIChlLnRvdWNoZXMgJiYgZS50b3VjaGVzLmxlbmd0aCA+IDEgJiYgZS5jYW5jZWxhYmxlKSBlLnByZXZlbnREZWZhdWx0KCk7CgkJCX0sIHsgcGFzc2l2ZTogZmFsc2UgfSk7CgkJfQoKCQkvLyDilIDilIAgZHNoeWVzIG1vZGVsLWVkaXRvcjogZW5oYW5jZSBuYXRpdmUgcHJvdmlkZXIgZWRpdG9yIOKUgOKUgAo=
+		function initPinchGuard() {
+			if (typeof navigator === "undefined" || !(navigator.maxTouchPoints > 0)) return;
+			// Page pinch-zoom is disabled by design (2026-11-22, single coherent
+			// mechanism — the old guard fought viewportMeta and the lightbox):
+			//  - initViewportMeta enforces maximum-scale=1/user-scalable=no
+			//    (Android Chrome honors it; iOS Safari 10+ ignores it);
+			//  - touch-action without the pinch-zoom keyword disables browser
+			//    pinch per spec. NO !important here: the lightbox img's inline
+			//    touch-action:none must win so its own JS pinch-zoom keeps
+			//    working (the old `*{…!important}` crushed it);
+			//  - gesturestart + multi-touch touchmove preventDefault are the
+			//    iOS safety net for elements whose touch-action slipped through.
+			// iOS OS-level Accessibility Zoom (system magnifier) is unaffected.
+			var s = document.createElement("style");
+			s.setAttribute("data-dshyes", "pinch-guard");
+			s.textContent = "*{touch-action:pan-x pan-y;}" +
+				"[data-dockkit-dock-scrim]{display:none !important;}";
+			(function mount() {
+				var h = document.head;
+				if (h) h.insertBefore(s, h.firstChild);
+				else setTimeout(mount, 100);
+			})();
+			document.addEventListener("gesturestart", function (e) {
+				if (e.cancelable) e.preventDefault();
+			}, { passive: false });
+			document.addEventListener("touchmove", function (e) {
+				if (e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault();
+			}, { passive: false });
+		}
+
+		// ── dshyes model-editor: enhance native provider editor ──

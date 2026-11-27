@@ -1,1 +1,188 @@
-CQkvLyBkc2h5ZXMgdm9pY2UtbWljIGNvbXBvc2VyIGJ1dHRvbiAoU0RLLCByZXBsYWNlcyB0YXBJbmRleCBsaWIvdm9pY2UtdWkuanMpCgkJdmFyIERTSFlFU19NSU1FX0NBTkRJREFURVMgPSBbImF1ZGlvL3dlYm07Y29kZWNzPW9wdXMiLCAiYXVkaW8vd2VibSIsICJhdWRpby9tcDQiLCAiYXVkaW8vb2dnIl07CgkJZnVuY3Rpb24gZHNoeWVzUGlja01pbWUoKSB7CgkJCWZvciAodmFyIGkgPSAwOyBpIDwgRFNIWUVTX01JTUVfQ0FORElEQVRFUy5sZW5ndGg7IGkrKykgewoJCQkJaWYgKHdpbmRvdy5NZWRpYVJlY29yZGVyICYmIE1lZGlhUmVjb3JkZXIuaXNUeXBlU3VwcG9ydGVkKERTSFlFU19NSU1FX0NBTkRJREFURVNbaV0pKSByZXR1cm4gRFNIWUVTX01JTUVfQ0FORElEQVRFU1tpXTsKCQkJfQoJCQlyZXR1cm4gIiI7CgkJfQoJCWZ1bmN0aW9uIGRzaHllc0Jsb2JUb0I2NChibG9iKSB7CgkJCXJldHVybiBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzLCByZWopIHsKCQkJCXZhciByID0gbmV3IEZpbGVSZWFkZXIoKTsKCQkJCXIub25sb2FkID0gZnVuY3Rpb24gKCkgeyByZXMoU3RyaW5nKHIucmVzdWx0KS5zcGxpdCgiLCIpWzFdKTsgfTsKCQkJCXIub25lcnJvciA9IGZ1bmN0aW9uIChlKSB7IHJlaihlKTsgfTsKCQkJCXIucmVhZEFzRGF0YVVSTChibG9iKTsKCQkJfSk7CgkJfQoJCS8vIFZvaWNlTWljQnV0dG9uOiByZWdpc3RlcmVkIHZpYSBjdHguc2xvdHMgdG8gY29udmVyc2F0aW9uLmlucHV0LmFjdGl2aXR5LgoJCS8vIFRoZSBzbG90IHN5c3RlbSBoYW5kbGVzIG1vdW50L3VubW91bnQsIHNlc3Npb24gc3dpdGNoaW5nLCBhbmQgcG9zaXRpb25pbmcuCgkJZnVuY3Rpb24gVm9pY2VNaWNCdXR0b24ocHJvcHMpIHsKCQkJdmFyIHN0ID0gUmVhY3QudXNlU3RhdGUoImlkbGUiKTsKCQkJdmFyIHN0YXR1cyA9IHN0WzBdOwoJCQl2YXIgc2V0U3RhdHVzID0gc3RbMV07CgkJCXZhciBob3YgPSBSZWFjdC51c2VTdGF0ZShmYWxzZSk7CgkJCXZhciBob3ZlcmVkID0gaG92WzBdOwoJCQl2YXIgc2V0SG92ZXJlZCA9IGhvdlsxXTsKCQkJdmFyIG1zZyA9IFJlYWN0LnVzZVN0YXRlKCIiKTsKCQkJdmFyIG1lc3NhZ2UgPSBtc2dbMF07CgkJCXZhciBzZXRNZXNzYWdlID0gbXNnWzFdOwoJCQl2YXIgcmVjUmVmID0gUmVhY3QudXNlUmVmKG51bGwpOwoJCQl2YXIgc3RyZWFtUmVmID0gUmVhY3QudXNlUmVmKG51bGwpOwoJCQl2YXIgY2ZnUmVmID0gUmVhY3QudXNlUmVmKG51bGwpOwoJCQl2YXIgY2ZnVGltZVJlZiA9IFJlYWN0LnVzZVJlZigwKTsKCgkJCWZ1bmN0aW9uIHNldFBsYWNlaG9sZGVyKHRleHQpIHsKCQkJCXRyeSB7CgkJCQkJdmFyIHBoID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcigiW2RhdGEtY29tcG9zZXItcGxhY2Vob2xkZXJdIik7CgkJCQkJaWYgKHBoKSBwaC50ZXh0Q29udGVudCA9IHRleHQ7CgkJCQl9IGNhdGNoIChlKSB7fQoJCQl9CgkJCWZ1bmN0aW9uIGluc2VydFRleHQodGV4dCkgewoJCQkJdHJ5IHsKCQkJCQl2YXIgZWQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCdbY29udGVudGVkaXRhYmxlPSJ0cnVlIl0nKTsKCQkJCQlpZiAoZWQpIHsKCQkJCQkJZWQuZm9jdXMoKTsKCQkJCQkJdmFyIHJhbmdlID0gZG9jdW1lbnQuY3JlYXRlUmFuZ2UoKTsKCQkJCQkJcmFuZ2Uuc2VsZWN0Tm9kZUNvbnRlbnRzKGVkKTsKCQkJCQkJcmFuZ2UuY29sbGFwc2UoZmFsc2UpOwoJCQkJCQl2YXIgc2VsID0gd2luZG93LmdldFNlbGVjdGlvbigpOwoJCQkJCQlzZWwucmVtb3ZlQWxsUmFuZ2VzKCk7CgkJCQkJCXNlbC5hZGRSYW5nZShyYW5nZSk7CgkJCQkJCWRvY3VtZW50LmV4ZWNDb21tYW5kKCJpbnNlcnRUZXh0IiwgZmFsc2UsIHRleHQpOwoJCQkJCX0KCQkJCX0gY2F0Y2ggKGUpIHt9CgkJCQlzZXRQbGFjZWhvbGRlcigiIik7CgkJCX0KCQkJYXN5bmMgZnVuY3Rpb24gbG9hZENmZygpIHsKCQkJCXZhciBub3cgPSBEYXRlLm5vdygpOwoJCQkJaWYgKGNmZ1JlZi5jdXJyZW50ICYmIG5vdyAtIGNmZ1RpbWVSZWYuY3VycmVudCA8IDUwMDApIHJldHVybiBjZmdSZWYuY3VycmVudDsKCQkJCXRyeSB7CgkJCQkJdmFyIHIgPSBhd2FpdCBmZXRjaCgiL2RzaHllcy9hcGkvYXNyLXNldHRpbmdzIik7CgkJCQkJdmFyIGNmZyA9IGF3YWl0IHIuanNvbigpOwoJCQkJCWNmZ1JlZi5jdXJyZW50ID0gY2ZnOwoJCQkJCWNmZ1RpbWVSZWYuY3VycmVudCA9IG5vdzsKCQkJCQlyZXR1cm4gY2ZnOwoJCQkJfSBjYXRjaCAoZSkgeyByZXR1cm4gY2ZnUmVmLmN1cnJlbnQ7IH0KCQkJfQoJCQlhc3luYyBmdW5jdGlvbiBzdGFydFJlYygpIHsKCQkJCXZhciBjZmcgPSBhd2FpdCBsb2FkQ2ZnKCk7CgkJCQlpZiAoIWNmZyB8fCAhY2ZnLnVybCB8fCAhY2ZnLm1vZGVsKSB7CgkJCQkJc2V0U3RhdHVzKCJlcnJvciIpOyBzZXRNZXNzYWdlKCLmnKrphY3nva7mqKHlnosiKTsKCQkJCQlyZXR1cm47CgkJCQl9CgkJCQl0cnkgewoJCQkJCXZhciBzdHJlYW0gPSBhd2FpdCBuYXZpZ2F0b3IubWVkaWFEZXZpY2VzLmdldFVzZXJNZWRpYSh7IGF1ZGlvOiB0cnVlIH0pOwoJCQkJCXN0cmVhbVJlZi5jdXJyZW50ID0gc3RyZWFtOwoJCQkJCXZhciBtaW1lID0gZHNoeWVzUGlja01pbWUoKTsKCQkJCQl2YXIgcmVjID0gbmV3IE1lZGlhUmVjb3JkZXIoc3RyZWFtLCBtaW1lID8geyBtaW1lVHlwZTogbWltZSB9IDogdW5kZWZpbmVkKTsKCQkJCQl2YXIgY2h1bmtzID0gW107CgkJCQkJcmVjLm9uZGF0YWF2YWlsYWJsZSA9IGZ1bmN0aW9uIChlKSB7IGlmIChlLmRhdGEgJiYgZS5kYXRhLnNpemUgPiAwKSBjaHVua3MucHVzaChlLmRhdGEpOyB9OwoJCQkJCXJlYy5vbnN0b3AgPSBhc3luYyBmdW5jdGlvbiAoKSB7CgkJCQkJCXZhciBibG9iID0gbmV3IEJsb2IoY2h1bmtzLCB7IHR5cGU6IG1pbWUgfHwgImF1ZGlvL3dlYm0iIH0pOwoJCQkJCQlzdHJlYW0uZ2V0VHJhY2tzKCkuZm9yRWFjaChmdW5jdGlvbiAodCkgeyB0LnN0b3AoKTsgfSk7CgkJCQkJCXN0cmVhbVJlZi5jdXJyZW50ID0gbnVsbDsKCQkJCQkJYXdhaXQgdHJhbnNjcmliZShibG9iLCBjZmcpOwoJCQkJCX07CgkJCQkJcmVjLnN0YXJ0KCk7CgkJCQkJcmVjUmVmLmN1cnJlbnQgPSByZWM7CgkJCQkJc2V0U3RhdHVzKCJyZWNvcmRpbmciKTsKCQkJCQlzZXRQbGFjZWhvbGRlcigi6K+t6Z+z6K+G5Yir5LitLi4uIik7CgkJCQl9IGNhdGNoIChlKSB7CgkJCQkJc2V0U3RhdHVzKCJlcnJvciIpOwoJCQkJCXNldE1lc3NhZ2UoIuaXoOazleiuv+mXrum6puWFi+mjjjogIiArIChlICYmIGUubWVzc2FnZSB8fCBlKSk7CgkJCQl9CgkJCX0KCQkJZnVuY3Rpb24gc3RvcFJlYygpIHsKCQkJCXNldFN0YXR1cygicHJvY2Vzc2luZyIpOwoJCQkJaWYgKHJlY1JlZi5jdXJyZW50KSB7IHRyeSB7IHJlY1JlZi5jdXJyZW50LnN0b3AoKTsgfSBjYXRjaCAoZSkge30gfQoJCQl9CgkJCWFzeW5jIGZ1bmN0aW9uIHRyYW5zY3JpYmUoYmxvYiwgY2ZnKSB7CgkJCQl0cnkgewoJCQkJCXZhciBiNjQgPSBhd2FpdCBkc2h5ZXNCbG9iVG9CNjQoYmxvYik7CgkJCQkJdmFyIHIgPSBhd2FpdCBmZXRjaCgiL2RzaHllcy9hcGkvYXNyIiwgewoJCQkJCQltZXRob2Q6ICJQT1NUIiwKCQkJCQkJaGVhZGVyczogeyAiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb24iIH0sCgkJCQkJCWJvZHk6IEpTT04uc3RyaW5naWZ5KHsgYXVkaW86IGI2NCwgdXJsOiBjZmcudXJsLCBtb2RlbDogY2ZnLm1vZGVsLCBsYW5ndWFnZTogY2ZnLmxhbmd1YWdlIH0pCgkJCQkJfSk7CgkJCQkJdmFyIGRhdGEgPSBhd2FpdCByLmpzb24oKTsKCQkJCQlpZiAoZGF0YSAmJiBkYXRhLnRleHQpIHsKCQkJCQkJaW5zZXJ0VGV4dChkYXRhLnRleHQpOwoJCQkJCQlzZXRTdGF0dXMoImlkbGUiKTsgc2V0TWVzc2FnZSgiIik7CgkJCQkJfSBlbHNlIHsKCQkJCQkJc2V0U3RhdHVzKCJlcnJvciIpOyBzZXRNZXNzYWdlKCLor4bliKvlpLHotKUiKTsKCQkJCQl9CgkJCQl9IGNhdGNoIChlKSB7CgkJCQkJc2V0U3RhdHVzKCJlcnJvciIpOwoJCQkJCXNldE1lc3NhZ2UoIuivhuWIq+mUmeivrzogIiArIChlICYmIGUubWVzc2FnZSB8fCBlKSk7CgkJCQl9CgkJCX0KCQkJZnVuY3Rpb24gaGFuZGxlQ2xpY2soKSB7CgkJCQlpZiAoc3RhdHVzID09PSAicmVjb3JkaW5nIikgc3RvcFJlYygpOwoJCQkJZWxzZSBpZiAoc3RhdHVzID09PSAiaWRsZSIgfHwgc3RhdHVzID09PSAiZXJyb3IiKSBzdGFydFJlYygpOwoJCQl9CgkJCS8vIEF1dG8tcmVzZXQgZXJyb3Igc3RhdGUgYWZ0ZXIgM3MKCQkJUmVhY3QudXNlRWZmZWN0KGZ1bmN0aW9uICgpIHsKCQkJCWlmIChzdGF0dXMgIT09ICJlcnJvciIpIHJldHVybjsKCQkJCXZhciB0ID0gc2V0VGltZW91dChmdW5jdGlvbiAoKSB7IHNldFN0YXR1cygiaWRsZSIpOyBzZXRNZXNzYWdlKCIiKTsgfSwgMzAwMCk7CgkJCQlyZXR1cm4gZnVuY3Rpb24gKCkgeyBjbGVhclRpbWVvdXQodCk7IH07CgkJCX0sIFtzdGF0dXNdKTsKCQkJUmVhY3QudXNlRWZmZWN0KGZ1bmN0aW9uICgpIHsKCQkJCXJldHVybiBmdW5jdGlvbiAoKSB7CgkJCQkJaWYgKHN0cmVhbVJlZi5jdXJyZW50KSBzdHJlYW1SZWYuY3VycmVudC5nZXRUcmFja3MoKS5mb3JFYWNoKGZ1bmN0aW9uICh0KSB7IHQuc3RvcCgpOyB9KTsKCQkJCX07CgkJCX0sIFtdKTsKCgkJCXZhciBpc1JlYyA9IHN0YXR1cyA9PT0gInJlY29yZGluZyI7CgkJCXZhciBiZyA9IGlzUmVjID8gInJnYmEoMjU1LDc3LDc5LDAuNDApIiA6IHN0YXR1cyA9PT0gInByb2Nlc3NpbmciID8gInJnYmEoMjU1LDE3MCwwLDAuNDApIiA6ICJyZ2JhKDEyNywxMjcsMTI3LDAuMjQpIjsKCQkJdmFyIGhvdmVyQmcgPSBpc1JlYyA/ICJyZ2JhKDI1NSw3Nyw3OSwwLjU1KSIgOiBzdGF0dXMgPT09ICJwcm9jZXNzaW5nIiA/ICJyZ2JhKDI1NSwxNzAsMCwwLjU1KSIgOiAicmdiYSgxMjcsMTI3LDEyNywwLjM4KSI7CgkJCXZhciBwaWxsID0gKHN0YXR1cyA9PT0gInJlY29yZGluZyIgfHwgc3RhdHVzID09PSAicHJvY2Vzc2luZyIgfHwgc3RhdHVzID09PSAiZXJyb3IiKQoJCQkJPyBSZWFjdC5jcmVhdGVFbGVtZW50KCJkaXYiLCB7CgkJCQkJCXN0eWxlOiB7CgkJCQkJCQlwb3NpdGlvbjogImZpeGVkIiwgdG9wOiAxNiwgbGVmdDogIjUwJSIsIHRyYW5zZm9ybTogInRyYW5zbGF0ZVgoLTUwJSkiLAoJCQkJCQkJekluZGV4OiA5OTk5OSwgcGFkZGluZzogIjZweCAxNHB4IiwgYm9yZGVyUmFkaXVzOiA5OTksCgkJCQkJCQliYWNrZ3JvdW5kOiBzdGF0dXMgPT09ICJlcnJvciIgPyAicmdiYSgyNTUsNzcsNzksMC45MikiIDogInJnYmEoMCwwLDAsMC43MikiLAoJCQkJCQkJY29sb3I6ICIjZmZmIiwgZm9udFNpemU6IDEzLCB3aGl0ZVNwYWNlOiAibm93cmFwIgoJCQkJCQl9CgkJCQkJfSwgc3RhdHVzID09PSAicmVjb3JkaW5nIiA/ICLlvZXpn7PkuK3vvIzlho3ngrnnu5PmnZ8iIDogc3RhdHVzID09PSAicHJvY2Vzc2luZyIgPyAi6K+G5Yir5LitLi4uIiA6IG1lc3NhZ2UpCgkJCQk6IG51bGw7CgkJCXJldHVybiBSZWFjdC5jcmVhdGVFbGVtZW50KFJlYWN0LkZyYWdtZW50LCBudWxsLAoJCQkJUmVhY3QuY3JlYXRlRWxlbWVudCgiYnV0dG9uIiwgewoJCQkJCXR5cGU6ICJidXR0b24iLAoJCQkJCWNsYXNzTmFtZTogImRzcnctbWljQnRuIiwKCQkJCQkiYXJpYS1sYWJlbCI6ICLor63pn7PovpPlhaUiLAoJCQkJCW9uQ2xpY2s6IGhhbmRsZUNsaWNrLAoJCQkJCW9uTW91c2VFbnRlcjogZnVuY3Rpb24gKCkgeyBzZXRIb3ZlcmVkKHRydWUpOyB9LAoJCQkJCW9uTW91c2VMZWF2ZTogZnVuY3Rpb24gKCkgeyBzZXRIb3ZlcmVkKGZhbHNlKTsgfSwKCQkJCQlkaXNhYmxlZDogc3RhdHVzID09PSAicHJvY2Vzc2luZyIsCgkJCQkJc3R5bGU6IHsKCQkJCQkJd2lkdGg6IDM0LCBoZWlnaHQ6IDM0LCBib3JkZXJSYWRpdXM6ICI1MCUiLAoJCQkJCQlib3JkZXI6ICJub25lIiwKCQkJCQkJY3Vyc29yOiBzdGF0dXMgPT09ICJwcm9jZXNzaW5nIiA/ICJkZWZhdWx0IiA6ICJwb2ludGVyIiwKCQkJCQkJYmFja2dyb3VuZDogaG92ZXJlZCA/IGhvdmVyQmcgOiBiZywKCQkJCQkJZGlzcGxheTogImZsZXgiLCBhbGlnbkl0ZW1zOiAiY2VudGVyIiwganVzdGlmeUNvbnRlbnQ6ICJjZW50ZXIiLAoJCQkJCQlwYWRkaW5nOiAwLCBmbGV4U2hyaW5rOiAwLAoJCQkJCQl0cmFuc2Zvcm06ICJ0cmFuc2xhdGVZKC0ycHgpIiwKCQkJCQkJY29ybmVyU3RhcnRTdGFydFNoYXBlOiAic3VwZXJlbGxpcHNlKDEpIiwKCQkJCQkJY29ybmVyU3RhcnRFbmRTaGFwZTogInN1cGVyZWxsaXBzZSgxKSIsCgkJCQkJCWNvcm5lckVuZFN0YXJ0U2hhcGU6ICJzdXBlcmVsbGlwc2UoMSkiLAoJCQkJCQljb3JuZXJFbmRFbmRTaGFwZTogInN1cGVyZWxsaXBzZSgxKSIKCQkJCQl9CgkJCQl9LCBpc1JlYwoJCQkJCT8gUmVhY3QuY3JlYXRlRWxlbWVudCgic3ZnIiwgewoJCQkJCQkJd2lkdGg6IDE0LCBoZWlnaHQ6IDE0LCB2aWV3Qm94OiAiMCAwIDI0IDI0IiwKCQkJCQkJCWZpbGw6ICIjZmZmIiwgc3Ryb2tlOiAibm9uZSIKCQkJCQkJfSwgWwoJCQkJCQkJUmVhY3QuY3JlYXRlRWxlbWVudCgicmVjdCIsIHsga2V5OiAic3RvcCIsIHg6IDQsIHk6IDQsIHdpZHRoOiAxNiwgaGVpZ2h0OiAxNiwgcng6IDMsIHJ5OiAzIH0pCgkJCQkJCV0pCgkJCQkJOiBSZWFjdC5jcmVhdGVFbGVtZW50KCJzdmciLCB7CgkJCQkJCQl3aWR0aDogMTgsIGhlaWdodDogMTgsIHZpZXdCb3g6ICIwIDAgMjQgMjQiLAoJCQkJCQkJZmlsbDogIm5vbmUiLCBzdHJva2U6ICIjZmZmIiwgc3Ryb2tlV2lkdGg6IDIsIHN0cm9rZUxpbmVjYXA6ICJyb3VuZCIKCQkJCQkJfSwgWwoJCQkJCQkJUmVhY3QuY3JlYXRlRWxlbWVudCgicGF0aCIsIHsga2V5OiAiYSIsIGQ6ICJNMTIgMWEzIDMgMCAwIDAtMyAzdjhhMyAzIDAgMCAwIDYgMFY0YTMgMyAwIDAgMC0zLTN6IiB9KSwKCQkJCQkJCVJlYWN0LmNyZWF0ZUVsZW1lbnQoInBhdGgiLCB7IGtleTogImIiLCBkOiAiTTE5IDEwdjJhNyA3IDAgMCAxLTE0IDB2LTIiIH0pLAoJCQkJCQkJUmVhY3QuY3JlYXRlRWxlbWVudCgibGluZSIsIHsga2V5OiAiYyIsIHgxOiAxMiwgeTE6IDE5LCB4MjogMTIsIHkyOiAyMyB9KQoJCQkJCQldKSksCgkJCQlwaWxsCgkJCSk7CgkJfQoJCS8vIOKUgOKUgCBkc2h5ZXMgcGluY2gtZ3VhcmQ6IGRpc2FibGUgdHdvLWZpbmdlciBwaW5jaC16b29tIG9uIHRvdWNoIGRldmljZXMg4pSA4pSACg==
+		// dshyes voice-mic composer button (SDK, replaces tapIndex lib/voice-ui.js)
+		var DSHYES_MIME_CANDIDATES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+		function dshyesPickMime() {
+			for (var i = 0; i < DSHYES_MIME_CANDIDATES.length; i++) {
+				if (window.MediaRecorder && MediaRecorder.isTypeSupported(DSHYES_MIME_CANDIDATES[i])) return DSHYES_MIME_CANDIDATES[i];
+			}
+			return "";
+		}
+		function dshyesBlobToB64(blob) {
+			return new Promise(function (res, rej) {
+				var r = new FileReader();
+				r.onload = function () { res(String(r.result).split(",")[1]); };
+				r.onerror = function (e) { rej(e); };
+				r.readAsDataURL(blob);
+			});
+		}
+		// VoiceMicButton: registered via ctx.slots to conversation.input.activity.
+		// The slot system handles mount/unmount, session switching, and positioning.
+		function VoiceMicButton(props) {
+			var st = React.useState("idle");
+			var status = st[0];
+			var setStatus = st[1];
+			var hov = React.useState(false);
+			var hovered = hov[0];
+			var setHovered = hov[1];
+			var msg = React.useState("");
+			var message = msg[0];
+			var setMessage = msg[1];
+			var recRef = React.useRef(null);
+			var streamRef = React.useRef(null);
+			var cfgRef = React.useRef(null);
+			var cfgTimeRef = React.useRef(0);
+
+			function setPlaceholder(text) {
+				try {
+					var ph = document.querySelector("[data-composer-placeholder]");
+					if (ph) ph.textContent = text;
+				} catch (e) {}
+			}
+			function insertText(text) {
+				try {
+					var ed = document.querySelector('[contenteditable="true"]');
+					if (ed) {
+						ed.focus();
+						var range = document.createRange();
+						range.selectNodeContents(ed);
+						range.collapse(false);
+						var sel = window.getSelection();
+						sel.removeAllRanges();
+						sel.addRange(range);
+						document.execCommand("insertText", false, text);
+					}
+				} catch (e) {}
+				setPlaceholder("");
+			}
+			async function loadCfg() {
+				var now = Date.now();
+				if (cfgRef.current && now - cfgTimeRef.current < 5000) return cfgRef.current;
+				try {
+					var r = await fetch("/dshyes/api/asr-settings");
+					var cfg = await r.json();
+					cfgRef.current = cfg;
+					cfgTimeRef.current = now;
+					return cfg;
+				} catch (e) { return cfgRef.current; }
+			}
+			async function startRec() {
+				var cfg = await loadCfg();
+				if (!cfg || !cfg.url || !cfg.model) {
+					setStatus("error"); setMessage("未配置模型");
+					return;
+				}
+				try {
+					var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+					streamRef.current = stream;
+					var mime = dshyesPickMime();
+					var rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+					var chunks = [];
+					rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+					rec.onstop = async function () {
+						var blob = new Blob(chunks, { type: mime || "audio/webm" });
+						stream.getTracks().forEach(function (t) { t.stop(); });
+						streamRef.current = null;
+						await transcribe(blob, cfg);
+					};
+					rec.start();
+					recRef.current = rec;
+					setStatus("recording");
+					setPlaceholder("语音识别中...");
+				} catch (e) {
+					setStatus("error");
+					setMessage("无法访问麦克风: " + (e && e.message || e));
+				}
+			}
+			function stopRec() {
+				setStatus("processing");
+				if (recRef.current) { try { recRef.current.stop(); } catch (e) {} }
+			}
+			async function transcribe(blob, cfg) {
+				try {
+					var b64 = await dshyesBlobToB64(blob);
+					var r = await fetch("/dshyes/api/asr", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({ audio: b64, url: cfg.url, model: cfg.model, language: cfg.language })
+					});
+					var data = await r.json();
+					if (data && data.text) {
+						insertText(data.text);
+						setStatus("idle"); setMessage("");
+					} else {
+						setStatus("error"); setMessage("识别失败");
+					}
+				} catch (e) {
+					setStatus("error");
+					setMessage("识别错误: " + (e && e.message || e));
+				}
+			}
+			function handleClick() {
+				if (status === "recording") stopRec();
+				else if (status === "idle" || status === "error") startRec();
+			}
+			// Auto-reset error state after 3s
+			React.useEffect(function () {
+				if (status !== "error") return;
+				var t = setTimeout(function () { setStatus("idle"); setMessage(""); }, 3000);
+				return function () { clearTimeout(t); };
+			}, [status]);
+			React.useEffect(function () {
+				return function () {
+					if (streamRef.current) streamRef.current.getTracks().forEach(function (t) { t.stop(); });
+				};
+			}, []);
+
+			var isRec = status === "recording";
+			var bg = isRec ? "rgba(255,77,79,0.40)" : status === "processing" ? "rgba(255,170,0,0.40)" : "rgba(127,127,127,0.24)";
+			var hoverBg = isRec ? "rgba(255,77,79,0.55)" : status === "processing" ? "rgba(255,170,0,0.55)" : "rgba(127,127,127,0.38)";
+			var pill = (status === "recording" || status === "processing" || status === "error")
+				? React.createElement("div", {
+						style: {
+							position: "fixed", top: 16, left: "50%", transform: "translateX(-50%)",
+							zIndex: 99999, padding: "6px 14px", borderRadius: 999,
+							background: status === "error" ? "rgba(255,77,79,0.92)" : "rgba(0,0,0,0.72)",
+							color: "#fff", fontSize: 13, whiteSpace: "nowrap"
+						}
+					}, status === "recording" ? "录音中，再点结束" : status === "processing" ? "识别中..." : message)
+				: null;
+			return React.createElement(React.Fragment, null,
+				React.createElement("button", {
+					type: "button",
+					className: "dsrw-micBtn",
+					"aria-label": "语音输入",
+					onClick: handleClick,
+					onMouseEnter: function () { setHovered(true); },
+					onMouseLeave: function () { setHovered(false); },
+					disabled: status === "processing",
+					style: {
+						width: 34, height: 34, borderRadius: "50%",
+						border: "none",
+						cursor: status === "processing" ? "default" : "pointer",
+						background: hovered ? hoverBg : bg,
+						display: "flex", alignItems: "center", justifyContent: "center",
+						padding: 0, flexShrink: 0,
+						transform: "translateY(-2px)",
+						cornerStartStartShape: "superellipse(1)",
+						cornerStartEndShape: "superellipse(1)",
+						cornerEndStartShape: "superellipse(1)",
+						cornerEndEndShape: "superellipse(1)"
+					}
+				}, isRec
+					? React.createElement("svg", {
+							width: 14, height: 14, viewBox: "0 0 24 24",
+							fill: "#fff", stroke: "none"
+						}, [
+							React.createElement("rect", { key: "stop", x: 4, y: 4, width: 16, height: 16, rx: 3, ry: 3 })
+						])
+					: React.createElement("svg", {
+							width: 18, height: 18, viewBox: "0 0 24 24",
+							fill: "none", stroke: "#fff", strokeWidth: 2, strokeLinecap: "round"
+						}, [
+							React.createElement("path", { key: "a", d: "M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" }),
+							React.createElement("path", { key: "b", d: "M19 10v2a7 7 0 0 1-14 0v-2" }),
+							React.createElement("line", { key: "c", x1: 12, y1: 19, x2: 12, y2: 23 })
+						])),
+				pill
+			);
+		}
+		// ── dshyes pinch-guard: disable two-finger pinch-zoom on touch devices ──

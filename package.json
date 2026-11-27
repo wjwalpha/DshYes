@@ -1,1 +1,74 @@
-ewogICJuYW1lIjogImRzaHllcyIsCiAgInZlcnNpb24iOiAiMC4xLjAiLAogICJwcml2YXRlIjogdHJ1ZSwKICAidHlwZSI6ICJtb2R1bGUiLAogICJkZXNjcmlwdGlvbiI6ICJEU0ggV2ViIGFzIGEgcmVzaWRlbnQgbXVsdGktZGV2aWNlIHNlcnZlcjogc3lzdGVtZCBzZXJ2aWNlIG1hbmFnZW1lbnQsIExBTiBRUi1hY2Nlc3MgcGFuZWwsIHJlbW90ZS1VSSBwb2x5ZmlsbCwgYW5kIGEgcGFzc3dvcmQtcHJvdGVjdGVkIHJlbW90ZSBlbnRyeSAobG9naW4gcGFnZSwgc2NyeXB0IGF1dGgsIGFudGktYnJ1dGVmb3JjZSwgaW4tVUkgc2V0dGluZ3MgcGFnZSkuIE9uZSBwYWNrYWdlLCBubyBvdGhlciBwbHVnaW5zLiIsCiAgImJpbiI6IHsKICAgICJkc2h5ZXMiOiAiLi9iaW4vZHNoeWVzLm1qcyIKICB9LAogICJtYWluIjogImxpYi9ob3N0LmpzIiwKICAiZXhwb3J0cyI6IHsKICAgICIuIjogIi4vbGliL2hvc3QuanMiLAogICAgIi4vcmVtb3RlIjogIi4vbGliL3JlbW90ZS9ob3N0LmpzIiwKICAgICIuL2NsaWVudCI6ICIuL2xpYi9yZW1vdGUvY2xpZW50LmpzIiwKICAgICIuL3BhY2thZ2UuanNvbiI6ICIuL3BhY2thZ2UuanNvbiIKICB9LAogICJmaWxlcyI6IFsKICAgICJsaWIiLAogICAgImJpbiIsCiAgICAiY29yZGlzLnBhdGNoLnltbCIKICBdLAogICJzY3JpcHRzIjogewogICAgInRlc3QiOiAibm9kZSAtLXRlc3QiCiAgfSwKICAiZW5naW5lcyI6IHsKICAgICJub2RlIjogIl4yMi4xOS4wIHx8ID49MjQuMC4wIiwKICAgICJkc2giOiAiPj0wLjIuMi1yYy4xIDwwLjMuMC0wIgogIH0sCiAgImRzaCI6IHsKICAgICJjbGllbnQiOiB7CiAgICAgICJwbGF0Zm9ybSI6ICJ3ZWIiLAogICAgICAiaW5qZWN0IjogWwogICAgICAgICJAZGVlcHNlZWstYWkvZHNoLWNsaWVudC1sb2NhbGUiLAogICAgICAgICJAZGVlcHNlZWstYWkvZHNoLWNsaWVudC11aS1zbG90cyIsCiAgICAgICAgIkBkZWVwc2Vlay1haS9kc2gtY2xpZW50LXVpLXByaW1pdGl2ZXMiLAogICAgICAgICJAZGVlcHNlZWstYWkvZHNoLWNsaWVudC11aS1jb252ZXJzYXRpb24iLAogICAgICAgICJAZGVlcHNlZWstYWkvZHNoLWNsaWVudC11aS1sYXlvdXQiLAogICAgICAgICJAZGVlcHNlZWstYWkvZHNoLWNsaWVudC11aS1zZXR0aW5ncyIsCiAgICAgICAgIkBkZWVwc2Vlay1haS9kc2gtY2xpZW50LXVpLXNpZGViYXIiLAogICAgICAgICJAZGVlcHNlZWstYWkvZHNoLWNsaWVudC11aS13b3Jrc3BhY2UiLAogICAgICAgICJAZGVlcHNlZWstYWkvZHNoLXR5cGVydC1yZWdpc3RyeSIsCiAgICAgICAgIkBkZWVwc2Vlay1haS9kc2gtY2xpZW50LWNvbm5lY3Rpb24iCiAgICAgIF0KICAgIH0sCiAgICAiYnVuZGxlIjogewogICAgICAicGF0Y2giOiAiLi9jb3JkaXMucGF0Y2gueW1sIgogICAgfSwKICAgICJjb21wYXRpYmlsaXR5IjogewogICAgICAiZHNoIjogIj49MC4yLjItcmMuMSA8MC4zLjAtMCIKICAgIH0KICB9LAogICJrZXl3b3JkcyI6IFsKICAgICJkZWVwc2Vlay1oYXJuZXNzIiwKICAgICJkc2giLAogICAgImRzaC1wbHVnaW4iLAogICAgImxhbiIsCiAgICAicmVtb3RlLWFjY2VzcyIsCiAgICAic3lzdGVtZCIsCiAgICAicXIiCiAgXSwKICAibGljZW5zZSI6ICJNSVQiLAogICJwZWVyRGVwZW5kZW5jaWVzIjogewogICAgIkBkZWVwc2Vlay1haS9jb3JkaXMiOiAiPj00LjAuMSA8NS4wLjAiLAogICAgIkBkZWVwc2Vlay1haS9kc2gtaG9zdC13ZWJzZXJ2ZXIiOiAiXjAuMi4yLXJjLjEiLAogICAgIkBkZWVwc2Vlay1haS9kc2gtc2Vzc2lvbiI6ICJeMC4yLjItcmMuMSIsCiAgICAiQGRlZXBzZWVrLWFpL2RzaC1zZXNzaW9uLWZvcm1hdC1jYXRhbG9nIjogIl4wLjIuMi1yYy4xIiwKICAgICJAZGVlcHNlZWstYWkvZHNoLXNlc3Npb24tcHJvamVjdGlvbi1jYWNoZSI6ICJeMC4yLjItcmMuMSIsCiAgICAiQGRlZXBzZWVrLWFpL2RzaC1zcGlsbC1sb2NhbCI6ICJeMC4yLjItcmMuMSIsCiAgICAiQGRlZXBzZWVrLWFpL2RzaC1zdG9yYWdlLWRvbWFpbiI6ICJeMC4yLjItcmMuMSIsCiAgICAiQGRlZXBzZWVrLWFpL2RzaC10eXBlcnQtcHJvdG9jb2wiOiAiXjAuMi4yLXJjLjEiLAogICAgIkBkZWVwc2Vlay1haS9kc2gtdHlwZXJ0LXJlZ2lzdHJ5IjogIl4wLjIuMi1yYy4xIiwKICAgICJAZGVlcHNlZWstYWkvZHNoLXdvcmtzcGFjZSI6ICJeMC4yLjItcmMuMSIKICB9Cn0=
+{
+  "name": "dshyes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH Web as a resident multi-device server: systemd service management, LAN QR-access panel, remote-UI polyfill, and a password-protected remote entry (login page, scrypt auth, anti-bruteforce, in-UI settings page). One package, no other plugins.",
+  "bin": {
+    "dshyes": "./bin/dshyes.mjs"
+  },
+  "main": "lib/host.js",
+  "exports": {
+    ".": "./lib/host.js",
+    "./remote": "./lib/remote/host.js",
+    "./client": "./lib/remote/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "cordis.patch.yml"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-typert-registry",
+        "@deepseek-ai/dsh-client-connection"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.1 <0.3.0-0"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "lan",
+    "remote-access",
+    "systemd",
+    "qr"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.1 <5.0.0",
+    "@deepseek-ai/dsh-host-webserver": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-session": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-format-catalog": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-projection-cache": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-spill-local": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-storage-domain": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-typert-registry": "^0.2.2-rc.1",
+    "@deepseek-ai/dsh-workspace": "^0.2.2-rc.1"
+  }
+}

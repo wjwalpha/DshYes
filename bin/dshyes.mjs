@@ -1,1 +1,431 @@
-IyEvdXNyL2Jpbi9lbnYgbm9kZQovKioKICogZHNoeWVzIOKAlCBEU0ggV2ViIOW4uOmpu+WkmuiuvuWkh+acjeWKoeeuoeeQhuWZqO+8iG5wbSDlvaLlvI/vvIzmqKHlvI/lj4LogIMgUGlVSe+8ieOAggogKgogKiDkuIDkuKrljIXljIXlkKvlhajpg6jlip/og73vvJoKICogICAxLiBzeXN0ZW1kIOacjeWKoeaJmOeuoe+8iOe7iOerr+WFs+mXreS4jeaOieOAgeW0qea6g+iHquWKqOaLiei1t+OAgeW8gOacuuiHquWQr++8iQogKiAgIDIuIGRzaCDmj5Lku7YgYnVuZGxl77ya6L+c56iL6aG16Z2iIHBvbHlmaWxsICsgTEFOIOmdouadvyArIOWvhueggemXqOi/nOeoi+WFpeWPowogKiAgICAgIO+8iHZlbmRvcmVkIGRzaHllc++8mueZu+W9lemhteOAgXNjcnlwdCDorqTor4HjgIHpmLLniIbnoLTjgIHorr7nva7pobXvvIkKICogICAzLiBXZWIgVUkg5aKe5by677ya5Y+z5LiL6KeS44CM8J+TsSBMQU7jgI3mgqzmta7pnaLmnb/vvIzmmL7npLrlhaXlj6MgVVJMICsg5LqM57u056CB77yMCiAqICAgICAg5omL5py6L+WFtuS7luiuvuWkh+aJq+eggeWNs+i/nui/m+WQjOS4gCBXZWIgR1VJ77yI5YWx5Lqr5ZCM5LiA5aWX5Lya6K+d77yJCiAqCiAqIFVzYWdlOgogKiAgIGRzaHllcyBpbnN0YWxsIFstLXBvcnQgMzA4MF0gWy0tZm9yY2VdCiAqICAgZHNoeWVzIHN0YXJ0IHwgc3RvcCB8IHJlc3RhcnQgfCBzdGF0dXMKICogICBkc2h5ZXMgdW5pbnN0YWxsICAgKHByb21wdHMgd2hldGhlciB0byBhbHNvIHJlbW92ZSB0aGUgZHNoeWVzIHBsdWdpbikKICovCgppbXBvcnQgeyBleGVjU3luYywgc3Bhd25TeW5jIH0gZnJvbSAibm9kZTpjaGlsZF9wcm9jZXNzIjsKaW1wb3J0IHsgZXhpc3RzU3luYywgcmVhZEZpbGVTeW5jLCB3cml0ZUZpbGVTeW5jLCBybVN5bmMsIG1rZGlyU3luYyB9IGZyb20gIm5vZGU6ZnMiOwppbXBvcnQgeyBqb2luLCBkaXJuYW1lLCByZXNvbHZlIH0gZnJvbSAibm9kZTpwYXRoIjsKaW1wb3J0IHsgZmlsZVVSTFRvUGF0aCB9IGZyb20gIm5vZGU6dXJsIjsKaW1wb3J0IHsgaG9tZWRpciB9IGZyb20gIm5vZGU6b3MiOwppbXBvcnQgcmVhZGxpbmUgZnJvbSAibm9kZTpyZWFkbGluZSI7Cgpjb25zdCBfX2ZpbGVuYW1lID0gZmlsZVVSTFRvUGF0aChpbXBvcnQubWV0YS51cmwpOwpjb25zdCBfX2Rpcm5hbWUgPSBkaXJuYW1lKF9fZmlsZW5hbWUpOwpjb25zdCBQQUNLQUdFX0RJUiA9IHJlc29sdmUoX19kaXJuYW1lLCAiLi4iKTsKCmNvbnN0IFNFUlZJQ0VfTkFNRSA9ICJkc2h5ZXMiOwpjb25zdCBTRVJWSUNFX0ZJTEUgPSBqb2luKCIvZXRjL3N5c3RlbWQvc3lzdGVtIiwgYCR7U0VSVklDRV9OQU1FfS5zZXJ2aWNlYCk7CmNvbnN0IFBST0ZJTEUgPSAid2ViIjsKY29uc3QgUEFDS0FHRV9OQU1FID0gImRzaHllcyI7CmNvbnN0IERFRkFVTFRfUE9SVCA9IDMwODA7CgovLyBkc2h5ZXMgbGlzdGVuZXIgc3RhdGUgKHRoZSBwYXNzd29yZC1nYXRlZCBvZmYtbWFjaGluZSBlbnRyeSkuCmNvbnN0IFJFTU9URV9TVEFURV9GSUxFID0gam9pbigKICBwcm9jZXNzLmVudi5EU0hfSE9NRSB8fCBqb2luKGhvbWVkaXIoKSwgIi5kc2giKSwKICAiLmRzaHllcyIsCiAgImRzaHllcy5qc29uIiwKKTsKCi8vIGRzaCBsYXVuY2hlcjogcmVzb2x2ZWQgZnJvbSB0aGUgY29tbW9uIG5wbS1nbG9iYWwgbG9jYXRpb24sIG92ZXJyaWRhYmxlLgpjb25zdCBEU0hfQklOID0KICBwcm9jZXNzLmVudi5EU0hfQklOIHx8IGpvaW4oaG9tZWRpcigpLCAiLm5wbS1nbG9iYWwiLCAiYmluIiwgImRzaCIpOwoKZnVuY3Rpb24gc2goY21kLCBvcHRzID0ge30pIHsKICB0cnkgewogICAgcmV0dXJuIGV4ZWNTeW5jKGNtZCwgeyBlbmNvZGluZzogInV0Zi04Iiwgc3RkaW86ICJwaXBlIiwgLi4ub3B0cyB9KS50cmltKCk7CiAgfSBjYXRjaCAoZSkgewogICAgcmV0dXJuIHsgZXJyb3I6IGUuc3RkZXJyPy50cmltKCkgfHwgZS5tZXNzYWdlIH07CiAgfQp9CgpmdW5jdGlvbiBzaE9rKGNtZCwgb3B0cyA9IHt9KSB7CiAgY29uc3QgciA9IHNoKGNtZCwgb3B0cyk7CiAgaWYgKHR5cGVvZiByID09PSAib2JqZWN0IiAmJiByLmVycm9yKSB7CiAgICBjb25zb2xlLmVycm9yKGDinJcgJHtjbWR9XG4gICR7ci5lcnJvcn1gKTsKICAgIHByb2Nlc3MuZXhpdCgxKTsKICB9CiAgcmV0dXJuIHI7Cn0KCi8qKiBMaWtlIHNoT2ssIGJ1dCB3aXRoIGluaGVyaXRlZCBzdGRpbyBzbyBzdWRvJ3MgcGFzc3dvcmQgcHJvbXB0IGlzIGludGVyYWN0aXZlLiAqLwpmdW5jdGlvbiBzaEluaGVyaXQoY21kKSB7CiAgY29uc3QgcmVzID0gc3Bhd25TeW5jKCJiYXNoIiwgWyItYyIsIGNtZF0sIHsgc3RkaW86ICJpbmhlcml0IiB9KTsKICBpZiAocmVzLnN0YXR1cyAhPT0gMCkgewogICAgY29uc29sZS5lcnJvcihg4pyXICR7Y21kfWApOwogICAgcHJvY2Vzcy5leGl0KHJlcy5zdGF0dXMgPz8gMSk7CiAgfQp9CgpmdW5jdGlvbiBwYXJzZUFyZ3MoYXJndikgewogIGNvbnN0IG9wdHMgPSB7IF86IFtdIH07CiAgZm9yIChsZXQgaSA9IDA7IGkgPCBhcmd2Lmxlbmd0aDsgaSsrKSB7CiAgICBjb25zdCBhID0gYXJndltpXTsKICAgIGlmIChhID09PSAiLS1wb3J0Iikgb3B0cy5wb3J0ID0gYXJndlsrK2ldOwogICAgZWxzZSBpZiAoYSA9PT0gIi0tYmluZCIpIG9wdHMuYmluZCA9IGFyZ3ZbKytpXTsKICAgIGVsc2UgaWYgKGEgPT09ICItLWZvcmNlIikgb3B0cy5mb3JjZSA9IHRydWU7CiAgICBlbHNlIGlmIChhID09PSAiLS11bml0LW9ubHkiKSBvcHRzLnVuaXRPbmx5ID0gdHJ1ZTsKICAgIGVsc2Ugb3B0cy5fLnB1c2goYSk7CiAgfQogIHJldHVybiBvcHRzOwp9CgovKiogU2VlZCB0aGUgZHNoeWVzIHN0YXRlIGZpbGUuIERlZmF1bHQgYmluZCBpcyAxMjcuMC4wLjEgKGxvY2FsIG9ubHkpOwogKiAgLS1iaW5kIDAuMC4wLjAgb3BlbnMgYWxsIGludGVyZmFjZXM7IC0tYmluZCA8aXA+IGJpbmRzIG9uZSBzcGVjaWZpYyBJUC4KICogIElkZW1wb3RlbnQ6IGFuIGV4aXN0aW5nIHN0YXRlIGZpbGUncyBwYXNzd29yZCBpcyBwcmVzZXJ2ZWQuICovCmZ1bmN0aW9uIHNlZWRSZW1vdGVTdGF0ZShwb3J0LCBiaW5kKSB7CiAgY29uc3QgaG9zdHMgPSBbYmluZCB8fCAiMTI3LjAuMC4xIl07CiAgY29uc3Qgc3RhdGVEaXIgPSBkaXJuYW1lKFJFTU9URV9TVEFURV9GSUxFKTsKICBta2RpclN5bmMoc3RhdGVEaXIsIHsgcmVjdXJzaXZlOiB0cnVlIH0pOwogIGlmIChleGlzdHNTeW5jKFJFTU9URV9TVEFURV9GSUxFKSkgewogICAgdHJ5IHsKICAgICAgY29uc3QgZXhpc3RpbmcgPSBKU09OLnBhcnNlKHJlYWRGaWxlU3luYyhSRU1PVEVfU1RBVEVfRklMRSwgInV0ZjgiKSk7CiAgICAgIGNvbnN0IGNoYW5nZWQgPSBleGlzdGluZy5wb3J0ICE9PSBwb3J0IHx8IEpTT04uc3RyaW5naWZ5KGV4aXN0aW5nLmhvc3RzKSAhPT0gSlNPTi5zdHJpbmdpZnkoaG9zdHMpOwogICAgICBpZiAoY2hhbmdlZCkgewogICAgICAgIGV4aXN0aW5nLnBvcnQgPSBwb3J0OwogICAgICAgIGV4aXN0aW5nLmhvc3RzID0gaG9zdHM7CiAgICAgICAgd3JpdGVGaWxlU3luYyhSRU1PVEVfU1RBVEVfRklMRSwgSlNPTi5zdHJpbmdpZnkoZXhpc3RpbmcsIG51bGwsIDIpICsgIlxuIik7CiAgICAgICAgY29uc29sZS5sb2coYOKckyDov5znqIvlhaXlj6Pmm7TmlrA6IHBvcnQ9JHtwb3J0fSBob3N0cz0ke2hvc3RzWzBdfSDihpIgJHtSRU1PVEVfU1RBVEVfRklMRX1gKTsKICAgICAgfSBlbHNlIHsKICAgICAgICBjb25zb2xlLmxvZyhg4pyTIOi/nOeoi+WFpeWPo+eKtuaAgeW3suWtmOWcqO+8jOi3s+i/h+aSreenjTogJHtSRU1PVEVfU1RBVEVfRklMRX1gKTsKICAgICAgfQogICAgfSBjYXRjaCB7CiAgICAgIGNvbnNvbGUubG9nKGDinJMg6L+c56iL5YWl5Y+j54q25oCB5bey5a2Y5Zyo77yM6Lez6L+H5pKt56eNOiAke1JFTU9URV9TVEFURV9GSUxFfWApOwogICAgfQogICAgcmV0dXJuOwogIH0KICB3cml0ZUZpbGVTeW5jKAogICAgUkVNT1RFX1NUQVRFX0ZJTEUsCiAgICBKU09OLnN0cmluZ2lmeSgKICAgICAgeyBlbmFibGVkOiB0cnVlLCBob3N0cywgcG9ydCwgYXV0aDogbnVsbCB9LAogICAgICBudWxsLAogICAgICAyLAogICAgKSArICJcbiIsCiAgKTsKICBjb25zb2xlLmxvZyhg4pyTIOW3suaSreenjei/nOeoi+WFpeWPo+eKtuaAge+8iOmmluasoei/nuaOpeWcqOiuvue9rumhteiuvuWvhuegge+8iTogJHtSRU1PVEVfU1RBVEVfRklMRX1gKTsKfQoKZnVuY3Rpb24gcHJvZmlsZURpcigpIHsKICByZXR1cm4gam9pbigKICAgIHByb2Nlc3MuZW52LkRTSF9IT01FIHx8IGpvaW4oaG9tZWRpcigpLCAiLmRzaCIpLAogICAgInByb2ZpbGVzIiwKICAgIFBST0ZJTEUsCiAgKTsKfQoKZnVuY3Rpb24gaXNQbHVnaW5JblByb2ZpbGUoKSB7CiAgY29uc3QgcGtnUGF0aCA9IGpvaW4ocHJvZmlsZURpcigpLCAicGFja2FnZS5qc29uIik7CiAgaWYgKCFleGlzdHNTeW5jKHBrZ1BhdGgpKSByZXR1cm4gZmFsc2U7CiAgdHJ5IHsKICAgIGNvbnN0IHBrZyA9IEpTT04ucGFyc2UocmVhZEZpbGVTeW5jKHBrZ1BhdGgsICJ1dGY4IikpOwogICAgcmV0dXJuIEJvb2xlYW4ocGtnLmRlcGVuZGVuY2llcyAmJiBwa2cuZGVwZW5kZW5jaWVzW1BBQ0tBR0VfTkFNRV0pOwogIH0gY2F0Y2ggewogICAgcmV0dXJuIGZhbHNlOwogIH0KfQoKLyoqIFN0YWdlIDE6IGFkZCBUSElTIHBhY2thZ2UgKGxvY2FsIHBhdGgpIHRvIHRoZSB3ZWIgcHJvZmlsZS4gTm8gcm9vdCBuZWVkZWQuICovCmZ1bmN0aW9uIGluc3RhbGxTZWxmUGx1Z2luKCkgewogIGlmIChpc1BsdWdpbkluUHJvZmlsZSgpKSB7CiAgICBjb25zb2xlLmxvZyhg4pyTICR7UEFDS0FHRV9OQU1FfSDlt7LlnKggd2ViIHByb2ZpbGUg5Lit77yM6Lez6L+HYCk7CiAgICByZXR1cm47CiAgfQogIGNvbnNvbGUubG9nKGDij7Mg5a6J6KOF5pys5YyF5YiwIHdlYiBwcm9maWxlOiAke1BBQ0tBR0VfRElSfWApOwogIGNvbnN0IHIgPSBzaChgIiR7RFNIX0JJTn0iIHBsdWdpbiAtLXByb2ZpbGUgJHtQUk9GSUxFfSBhZGQgIiR7UEFDS0FHRV9ESVJ9ImApOwogIGlmICh0eXBlb2YgciA9PT0gIm9iamVjdCIgJiYgci5lcnJvcikgewogICAgY29uc29sZS5lcnJvcihg4pyXIOaPkuS7tuWuieijheWksei0pTpcbiAgJHtyLmVycm9yfWApOwogICAgcHJvY2Vzcy5leGl0KDEpOwogIH0KICBjb25zb2xlLmxvZyhg4pyTIOW3suWuieijhSAke1BBQ0tBR0VfTkFNRX3vvIjlr4bnoIHpl6jov5znqIvlhaXlj6MgKyBMQU4g6Z2i5p2/55Sf5pWI5LqO5LiL5qyh5ZCv5Yqo77yJYCk7Cn0KCi8qKiBBc2sgYSB5L24gcXVlc3Rpb24gb24gYSBUVFkuIERlZmF1bHRzIHRvICJubyIgd2hlbiBub24taW50ZXJhY3RpdmUuICovCmZ1bmN0aW9uIHByb21wdFllc05vKHF1ZXN0aW9uKSB7CiAgcmV0dXJuIG5ldyBQcm9taXNlKChyZXNvbHZlKSA9PiB7CiAgICBpZiAoIXByb2Nlc3Muc3RkaW4uaXNUVFkpIHsKICAgICAgY29uc29sZS5sb2coYOKEuSDpnZ7kuqTkupLnu4jnq6/vvIzml6Dms5Xmj5DnpLrvvIzot7Pov4fvvIjpu5jorqTkuI3ljbjovb3mj5Lku7bvvIlgKTsKICAgICAgcmV0dXJuIHJlc29sdmUoZmFsc2UpOwogICAgfQogICAgY29uc3QgcmwgPSByZWFkbGluZS5jcmVhdGVJbnRlcmZhY2UoeyBpbnB1dDogcHJvY2Vzcy5zdGRpbiwgb3V0cHV0OiBwcm9jZXNzLnN0ZG91dCB9KTsKICAgIHJsLnF1ZXN0aW9uKHF1ZXN0aW9uLCAoYW5zKSA9PiB7CiAgICAgIHJsLmNsb3NlKCk7CiAgICAgIHJlc29sdmUoL155KGVzKT8kL2kudGVzdChhbnMudHJpbSgpKSk7CiAgICB9KTsKICB9KTsKfQoKZnVuY3Rpb24gcmVtb3ZlU2VsZlBsdWdpbigpIHsKICBpZiAoIWlzUGx1Z2luSW5Qcm9maWxlKCkpIHJldHVybjsKICBjb25zb2xlLmxvZyhg4o+zIOS7jiB3ZWIgcHJvZmlsZSDnp7vpmaQgJHtQQUNLQUdFX05BTUV9IC4uLmApOwogIGNvbnN0IHIgPSBzaChgIiR7RFNIX0JJTn0iIHBsdWdpbiAtLXByb2ZpbGUgJHtQUk9GSUxFfSByZW1vdmUgJHtQQUNLQUdFX05BTUV9YCk7CiAgaWYgKHR5cGVvZiByID09PSAib2JqZWN0IiAmJiByLmVycm9yKSB7CiAgICBjb25zb2xlLmVycm9yKGDinJcg5o+S5Lu256e76Zmk5aSx6LSlOlxuICAke3IuZXJyb3J9YCk7CiAgICBwcm9jZXNzLmV4aXQoMSk7CiAgfQogIGNvbnNvbGUubG9nKGDinJMg5bey56e76ZmkICR7UEFDS0FHRV9OQU1FfWApOwp9CgpmdW5jdGlvbiBidWlsZFVuaXQoaG9zdFBvcnQpIHsKICBjb25zdCB1c2VyID0gcHJvY2Vzcy5lbnYuU1VET19VU0VSIHx8IGhvbWVkaXIoKS5zcGxpdCgiLyIpLnBvcCgpOwogIGNvbnN0IGhvbWUgPSBwcm9jZXNzLmVudi5EU0hZRVNfSE9NRSB8fCBob21lZGlyKCk7CiAgLy8gRFNIIGhvc3QgYmluZHMgbG9vcGJhY2sgb24gaG9zdFBvcnQ7IHRoZSBkc2h5ZXMgcmVtb3RlIGxpc3RlbmVyCiAgLy8gKHN0YXRlIGZpbGUpIG93bnMgdGhlIGV4dGVybmFsIHBvcnQuCiAgY29uc3QgY29udGVudCA9IGBbVW5pdF0KIERlc2NyaXB0aW9uPURTSCBXZWIgU2VydmVyCiBBZnRlcj1uZXR3b3JrLnRhcmdldAoKIFtTZXJ2aWNlXQogVHlwZT1zaW1wbGUKIFVzZXI9JHt1c2VyfQogV29ya2luZ0RpcmVjdG9yeT0ke2hvbWV9CiBFbnZpcm9ubWVudD1IT01FPSR7aG9tZX0KIEV4ZWNTdGFydD0ke0RTSF9CSU59IHdlYiAtLW5vLW9wZW4gLS1wb3J0ICR7aG9zdFBvcnR9CiBSZXN0YXJ0PW9uLWZhaWx1cmUKIFJlc3RhcnRTZWM9NQogU3RhbmRhcmRPdXRwdXQ9am91cm5hbAogU3RhbmRhcmRFcnJvcj1qb3VybmFsCgogW0luc3RhbGxdCiBXYW50ZWRCeT1tdWx0aS11c2VyLnRhcmdldAogYDsKICByZXR1cm4gY29udGVudDsKfQoKZnVuY3Rpb24gcG9ydEluVXNlKHBvcnQpIHsKICBjb25zdCByID0gc2goYHNzIC10bG4gMj4vZGV2L251bGwgfCBhd2sgJ05SPjF7cHJpbnQgJDR9JyB8IGdyZXAgLUUgIls6Ll0ke3BvcnR9JCJgKTsKICByZXR1cm4gdHlwZW9mIHIgPT09ICJzdHJpbmciICYmIHIubGVuZ3RoID4gMDsKfQoKLyoqIFBJRHMgb2YgdGhlIHByb2Nlc3NlcyBsaXN0ZW5pbmcgb24gYHBvcnRgIChlbXB0eSB3aGVuIGZyZWUpLiAqLwpmdW5jdGlvbiBwaWRzT25Qb3J0KHBvcnQpIHsKICBjb25zdCByID0gc2goYHNzIC10bG5wIDI+L2Rldi9udWxsIHwgZ3JlcCAtRSAiWzouXSR7cG9ydH1cXGIiYCk7CiAgaWYgKHR5cGVvZiByICE9PSAic3RyaW5nIikgcmV0dXJuIFtdOwogIHJldHVybiBbLi4ubmV3IFNldChyLm1hdGNoQWxsKC9waWQ9KFxkKykvZykubWFwKChtKSA9PiBtWzFdKSldOwp9CgpmdW5jdGlvbiBjbWRJbnN0YWxsKG9wdHMpIHsKICBjb25zdCBwb3J0ID0gTnVtYmVyKG9wdHMucG9ydCB8fCBERUZBVUxUX1BPUlQpOwogIGlmICghTnVtYmVyLmlzSW50ZWdlcihwb3J0KSB8fCBwb3J0IDw9IDAgfHwgcG9ydCA+IDY1NTM1KSB7CiAgICBjb25zb2xlLmVycm9yKGDinJcg5peg5pWI56uv5Y+jOiAke29wdHMucG9ydH0gKC0tcG9ydClgKTsKICAgIHByb2Nlc3MuZXhpdCgxKTsKICB9CiAgY29uc3QgaG9zdFBvcnQgPSBwb3J0ICsgMTsKICBpZiAoaG9zdFBvcnQgPiA2NTUzNSkgewogICAgY29uc29sZS5lcnJvcihg4pyXIOacrOWcsOerr+WPoyAke2hvc3RQb3J0fe+8iCR7cG9ydH0rMe+8iei2heWHuuiMg+WbtGApOwogICAgcHJvY2Vzcy5leGl0KDEpOwogIH0KCiAgaWYgKCFleGlzdHNTeW5jKERTSF9CSU4pKSB7CiAgICBjb25zb2xlLmVycm9yKGDinJcg5om+5LiN5YiwIGRzaCDlj6/miafooYzmlofku7Y6ICR7RFNIX0JJTn1gKTsKICAgIGNvbnNvbGUuZXJyb3IoYCAg5Y+v55SoIERTSF9CSU49L3BhdGgvdG8vZHNoIOimhuebluOAgmApOwogICAgcHJvY2Vzcy5leGl0KDEpOwogIH0KCiAgY29uc3QgYmluZCA9IG9wdHMuYmluZCB8fCAiMTI3LjAuMC4xIjsKICBjb25zb2xlLmxvZyhgXG7wn5SnIGRzaHllcyBpbnN0YWxsYCk7CiAgY29uc29sZS5sb2coYCAgIEJpbmFyeTogICAke0RTSF9CSU59YCk7CiAgY29uc29sZS5sb2coYCAgIOi/nOeoi+WFpeWPozogJHtiaW5kfToke3BvcnR977yI5a+G56CB6Zeo77yM6aaW6L+e5Zyo6K6+572u6aG16K6+5a+G56CB77yJYCk7CiAgY29uc29sZS5sb2coYCAgIOacrOWcsCBob3N0OiAxMjcuMC4wLjE6JHtob3N0UG9ydH3vvIjoh6rliqggJHtwb3J0fSsx77yJYCk7CgogIC8vIFNlZWQgdGhlIGRzaHllcyBzdGF0ZSBmaWxlICh1c2VyIGNvbnRleHQ7IGlkZW1wb3RlbnQpLgogIGlmICghb3B0cy51bml0T25seSkgc2VlZFJlbW90ZVN0YXRlKHBvcnQsIGJpbmQpOwoKICAvLyBGYWlsIGZhc3QgaWYgZWl0aGVyIHBvcnQgaXMgdGFrZW4uCiAgaWYgKCFvcHRzLnVuaXRPbmx5ICYmIChwb3J0SW5Vc2UocG9ydCkgfHwgcG9ydEluVXNlKGhvc3RQb3J0KSkpIHsKICAgIGNvbnN0IHRha2VuID0gW3BvcnQsIGhvc3RQb3J0XS5maWx0ZXIocG9ydEluVXNlKTsKICAgIGNvbnNvbGUubG9nKGBcbuKaoCAg56uv5Y+jICR7dGFrZW4uam9pbigiLCAiKX0g5bey6KKr5Y2g55So44CCYCk7CiAgICBpZiAoIW9wdHMuZm9yY2UpIHsKICAgICAgY29uc29sZS5sb2coYCAgIOWFiOWBnOatouaXp+i/m+eoi++8iOaJvuWIsCBQSUQg5ZCOIGtpbGzvvInvvIzmiJbliqAgLS1mb3JjZSDnu6fnu63jgIJgKTsKICAgICAgcHJvY2Vzcy5leGl0KDEpOwogICAgfQogICAgY29uc29sZS5sb2coYCAgIC0tZm9yY2U6IOe7p+e7reOAguWwhuiHquWKqOWBnOatouWNoOeUqOerr+WPo+eahCBkc2ggd2ViIOaXp+i/m+eoi+W5tuehrOWQr+WKqOOAgmApOwogIH0KCiAgLy8gU3RhZ2UgMSAodXNlciBjb250ZXh0KTogdGhpcyBwYWNrYWdlIGl0c2VsZiBpbnRvIHRoZSB3ZWIgcHJvZmlsZS4KICBpZiAoIW9wdHMudW5pdE9ubHkpIGluc3RhbGxTZWxmUGx1Z2luKCk7CgogIC8vIFN0YWdlIDIgKHJvb3QgY29udGV4dCk6IHRoZSBzeXN0ZW1kIHVuaXQgKHNhbWUgc3VkbyByZS1leGVjIGFzIHBpdWkpLgogIC8vIFRoZSByZS1leGVjIHJ1bnMgYXMgcm9vdCwgd2hlcmUgaG9tZWRpcigpIGlzIC9yb290OyBjYXJyeSB0aGUKICAvLyB1c2VyLWNvbnRleHQgdmFsdWVzIChkc2ggYmluYXJ5IHBhdGgsIG9yaWdpbmFsIGhvbWUpIHRocm91Z2ggc3Vkby4KICBpZiAodHlwZW9mIHByb2Nlc3MuZ2V0dWlkID09PSAiZnVuY3Rpb24iICYmIHByb2Nlc3MuZ2V0dWlkKCkgIT09IDApIHsKICAgIGNvbnN0IGFyZ3MgPSBbImluc3RhbGwiLCAiLS1wb3J0IiwgU3RyaW5nKHBvcnQpLCAiLS11bml0LW9ubHkiXTsKICAgIGlmIChvcHRzLmZvcmNlKSBhcmdzLnB1c2goIi0tZm9yY2UiKTsKICAgIGNvbnN0IHJlcyA9IHNwYXduU3luYygKICAgICAgInN1ZG8iLAogICAgICBbCiAgICAgICAgYERTSF9CSU49JHtEU0hfQklOfWAsCiAgICAgICAgYERTSFlFU19IT01FPSR7aG9tZWRpcigpfWAsCiAgICAgICAgcHJvY2Vzcy5leGVjUGF0aCwKICAgICAgICBfX2ZpbGVuYW1lLAogICAgICAgIC4uLmFyZ3MsCiAgICAgIF0sCiAgICAgIHsgc3RkaW86ICJpbmhlcml0IiB9LAogICAgKTsKICAgIHByb2Nlc3MuZXhpdChyZXMuc3RhdHVzID8/IDEpOwogIH0KCiAgd3JpdGVGaWxlU3luYyhTRVJWSUNFX0ZJTEUsIGJ1aWxkVW5pdChob3N0UG9ydCksICJ1dGY4Iik7CiAgY29uc29sZS5sb2coYFxu4pyTIOWGmeWFpSAke1NFUlZJQ0VfRklMRX1gKTsKCiAgc2hPayhgc3lzdGVtY3RsIGRhZW1vbi1yZWxvYWRgKTsKICBzaE9rKGBzeXN0ZW1jdGwgZW5hYmxlICR7U0VSVklDRV9OQU1FfS5zZXJ2aWNlYCk7CiAgY29uc29sZS5sb2coYOKckyDlt7LlkK/nlKjvvIjlvIDmnLroh6rlkK/vvIlgKTsKCiAgLy8gU3RhcnQgaW1tZWRpYXRlbHkuIFJlLWNoZWNrIGJvdGggcG9ydHMg4oCUIHN0YXRlIG1heSBoYXZlIGNoYW5nZWQKICAvLyBzaW5jZSB0aGUgdXNlci1zdGFnZSBjaGVjay4KICBmb3IgKGNvbnN0IHAgb2YgW3BvcnQsIGhvc3RQb3J0XSkgewogICAgaWYgKCFwb3J0SW5Vc2UocCkpIGNvbnRpbnVlOwogICAgY29uc3QgcGlkcyA9IHBpZHNPblBvcnQocCk7CiAgICBjb25zdCBraWxsYWJsZSA9IG9wdHMuZm9yY2UKICAgICAgPyBwaWRzLmZpbHRlcigocGlkKSA9PiB7CiAgICAgICAgICBjb25zdCBjbWQgPSBzaChgcHMgLXAgJHtwaWR9IC1vIGFyZ3M9IDI+L2Rldi9udWxsYCk7CiAgICAgICAgICByZXR1cm4gdHlwZW9mIGNtZCA9PT0gInN0cmluZyIgJiYgL2RzaCggfFx0KSsod2VifHllcyl8ZHNoeWVzLy50ZXN0KGNtZCk7CiAgICAgICAgfSkKICAgICAgOiBbXTsKICAgIGlmIChraWxsYWJsZS5sZW5ndGggPCBwaWRzLmxlbmd0aCkgewogICAgICBjb25zb2xlLmxvZyhgXG7imqAgIOerr+WPoyAke3B9IOS4iuaciemdniBkc2gg6L+b56iL77yIcGlkICR7cGlkcy5qb2luKCIsICIpfe+8ie+8jOS4jeWKqOWug+OAgmApOwogICAgICBjb25zb2xlLmxvZyhgICAg5omL5Yqo5YGc5o6J5ZCOOiBkc2h5ZXMgc3RhcnRgKTsKICAgICAgcmV0dXJuOwogICAgfQogICAgaWYgKGtpbGxhYmxlLmxlbmd0aCkgewogICAgICBmb3IgKGNvbnN0IHBpZCBvZiBraWxsYWJsZSkgewogICAgICAgIHNoT2soYGtpbGwgJHtwaWR9YCk7CiAgICAgICAgY29uc29sZS5sb2coYOKckyDlt7LlgZzmraLml6fov5vnqIsgJHtwaWR9YCk7CiAgICAgIH0KICAgICAgc2hPayhgc2xlZXAgMWApOwogICAgfQogIH0KICBzaE9rKGBzeXN0ZW1jdGwgc3RhcnQgJHtTRVJWSUNFX05BTUV9LnNlcnZpY2VgKTsKICBjb25zb2xlLmxvZyhg4pyTIOW3suWQr+WKqGApOwogIGNvbnNvbGUubG9nKGAgICDlpJbnvZEv5bGA5Z+f572R5YWl5Y+jOiBodHRwOi8vPOS9oOeahElQPjoke3BvcnR977yI6aaW5qyh6L+e5o6l5Zyo6K6+572u6aG16K6+5a+G56CB77yJYCk7CiAgY29uc29sZS5sb2coYCAgIOacrOacuuebtOi/njogICAgICAgIGh0dHA6Ly8xMjcuMC4wLjE6JHtob3N0UG9ydH1gKTsKfQoKYXN5bmMgZnVuY3Rpb24gY21kVW5pbnN0YWxsKCkgewogIGlmICh0eXBlb2YgcHJvY2Vzcy5nZXR1aWQgPT09ICJmdW5jdGlvbiIgJiYgcHJvY2Vzcy5nZXR1aWQoKSAhPT0gMCkgewogICAgLy8gUGx1Z2luIHJlbW92YWwgbXVzdCBydW4gaW4gVVNFUiBjb250ZXh0ICh0aGUgc3VkbyByZS1leGVjIGJlbG93IHJ1bnMKICAgIC8vIGFzIHJvb3QpLiBQcm9tcHQgZmlyc3Q7IG9ubHkgcmVtb3ZlIHdoZW4gdGhlIHVzZXIgc2F5cyB5ZXMuCiAgICBpZiAoaXNQbHVnaW5JblByb2ZpbGUoKSkgewogICAgICBjb25zb2xlLmxvZyhgXG7imqAgZHNoeWVzIOaPkuS7tuS7jeWcqCB3ZWIgcHJvZmlsZSDkuK3jgIJgKTsKICAgICAgY29uc3Qgd2FudFJlbW92ZSA9IGF3YWl0IHByb21wdFllc05vKGDinZMg5piv5ZCm5ZCM5pe25Y246L29IGRzaHllcyDmj5Lku7Y/IFt5L05dIGApOwogICAgICBpZiAod2FudFJlbW92ZSkgewogICAgICAgIHJlbW92ZVNlbGZQbHVnaW4oKTsKICAgICAgfSBlbHNlIHsKICAgICAgICBjb25zb2xlLmxvZyhg4pyTIOS/neeVmSAke1BBQ0tBR0VfTkFNRX0g5o+S5Lu2YCk7CiAgICAgIH0KICAgIH0KICAgIGNvbnN0IHJlcyA9IHNwYXduU3luYygKICAgICAgInN1ZG8iLAogICAgICBbCiAgICAgICAgYERTSF9CSU49JHtEU0hfQklOfWAsCiAgICAgICAgYERTSFlFU19IT01FPSR7aG9tZWRpcigpfWAsCiAgICAgICAgcHJvY2Vzcy5leGVjUGF0aCwKICAgICAgICBfX2ZpbGVuYW1lLAogICAgICAgICJ1bmluc3RhbGwiLAogICAgICBdLAogICAgICB7IHN0ZGlvOiAiaW5oZXJpdCIgfSwKICAgICk7CiAgICBwcm9jZXNzLmV4aXQocmVzLnN0YXR1cyA/PyAxKTsKICB9CiAgc2hPayhgc3lzdGVtY3RsIGRpc2FibGUgLS1ub3cgJHtTRVJWSUNFX05BTUV9LnNlcnZpY2UgMj4vZGV2L251bGwgfHwgdHJ1ZWApOwogIGlmIChleGlzdHNTeW5jKFNFUlZJQ0VfRklMRSkpIHJtU3luYyhTRVJWSUNFX0ZJTEUpOwogIHNoT2soYHN5c3RlbWN0bCBkYWVtb24tcmVsb2FkYCk7CiAgY29uc29sZS5sb2coYOKckyDlt7Lljbjovb0gJHtTRVJWSUNFX05BTUV9LnNlcnZpY2VgKTsKICBjb25zb2xlLmxvZyhg4oS5IOacquenu+mZpCBkc2h5ZXMg5o+S5Lu277ya6K+35Lul6Z2eIHJvb3Qg5pa55byP6L+Q6KGMIGRzaHllcyB1bmluc3RhbGwg5bm25Zue562U4oCc5piv4oCd44CCYCk7Cn0KCmZ1bmN0aW9uIGNtZFNpbXBsZShhY3Rpb24pIHsKICAvLyBzdGFydC9zdG9wL3Jlc3RhcnQgbmVlZCByb290ICh0aGlzIGJveCdzIHBvbGtpdCBhc2tzIGludGVyYWN0aXZlbHkpOwogIC8vIHNhbWUgc3VkbyBwYXR0ZXJuIGFzIHBpdWkuIHN0YXR1cyBpcyByZWFkLW9ubHkgYW5kIG11c3QgTk9UIGdvIHRocm91Z2gKICAvLyBzaE9rOiBhbiBpbmFjdGl2ZSB1bml0IGV4aXRzIDMsIHdoaWNoIGlzIGluZm9ybWF0aW9uLCBub3QgZmFpbHVyZS4KICBjb25zdCBtYXAgPSB7CiAgICBzdGFydDogYHN1ZG8gc3lzdGVtY3RsIHN0YXJ0ICR7U0VSVklDRV9OQU1FfS5zZXJ2aWNlYCwKICAgIHN0b3A6IGBzdWRvIHN5c3RlbWN0bCBzdG9wICR7U0VSVklDRV9OQU1FfS5zZXJ2aWNlYCwKICAgIHJlc3RhcnQ6IGBzdWRvIHN5c3RlbWN0bCByZXN0YXJ0ICR7U0VSVklDRV9OQU1FfS5zZXJ2aWNlYCwKICAgIHN0YXR1czogYHN5c3RlbWN0bCBzdGF0dXMgJHtTRVJWSUNFX05BTUV9LnNlcnZpY2UgLS1uby1wYWdlcmAsCiAgfTsKICBjb25zdCBjbWQgPSBtYXBbYWN0aW9uXTsKICBpZiAoIWNtZCkgewogICAgY29uc29sZS5lcnJvcihg4pyXIOacquefpeaTjeS9nDogJHthY3Rpb259YCk7CiAgICBwcm9jZXNzLmV4aXQoMSk7CiAgfQogIGlmIChhY3Rpb24gPT09ICJzdGF0dXMiKSB7CiAgICAvLyBzeXN0ZW1jdGwgc3RhdHVzIGV4aXQgY29kZXM6IDAgPSBhY3RpdmUsIDMgPSBpbmFjdGl2ZSAoaW5mb3JtYXRpb24sCiAgICAvLyBub3QgZmFpbHVyZSksIDQgPSB1bml0IGRvZXMgbm90IGV4aXN0LgogICAgdHJ5IHsKICAgICAgY29uc3Qgb3V0ID0gZXhlY1N5bmMoYCR7Y21kfSAyPiYxYCwgewogICAgICAgIGVuY29kaW5nOiAidXRmOCIsCiAgICAgICAgc3RkaW86ICJwaXBlIiwKICAgICAgfSk7CiAgICAgIGNvbnNvbGUubG9nKG91dC50cmltKCkpOwogICAgfSBjYXRjaCAoZSkgewogICAgICBpZiAoZS5zdGF0dXMgPT09IDQpIHsKICAgICAgICBjb25zb2xlLmVycm9yKGDinYwg5pyN5Yqh5pyq5a6J6KOFOiAke1NFUlZJQ0VfTkFNRX0uc2VydmljZWApOwogICAgICAgIHByb2Nlc3MuZXhpdCgxKTsKICAgICAgfQogICAgICBjb25zb2xlLmxvZyhTdHJpbmcoZS5zdGRvdXQgfHwgZS5tZXNzYWdlIHx8ICIiKS50cmltKCkpOwogICAgICBwcm9jZXNzLmV4aXQoZS5zdGF0dXMgPT09IDMgPyAwIDogMSk7CiAgICB9CiAgICByZXR1cm47CiAgfQogIHNoSW5oZXJpdChjbWQpOwp9Cgpjb25zdCBvcHRzID0gcGFyc2VBcmdzKHByb2Nlc3MuYXJndi5zbGljZSgyKSk7CmNvbnN0IGNtZCA9IG9wdHMuX1swXTsKCnN3aXRjaCAoY21kKSB7CiAgY2FzZSAiaW5zdGFsbCI6CiAgICBjbWRJbnN0YWxsKG9wdHMpOwogICAgYnJlYWs7CiAgY2FzZSAidW5pbnN0YWxsIjoKICAgIGF3YWl0IGNtZFVuaW5zdGFsbCgpOwogICAgYnJlYWs7CiAgY2FzZSAic3RhcnQiOgogIGNhc2UgInN0b3AiOgogIGNhc2UgInJlc3RhcnQiOgogIGNhc2UgInN0YXR1cyI6CiAgICBjbWRTaW1wbGUoY21kKTsKICAgIGJyZWFrOwogIGNhc2UgIi1oIjoKICBjYXNlICItLWhlbHAiOgogIGNhc2UgdW5kZWZpbmVkOgogICAgY29uc29sZS5sb2coYGRzaHllcyDigJQgRFNIIFdlYiDluLjpqbvlpJrorr7lpIfmnI3liqHvvIhucG0g5b2i5byP77yM5YWo6YOo5Yqf6IO96Ieq5YyF5ZCr77yJCgpVc2FnZToKICBkc2h5ZXMgaW5zdGFsbCBbLS1wb3J0ICR7REVGQVVMVF9QT1JUfV0gWy0tYmluZCA8aXA+XSBbLS1mb3JjZV0KICAgICAgLS1wb3J0IDxuPiAgIOi/nOeoi+WFpeWPo+err+WPo++8iOm7mOiupCAke0RFRkFVTFRfUE9SVH3vvInvvJvmnKzlnLAgaG9zdCDoh6rliqjnlKggPG4+KzEKICAgICAgLS1iaW5kIDxpcD4gIOi/nOeoi+WFpeWPo+e7keWumuWcsOWdgO+8iOm7mOiupCAxMjcuMC4wLjEg5LuF5pys5py677ybMC4wLjAuMCDlhajpg6jvvJvmiJblhbfkvZMgSVDvvIkKICAgICAgLS1mb3JjZSAgICAgIOerr+WPo+iiq+WNoOeUqOaXtuadgOatu+aXpyBkc2ggd2ViIOi/m+eoi+W5tuehrOWQr+WKqAogIGRzaHllcyBzdGFydCB8IHN0b3AgfCByZXN0YXJ0IHwgc3RhdHVzCiAgZHNoeWVzIHVuaW5zdGFsbAogICAgICDigJQg5Lqk5LqS5byP5o+Q6Zeu5piv5ZCm5ZCM5pe25Y246L29IGRzaHllcyDmj5Lku7bvvIhkc2ggcGx1Z2luIC0tcHJvZmlsZSB3ZWIgcmVtb3ZlIGRzaHllc++8iQoK5Yqf6IO977yI5YWo6YOo5Zyo5pys5YyF5YaF77yM5peg6ZyA5YW25a6D5o+S5Lu277yJOgogIOKAoiBzeXN0ZW1kIOacjeWKoTog57uI56uv5YWz6Zet5LiN5o6JIC8g5bSp5rqD6Ieq5Yqo5ouJ6LW3IC8g5byA5py66Ieq5ZCvCiAg4oCiIOWvhueggemXqOi/nOeoi+WFpeWPozogPGJpbmQ+Ojxwb3J0Pu+8jOeZu+W9lemhtSArIHNjcnlwdCDorqTor4EgKwogICAg6Ziy54iG56C0ICsg5YaF5bWM6K6+572u6aG177yb6aaW5qyh6L+e5o6l5byV5a+86K6+572u5a+G56CB77yI5Lik5qyh6L6T5YWl6aqM6K+B77yJCiAg4oCiIOi/nOeoi+mhtemdoiBwb2x5ZmlsbO+8iOe6ryBIVFRQIOS4iyByYW5kb21VVUlEIOS/ruWkje+8iQogIOKAoiBXZWIgVUnjgIzwn5OxIExBTuOAjemdouadvzog5YWl5Y+jIFVSTCArIOS6jOe7tOegge+8jOWkmuiuvuWkh+aJq+eggeWFseS6q+S8muivnQogIOKAoiDnqb/pgI/mjIflkJEgPHBvcnQ+IOerr+WPo+WNs+WPr+WFqOWklue9keS9v+eUqAoK54q25oCB5paH5Lu2OiAke1JFTU9URV9TVEFURV9GSUxFfQpVbml0IGZpbGU6ICAke1NFUlZJQ0VfRklMRX0KQmluYXJ5OiAgICAgJHtEU0hfQklOfWApOwogICAgcHJvY2Vzcy5leGl0KGNtZCAmJiBjbWQgIT09ICItaCIgJiYgY21kICE9PSAiLS1oZWxwIiA/IDEgOiAwKTsKICBkZWZhdWx0OgogICAgY29uc29sZS5lcnJvcihg4pyXIOacquefpeWRveS7pDogJHtjbWR977yILWgg5p+l55yL5biu5Yqp77yJYCk7CiAgICBwcm9jZXNzLmV4aXQoMSk7Cn0K
+#!/usr/bin/env node
+/**
+ * dshyes — DSH Web 常驻多设备服务管理器（npm 形式，模式参考 PiUI）。
+ *
+ * 一个包包含全部功能：
+ *   1. systemd 服务托管（终端关闭不掉、崩溃自动拉起、开机自启）
+ *   2. dsh 插件 bundle：远程页面 polyfill + LAN 面板 + 密码门远程入口
+ *      （vendored dshyes：登录页、scrypt 认证、防爆破、设置页）
+ *   3. Web UI 增强：右下角「📱 LAN」悬浮面板，显示入口 URL + 二维码，
+ *      手机/其他设备扫码即连进同一 Web GUI（共享同一套会话）
+ *
+ * Usage:
+ *   dshyes install [--port 3080] [--force]
+ *   dshyes start | stop | restart | status
+ *   dshyes uninstall   (prompts whether to also remove the dshyes plugin)
+ */
+
+import { execSync, spawnSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { homedir } from "node:os";
+import readline from "node:readline";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const PACKAGE_DIR = resolve(__dirname, "..");
+
+const SERVICE_NAME = "dshyes";
+const SERVICE_FILE = join("/etc/systemd/system", `${SERVICE_NAME}.service`);
+const PROFILE = "web";
+const PACKAGE_NAME = "dshyes";
+const DEFAULT_PORT = 3080;
+
+// dshyes listener state (the password-gated off-machine entry).
+const REMOTE_STATE_FILE = join(
+  process.env.DSH_HOME || join(homedir(), ".dsh"),
+  ".dshyes",
+  "dshyes.json",
+);
+
+// dsh launcher: resolved from the common npm-global location, overridable.
+const DSH_BIN =
+  process.env.DSH_BIN || join(homedir(), ".npm-global", "bin", "dsh");
+
+function sh(cmd, opts = {}) {
+  try {
+    return execSync(cmd, { encoding: "utf-8", stdio: "pipe", ...opts }).trim();
+  } catch (e) {
+    return { error: e.stderr?.trim() || e.message };
+  }
+}
+
+function shOk(cmd, opts = {}) {
+  const r = sh(cmd, opts);
+  if (typeof r === "object" && r.error) {
+    console.error(`✗ ${cmd}\n  ${r.error}`);
+    process.exit(1);
+  }
+  return r;
+}
+
+/** Like shOk, but with inherited stdio so sudo's password prompt is interactive. */
+function shInherit(cmd) {
+  const res = spawnSync("bash", ["-c", cmd], { stdio: "inherit" });
+  if (res.status !== 0) {
+    console.error(`✗ ${cmd}`);
+    process.exit(res.status ?? 1);
+  }
+}
+
+function parseArgs(argv) {
+  const opts = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--port") opts.port = argv[++i];
+    else if (a === "--bind") opts.bind = argv[++i];
+    else if (a === "--force") opts.force = true;
+    else if (a === "--unit-only") opts.unitOnly = true;
+    else opts._.push(a);
+  }
+  return opts;
+}
+
+/** Seed the dshyes state file. Default bind is 127.0.0.1 (local only);
+ *  --bind 0.0.0.0 opens all interfaces; --bind <ip> binds one specific IP.
+ *  Idempotent: an existing state file's password is preserved. */
+function seedRemoteState(port, bind) {
+  const hosts = [bind || "127.0.0.1"];
+  const stateDir = dirname(REMOTE_STATE_FILE);
+  mkdirSync(stateDir, { recursive: true });
+  if (existsSync(REMOTE_STATE_FILE)) {
+    try {
+      const existing = JSON.parse(readFileSync(REMOTE_STATE_FILE, "utf8"));
+      const changed = existing.port !== port || JSON.stringify(existing.hosts) !== JSON.stringify(hosts);
+      if (changed) {
+        existing.port = port;
+        existing.hosts = hosts;
+        writeFileSync(REMOTE_STATE_FILE, JSON.stringify(existing, null, 2) + "\n");
+        console.log(`✓ 远程入口更新: port=${port} hosts=${hosts[0]} → ${REMOTE_STATE_FILE}`);
+      } else {
+        console.log(`✓ 远程入口状态已存在，跳过播种: ${REMOTE_STATE_FILE}`);
+      }
+    } catch {
+      console.log(`✓ 远程入口状态已存在，跳过播种: ${REMOTE_STATE_FILE}`);
+    }
+    return;
+  }
+  writeFileSync(
+    REMOTE_STATE_FILE,
+    JSON.stringify(
+      { enabled: true, hosts, port, auth: null },
+      null,
+      2,
+    ) + "\n",
+  );
+  console.log(`✓ 已播种远程入口状态（首次连接在设置页设密码）: ${REMOTE_STATE_FILE}`);
+}
+
+function profileDir() {
+  return join(
+    process.env.DSH_HOME || join(homedir(), ".dsh"),
+    "profiles",
+    PROFILE,
+  );
+}
+
+function isPluginInProfile() {
+  const pkgPath = join(profileDir(), "package.json");
+  if (!existsSync(pkgPath)) return false;
+  try {
+    const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
+    return Boolean(pkg.dependencies && pkg.dependencies[PACKAGE_NAME]);
+  } catch {
+    return false;
+  }
+}
+
+/** Stage 1: add THIS package (local path) to the web profile. No root needed. */
+function installSelfPlugin() {
+  if (isPluginInProfile()) {
+    console.log(`✓ ${PACKAGE_NAME} 已在 web profile 中，跳过`);
+    return;
+  }
+  console.log(`⏳ 安装本包到 web profile: ${PACKAGE_DIR}`);
+  const r = sh(`"${DSH_BIN}" plugin --profile ${PROFILE} add "${PACKAGE_DIR}"`);
+  if (typeof r === "object" && r.error) {
+    console.error(`✗ 插件安装失败:\n  ${r.error}`);
+    process.exit(1);
+  }
+  console.log(`✓ 已安装 ${PACKAGE_NAME}（密码门远程入口 + LAN 面板生效于下次启动）`);
+}
+
+/** Ask a y/n question on a TTY. Defaults to "no" when non-interactive. */
+function promptYesNo(question) {
+  return new Promise((resolve) => {
+    if (!process.stdin.isTTY) {
+      console.log(`ℹ 非交互终端，无法提示，跳过（默认不卸载插件）`);
+      return resolve(false);
+    }
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    rl.question(question, (ans) => {
+      rl.close();
+      resolve(/^y(es)?$/i.test(ans.trim()));
+    });
+  });
+}
+
+function removeSelfPlugin() {
+  if (!isPluginInProfile()) return;
+  console.log(`⏳ 从 web profile 移除 ${PACKAGE_NAME} ...`);
+  const r = sh(`"${DSH_BIN}" plugin --profile ${PROFILE} remove ${PACKAGE_NAME}`);
+  if (typeof r === "object" && r.error) {
+    console.error(`✗ 插件移除失败:\n  ${r.error}`);
+    process.exit(1);
+  }
+  console.log(`✓ 已移除 ${PACKAGE_NAME}`);
+}
+
+function buildUnit(hostPort) {
+  const user = process.env.SUDO_USER || homedir().split("/").pop();
+  const home = process.env.DSHYES_HOME || homedir();
+  // DSH host binds loopback on hostPort; the dshyes remote listener
+  // (state file) owns the external port.
+  const content = `[Unit]
+ Description=DSH Web Server
+ After=network.target
+
+ [Service]
+ Type=simple
+ User=${user}
+ WorkingDirectory=${home}
+ Environment=HOME=${home}
+ ExecStart=${DSH_BIN} web --no-open --port ${hostPort}
+ Restart=on-failure
+ RestartSec=5
+ StandardOutput=journal
+ StandardError=journal
+
+ [Install]
+ WantedBy=multi-user.target
+ `;
+  return content;
+}
+
+function portInUse(port) {
+  const r = sh(`ss -tln 2>/dev/null | awk 'NR>1{print $4}' | grep -E "[:.]${port}$"`);
+  return typeof r === "string" && r.length > 0;
+}
+
+/** PIDs of the processes listening on `port` (empty when free). */
+function pidsOnPort(port) {
+  const r = sh(`ss -tlnp 2>/dev/null | grep -E "[:.]${port}\\b"`);
+  if (typeof r !== "string") return [];
+  return [...new Set(r.matchAll(/pid=(\d+)/g).map((m) => m[1]))];
+}
+
+function cmdInstall(opts) {
+  const port = Number(opts.port || DEFAULT_PORT);
+  if (!Number.isInteger(port) || port <= 0 || port > 65535) {
+    console.error(`✗ 无效端口: ${opts.port} (--port)`);
+    process.exit(1);
+  }
+  const hostPort = port + 1;
+  if (hostPort > 65535) {
+    console.error(`✗ 本地端口 ${hostPort}（${port}+1）超出范围`);
+    process.exit(1);
+  }
+
+  if (!existsSync(DSH_BIN)) {
+    console.error(`✗ 找不到 dsh 可执行文件: ${DSH_BIN}`);
+    console.error(`  可用 DSH_BIN=/path/to/dsh 覆盖。`);
+    process.exit(1);
+  }
+
+  const bind = opts.bind || "127.0.0.1";
+  console.log(`\n🔧 dshyes install`);
+  console.log(`   Binary:   ${DSH_BIN}`);
+  console.log(`   远程入口: ${bind}:${port}（密码门，首连在设置页设密码）`);
+  console.log(`   本地 host: 127.0.0.1:${hostPort}（自动 ${port}+1）`);
+
+  // Seed the dshyes state file (user context; idempotent).
+  if (!opts.unitOnly) seedRemoteState(port, bind);
+
+  // Fail fast if either port is taken.
+  if (!opts.unitOnly && (portInUse(port) || portInUse(hostPort))) {
+    const taken = [port, hostPort].filter(portInUse);
+    console.log(`\n⚠  端口 ${taken.join(", ")} 已被占用。`);
+    if (!opts.force) {
+      console.log(`   先停止旧进程（找到 PID 后 kill），或加 --force 继续。`);
+      process.exit(1);
+    }
+    console.log(`   --force: 继续。将自动停止占用端口的 dsh web 旧进程并硬启动。`);
+  }
+
+  // Stage 1 (user context): this package itself into the web profile.
+  if (!opts.unitOnly) installSelfPlugin();
+
+  // Stage 2 (root context): the systemd unit (same sudo re-exec as piui).
+  // The re-exec runs as root, where homedir() is /root; carry the
+  // user-context values (dsh binary path, original home) through sudo.
+  if (typeof process.getuid === "function" && process.getuid() !== 0) {
+    const args = ["install", "--port", String(port), "--unit-only"];
+    if (opts.force) args.push("--force");
+    const res = spawnSync(
+      "sudo",
+      [
+        `DSH_BIN=${DSH_BIN}`,
+        `DSHYES_HOME=${homedir()}`,
+        process.execPath,
+        __filename,
+        ...args,
+      ],
+      { stdio: "inherit" },
+    );
+    process.exit(res.status ?? 1);
+  }
+
+  writeFileSync(SERVICE_FILE, buildUnit(hostPort), "utf8");
+  console.log(`\n✓ 写入 ${SERVICE_FILE}`);
+
+  shOk(`systemctl daemon-reload`);
+  shOk(`systemctl enable ${SERVICE_NAME}.service`);
+  console.log(`✓ 已启用（开机自启）`);
+
+  // Start immediately. Re-check both ports — state may have changed
+  // since the user-stage check.
+  for (const p of [port, hostPort]) {
+    if (!portInUse(p)) continue;
+    const pids = pidsOnPort(p);
+    const killable = opts.force
+      ? pids.filter((pid) => {
+          const cmd = sh(`ps -p ${pid} -o args= 2>/dev/null`);
+          return typeof cmd === "string" && /dsh( |\t)+(web|yes)|dshyes/.test(cmd);
+        })
+      : [];
+    if (killable.length < pids.length) {
+      console.log(`\n⚠  端口 ${p} 上有非 dsh 进程（pid ${pids.join(", ")}），不动它。`);
+      console.log(`   手动停掉后: dshyes start`);
+      return;
+    }
+    if (killable.length) {
+      for (const pid of killable) {
+        shOk(`kill ${pid}`);
+        console.log(`✓ 已停止旧进程 ${pid}`);
+      }
+      shOk(`sleep 1`);
+    }
+  }
+  shOk(`systemctl start ${SERVICE_NAME}.service`);
+  console.log(`✓ 已启动`);
+  console.log(`   外网/局域网入口: http://<你的IP>:${port}（首次连接在设置页设密码）`);
+  console.log(`   本机直连:        http://127.0.0.1:${hostPort}`);
+}
+
+async function cmdUninstall() {
+  if (typeof process.getuid === "function" && process.getuid() !== 0) {
+    // Plugin removal must run in USER context (the sudo re-exec below runs
+    // as root). Prompt first; only remove when the user says yes.
+    if (isPluginInProfile()) {
+      console.log(`\n⚠ dshyes 插件仍在 web profile 中。`);
+      const wantRemove = await promptYesNo(`❓ 是否同时卸载 dshyes 插件? [y/N] `);
+      if (wantRemove) {
+        removeSelfPlugin();
+      } else {
+        console.log(`✓ 保留 ${PACKAGE_NAME} 插件`);
+      }
+    }
+    const res = spawnSync(
+      "sudo",
+      [
+        `DSH_BIN=${DSH_BIN}`,
+        `DSHYES_HOME=${homedir()}`,
+        process.execPath,
+        __filename,
+        "uninstall",
+      ],
+      { stdio: "inherit" },
+    );
+    process.exit(res.status ?? 1);
+  }
+  shOk(`systemctl disable --now ${SERVICE_NAME}.service 2>/dev/null || true`);
+  if (existsSync(SERVICE_FILE)) rmSync(SERVICE_FILE);
+  shOk(`systemctl daemon-reload`);
+  console.log(`✓ 已卸载 ${SERVICE_NAME}.service`);
+  console.log(`ℹ 未移除 dshyes 插件：请以非 root 方式运行 dshyes uninstall 并回答“是”。`);
+}
+
+function cmdSimple(action) {
+  // start/stop/restart need root (this box's polkit asks interactively);
+  // same sudo pattern as piui. status is read-only and must NOT go through
+  // shOk: an inactive unit exits 3, which is information, not failure.
+  const map = {
+    start: `sudo systemctl start ${SERVICE_NAME}.service`,
+    stop: `sudo systemctl stop ${SERVICE_NAME}.service`,
+    restart: `sudo systemctl restart ${SERVICE_NAME}.service`,
+    status: `systemctl status ${SERVICE_NAME}.service --no-pager`,
+  };
+  const cmd = map[action];
+  if (!cmd) {
+    console.error(`✗ 未知操作: ${action}`);
+    process.exit(1);
+  }
+  if (action === "status") {
+    // systemctl status exit codes: 0 = active, 3 = inactive (information,
+    // not failure), 4 = unit does not exist.
+    try {
+      const out = execSync(`${cmd} 2>&1`, {
+        encoding: "utf8",
+        stdio: "pipe",
+      });
+      console.log(out.trim());
+    } catch (e) {
+      if (e.status === 4) {
+        console.error(`❌ 服务未安装: ${SERVICE_NAME}.service`);
+        process.exit(1);
+      }
+      console.log(String(e.stdout || e.message || "").trim());
+      process.exit(e.status === 3 ? 0 : 1);
+    }
+    return;
+  }
+  shInherit(cmd);
+}
+
+const opts = parseArgs(process.argv.slice(2));
+const cmd = opts._[0];
+
+switch (cmd) {
+  case "install":
+    cmdInstall(opts);
+    break;
+  case "uninstall":
+    await cmdUninstall();
+    break;
+  case "start":
+  case "stop":
+  case "restart":
+  case "status":
+    cmdSimple(cmd);
+    break;
+  case "-h":
+  case "--help":
+  case undefined:
+    console.log(`dshyes — DSH Web 常驻多设备服务（npm 形式，全部功能自包含）
+
+Usage:
+  dshyes install [--port ${DEFAULT_PORT}] [--bind <ip>] [--force]
+      --port <n>   远程入口端口（默认 ${DEFAULT_PORT}）；本地 host 自动用 <n>+1
+      --bind <ip>  远程入口绑定地址（默认 127.0.0.1 仅本机；0.0.0.0 全部；或具体 IP）
+      --force      端口被占用时杀死旧 dsh web 进程并硬启动
+  dshyes start | stop | restart | status
+  dshyes uninstall
+      — 交互式提问是否同时卸载 dshyes 插件（dsh plugin --profile web remove dshyes）
+
+功能（全部在本包内，无需其它插件）:
+  • systemd 服务: 终端关闭不掉 / 崩溃自动拉起 / 开机自启
+  • 密码门远程入口: <bind>:<port>，登录页 + scrypt 认证 +
+    防爆破 + 内嵌设置页；首次连接引导设置密码（两次输入验证）
+  • 远程页面 polyfill（纯 HTTP 下 randomUUID 修复）
+  • Web UI「📱 LAN」面板: 入口 URL + 二维码，多设备扫码共享会话
+  • 穿透指向 <port> 端口即可全外网使用
+
+状态文件: ${REMOTE_STATE_FILE}
+Unit file:  ${SERVICE_FILE}
+Binary:     ${DSH_BIN}`);
+    process.exit(cmd && cmd !== "-h" && cmd !== "--help" ? 1 : 0);
+  default:
+    console.error(`✗ 未知命令: ${cmd}（-h 查看帮助）`);
+    process.exit(1);
+}

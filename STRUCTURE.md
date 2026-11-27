@@ -1,1 +1,172 @@
-IyBTVFJVQ1RVUkUg4oCUIGRzaHllcyDpobnnm67nu5PmnoQKCuacrOaWh+S7tumdouWQkSoq57u05oqk6ICFIC8g6LSh54yu6ICFKirvvIzmj4/ov7DmupDnoIHnmoTnm67lvZXnu4Tnu4fjgIHmr4/kuKrmqKHlnZfnmoTogYzotKPjgIHmnoTlu7rmtYHnqIvlkozliqDmlrDlip/og73nmoTop4TojIPjgIIKCueUqOaIt+WQkeaWh+aho+ingSBbYFJFQURNRS5tZGBdKFJFQURNRS5tZCnvvIjlip/og73ku4vnu43vvInjgIIKCiMjIOmhtuWxguebruW9lQoKYGBgCmRzaHllcy8K4pSc4pSA4pSAIGJpbi9kc2h5ZXMubWpzICAgICAgICAgIENMSSDlhaXlj6PvvIhzeXN0ZW1kIOacjeWKoeeuoeeQhu+8iQrilJzilIDilIAgY2xpZW50LyAgICAgICAgICAgICAgICAgV2ViIFVJIFNESyDmupDnoIHvvIjmjInlip/og73mi4bliIbvvIwxNCDkuKrnm67lvZXvvIkK4pSc4pSA4pSAIGxpYi8gICAgICAgICAgICAgICAgICAgIOacjeWKoeerr+a6kOegge+8iOaMieWKn+iDveaLhuWIhu+8jDExIOS4quaooeWdlyArIGFyY2hpdmUgdmVuZG9yZWQgKyBob21lYXNzaXN0YW5077yJCuKUnOKUgOKUgCBzY3JpcHRzL2J1aWxkLWNsaWVudC5tanMgIOWuouaIt+err+aehOW7uuiEmuacrO+8iGNsaWVudC8g4oaSIGxpYi9yZW1vdGUvY2xpZW50Lmpz77yJCuKUnOKUgOKUgCBub2RlX21vZHVsZXMvICAgICAgICAgICDlronoo4XkuqfnianvvIhnaXRpZ25vcmVk77yJCuKUnOKUgOKUgCBjb3JkaXMucGF0Y2gueW1sICAgICAgICBwcm9maWxlIHBhdGNo77yI5pys5YyF55qE5rOo5YWlIG1hcmtlciDmnaHnm67vvIkK4pSc4pSA4pSAIHBhY2thZ2UuanNvbiAgICAgICAgICAgIG5wbSDmuIXljZUgKyBEU0ggcGVlckRlcHPvvIjllK/kuIDlhaXlj6Plo7DmmI7vvIkK4pSU4pSA4pSAIFJFQURNRS5tZCAvIFNUUlVDVFVSRS5tZCAvIExJQ0VOU0UKYGBgCgoqKuS4jeaYryBnaXQgcmVwbyoqIOKAlOKAlCDliKDpmaQv56e75Yqo5YmN5YWI5aSN5Yi25YiwIGAvdG1wYCDmiJboh6rlt7Horr7lpb3lpIfku73jgIIKCiMjIOWuouaIt+err++8mmBjbGllbnQvYO+8iDE0IOS4qiBmZWF0dXJlIOebruW9le+8iQoK5rWP6KeI5Zmo5L6n5Luj56CB44CCKirkuI3mnoTlu7rliLDni6znq4vkuqfnianvvIzogIzmmK/mi7zmjqXmiJDljZXmlofku7YqKiBgbGliL3JlbW90ZS9jbGllbnQuanNg77yM55SxIERTSCBXZWIg5aOz6YCa6L+HIGB3aW5kb3cuX19Nb2R1bGVMb2FkZXJfXy5sb2FkKHtpZDoiZHNoeWVzIiwgZmFjdG9yeX0pYCDliqDovb3jgIIKCnwg55uu5b2VIHwg5YaF5a65IHwg57qmIDEzIOihjCDihpIgNTgxIOihjCB8CnwtLS18LS0tfC0tLXwtLS18CnwgYHNoZWxsL2AgfCBNb2R1bGVMb2FkZXIg5YyF6KOF5ZmoICsgY3NzIHJlZ2lzdHJ577yIT1JERVIvUEtH77yJKyDlt6Xlhbflh73mlbDvvIhyZWFkSnNvbi9tZXNzYWdlT2YvYnJvd3NlZXIvcXJEYXRhVXJpL2NvcHlUZXh0L0NvcHlJY29u77yJIHwgMTgyIHwKfCBgc2V0dGluZ3MtYWNjZXNzL2AgfCBgUmVtb3RlQWNjZXNzU2VjdGlvbmDvvIjov5znqIvlhaXlj6Porr7nva7pobXvvIzmnJ/mnJvkvJjlhYjnuqcgODDvvIkgfCA1MzggfAp8IGB2b2ljZS9zZWN0aW9uL2AgfCBgVm9pY2VTZWN0aW9uYO+8iOivremfs+iuvue9rumhte+8jOWQqyBjcmVhdGVBcGnvvIkgKyBgVm9pY2VOYXZJY29uYCB8IDI1MyB8CnwgYHZvaWNlL21pYy9gIHwgYFZvaWNlTWljQnV0dG9uYO+8iGlucHV0IGFjdGl2aXR5IOW9lemfs+aMiemSru+8iSB8IDE4OCB8CnwgYHJlbW90ZS1uYXYvYCB8IGBSZW1vdGVBY2Nlc3NOYXZJY29uYO+8iOiuvue9ruW3puagj+WFpeWPo+Wbvuagh++8iSB8IDE4NyB8CnwgYGFyY2hpdmUvYCB8ICoqdmVuZG9yZWQg5Y6L57ypIGZhY3RvcnnvvIhtaW5pZmllZO+8jOS4jeimgeaLhuWIhiAvIOS4jeimgemHjeivu++8iSoqIHwgNTYgfAp8IGB1aS1vcHRpbWl6YXRpb24vcGluY2gtZ3VhcmQvYCB8IOWPjOaMh+e8qeaUvuemgeeUqCB8IDMxIHwKfCBgdWktb3B0aW1pemF0aW9uL21vZGVsLWVkaXRvci9gIHwg5qih5Z6L6YWN572u57yW6L6R5Zmo77yIc2dsYW5nIOWFvOWuueOAgVBVVCBwYXJ0aWFsLW1lcmdl77yJIHwgMjc0IHwKfCBgdWktb3B0aW1pemF0aW9uL2tleWJvYXJkL2AgfCDplK7nm5ggZ3VhcmTvvJpFbnRlciDlj5HpgIEv5o2i6KGM5qih5byP44CBSU1FIGd1YXJk44CBY29tcG9zZXIg5o+Q5Y2HIHwgMTY5IHwKfCBgdWktb3B0aW1pemF0aW9uL3N3aXBlL2AgfCDkvqfmoI/miYvlir/vvIjlj7Pmu5HmiZPlvIAgLyDlt6bmu5HlhbPpl63vvIkgfCA1ODEgfAp8IGB1aS1vcHRpbWl6YXRpb24vbGlnaHRib3gvYCB8IOWbvueJhyBsaWdodGJveCB8IDg3IHwKfCBgdWktb3B0aW1pemF0aW9uL3Nlc3Npb24tbWVudS9gIHwg5Lya6K+d6ZW/5oyJ6I+c5Y2V77yIZXhwb3J0IC8gZGVsZXRlIC8gcmVuYW1l77yJIHwgMTYzIHwKfCBgaG9tZWFzc2lzdGFudC9gIHwg5a625bqt5pm66IO95Luq6KGo55uY6IGK5aSp6IqC54K577yIYGhhRGFzaGJvYXJkVmlld2AgKyBgaGFEYXNoYm9hcmREZWZpbml0aW9uYCArIGBpbml0SGFEYXNoYm9hcmRg77yJIHwgMjE1IHwKfCBgYXBwbHkvYCB8IGBhcHBseShjdHgpYCDkuLvlhaXlj6MgKyBleHBvcnRz77yIYHthcHBseSwgaW5qZWN0fWDvvIkrIOWFs+mXrSB3cmFwcGVyIHwgODEgfAoKKirnuqbmnZ8qKgoKLSDpobrluo/mlY/mhJ/vvJpgc2NyaXB0cy9idWlsZC1jbGllbnQubWpzYCDnmoQgYFBBUlRTYCDliJfooajlsLHmmK/llK/kuIDnmoTnnJ/nm7jmupDvvIwqKuayv+eUqOWOnyBgY2xpZW50LmpzYCDnmoTlrZfoioLluo8qKuOAggotIGBzaGVsbC9gIOWSjCBgYXBwbHkvYCDotJ/otKMgd3JhcHBlcu+8m+WFtuWug+ebruW9leWPqui+k+WHuiBmZWF0dXJlIOS7o+egge+8iOmhtuWxgiBgY29uc3RgIC8gYGZ1bmN0aW9uYCAvIGByZWdpc3RlcmDvvInjgIIKLSAqKuS4jeimgee8lui+kSBgbGliL3JlbW90ZS9jbGllbnQuanNgKiog4oCU4oCUIOS4i+asoeaehOW7uuS8muiiq+mdmem7mOimhuebluOAguaUuSBgY2xpZW50L2Ag6YeM55qE5a+55bqU55uu5b2V44CCCgojIyDmnI3liqHnq6/vvJpgbGliL2DvvIjmjInlip/og73mi4bliIbvvIkKCnwg6Lev5b6EIHwg6IGM6LSjIHwg57qmIDjigJM0NjQg6KGMIHwKfC0tLXwtLS18LS0tfAp8IGBob3N0LmpzYCB8ICoq6JaE57yW5o6S5ZmoKirvvIjljp8gMTQ2MiDooYzvvIwyMDgg6KGMIGluY2wuIOWktOazqOmHiu+8ieOAguWvvOWHuiBgbmFtZT0iZHNoeWVzImAgKyBgaW5qZWN0YCDmlbDnu4TvvJvoo4XphY0gYGN0eC5lZmZlY3Rg77yIcHJlZml4IOazqOWGjO+8ieWSjCBgY3R4LmluamVjdGDvvIhleGFjdCDms6jlhozvvIkgfCAyMDggfAp8IGBsYW4vYCB8IExBTiDpnaLmnb/vvJpgTUFSS0VSYCAvIGBsYW5BZGRyZXNzZXNgIC8gYHBhbmVsVGFyZ2V0YCAvIGBidWlsZEluamVjdGVkQmxvY2tgIC8gYGluamVjdEJsb2NrYCAvIGByZW1vdGVQb3J0RnJvbVN0YXRlYCAvIGBjcmVhdGVQcm94eUhhbmRsZXJgIHwgMTUzIHwKfCBgc2V0dGluZ3MvYCB8IOmAmueUqOmFjee9riBBUEnvvIhgL2RzaHllcy9hcGkvZ2VuZXJhbGDvvInvvJpHRVQvUFVU77yMYE9iamVjdC5hc3NpZ25gIG1lcmdlIHwgNDUgfAp8IGBwcm92aWRlci1lZGl0b3IvYCB8IOaooeWei+mFjee9riBZTUwg6Kej5p6QL+WGmeWbniArIHNldHRpbmdzL3Byb2JlLW1vZGVsIGhhbmRsZXLvvIhhdXRob3JlZCBwYXJ0aWFsLW1lcmdlIFBVVCArIGBzdXBwb3J0c0RldmVsb3BlclJvbGVgIOWQjOatpe+8iSB8IDQ2NCB8CnwgYHZvaWNlL2AgfCBBU1Ig6YWN572u77yIYHZvaWNlLWFzci5qc29uYO+8ie+8mkdFVC9QVVQv5o6i5rWLIG1vZGVscyArIFBPU1QgYC9hc3JgIOi9rOW9lSB8IDE2NSB8CnwgYGltZ2dlbi9gIHwgQ29tZnlVSSDnlJ/lm77vvIh0MmkvaTJp77yJ77yaYnVpbGRUMmlHcmFwaCAvIGJ1aWxkSTJpR3JhcGggLyBwb2xsRm9ySW1hZ2VzIC8gdXBsb2FkUmVmZXJlbmNlSW1hZ2UgLyBOIGAvaW1nLWdlbmAgfCAyODAgfAp8IGBzZXNzaW9ucy9gIHwg5Lya6K+dIGZpbGUtY29udGVudCAvIHJlbmFtZSAvIGV4cG9ydCAvIGRlbGV0Ze+8iGZpbGUtc3lzdGVtLXdhbGsgYnkgYC5kc2gvc2Vzc2lvbnMvPGdyb3VwPi88c2Vzc2lvbj5g77yJIHwgMTM2IHwKfCBgaG9tZWFzc2lzdGFudC9gIHwg5a625bqt5pm66IO96ZuG5oiQ77yaYGhvbWVhc3Npc3RhbnQuanNg77yISG9tZUFzc2lzdGFudENsaWVudCArIEhvbWVBc3Npc3RhbnRXc0NsaWVudO+8iSArIGBkYXNoYm9hcmQuanNg77yIREFTSEJPQVJEX01FVEFfS0lORCArIERhc2hib2FyZFNuYXBzaG9077yJICsgYGNvbmZpZy5qc2DvvIhyZWFkSGFTZXR0aW5ncyDlkIjlubbpu5jorqTlgLzvvIkgKyBgdG9vbHMuanNg77yIMTQg5LiqIGhhXyog5bel5YW377yJICsgYGluZGV4LmpzYO+8iGFwcGx5SGHvvJrphY3nva7or7vlj5YgKyBjbGllbnQvd3MgKyBjdHguZWZmZWN0ICsg5rOo5YaMIDE0IOW3peWFtyArIHRvb2xzL3ByZS1leGVjdXRlIOWuoeaJuemXqO+8iSB8IDEyIHwKfCBgYXBpL3JlYWQtYm9keS5qc2AgfCBgcmVhZEJvZHkocmVxKWAg5YWx55So5bCP5bel5YW3IHwgOCB8CnwgYHJlbW90ZS9ob3N0LmpzYCB8ICoqdmVuZG9yZWQg6L+c56iL5YWl5Y+jKirvvIjnmbvlvZXpobXjgIFzY3J5cHQg6K6k6K+B44CB6Ziy54iG56C044CB6L2s5Y+R77yJ77yM5LiN5YqoIHwgMTM0NyB8CnwgYHJlbW90ZS9jbGllbnQuanNgIHwgV2ViIFVJIFNESyBidW5kbGXvvIjmnoTlu7rkuqfnianvvIwqKuS4jeimgeaJi+aUuSoq77yJIHwgMzIyOCB8CnwgYGFyY2hpdmUvYCB8IHZlbmRvcmVkIOW9kuaho+euoeeQhuWZqO+8iOa6kOiHqiBgQG1pY2hlbmdhaS9kc2gtYXJjaGl2ZS1tYW5hZ2VyYO+8jDE3IOaWh+S7tu+8jCoq5LiN6KaB6YeN6K+7L+S4jeimgeaLhuWIhioq77yJIHwg4oCUIHwKfCBgdmVuZG9yL3FyY29kZS5qc2AgfCB2ZW5kb3JlZCBRUiBlbmNvZGVy77yITUlU77yJIHwgMjI5NyB8CgojIyMg56uv54K55riF5Y2VCgoqKmN0eC5lZmZlY3TvvIjliY3nvIAgYC9kc2h5ZXMvYXBpYO+8jOa1geW8j++8iSoqCgp8IOerr+eCuSB8IGhhbmRsZXIgfAp8LS0tfC0tLXwKfCBgL2RzaHllcy9hcGkvc2V0dGluZ3NgIHwgYGNyZWF0ZVNldHRpbmdzSGFuZGxlcmDvvIhHRVQgNDA0L3BhcnNl4oaSMjAw77ybUFVUIHBhcnRpYWwtbWVyZ2UgUFVU77yJIHwKfCBgL2RzaHllcy9hcGkvcHJvYmUtbW9kZWxgIHwgYGNyZWF0ZVByb2JlTW9kZWxIYW5kbGVyYO+8iEdFVO+8iSB8CnwgYC9kc2h5ZXMvYXBpL2Fzci1zZXR0aW5nc2AgfCBgY3JlYXRlQXNyU2V0dGluZ3NIYW5kbGVyYO+8iEdFVC9QVVQvY2xlYXLvvIkgfAp8IGAvZHNoeWVzL2FwaS9hc3ItbW9kZWxzYCB8IGBjcmVhdGVBc3JNb2RlbHNIYW5kbGVyYO+8iEdFVCDlnLDlnYDmjqLmtYvvvIkgfAp8IGAvZHNoeWVzL2FwaS9hc3JgIHwgYGNyZWF0ZUFzckhhbmRsZXJg77yIUE9TVCDkuIrkvKAgd2VibeKGkui9rOW9le+8iSB8CnwgYC9kc2h5ZXMvYXBpL2ltZy1nZW5gIHwgYGNyZWF0ZUltZ0dlbkhhbmRsZXJg77yIR0VUIOeKtuaAgSAvIFBPU1QgdDJpwrdpMmnvvIkgfAp8IGAvZHNoeWVzL2FwaS9pbWctZ2VuL2ZpbGU/bmFtZT08Zj5gIHwg5ZCM5LiAIGhhbmRsZXLvvIhHRVQg5Zu+54mH5paH5Lu277yJIHwKCioqY3R4LmluamVjdO+8iGV4YWN0IOazqOWGjO+8jOWcqCBwcm94eSDkuYvliY3vvIkqKgoKfCDnq6/ngrkgfCBoYW5kbGVyIHwKfC0tLXwtLS18CnwgYC9kc2h5ZXMvYXBpL2ZpbGUtY29udGVudD9wYXRoPTxhYnM+YCB8IGBjcmVhdGVGaWxlQ29udGVudEhhbmRsZXJg77yIR0VU77yJIHwKfCBgL2RzaHllcy9hcGkvZ2VuZXJhbGAgfCBgZ2VuZXJhbEhhbmRsZXJg77yIR0VUL1BVVO+8iSB8CnwgYC9kc2h5ZXMvYXBpL3Nlc3Npb24vcmVuYW1lYCB8IGBjcmVhdGVTZXNzaW9uUmVuYW1lSGFuZGxlcmDvvIhQT1NU77yJIHwKfCBgL2RzaHllcy9hcGkvc2Vzc2lvbi9leHBvcnRgIHwgYGNyZWF0ZVNlc3Npb25FeHBvcnRIYW5kbGVyYO+8iEdFVO+8iSB8CnwgYC9kc2h5ZXMvYXBpL3Nlc3Npb24vZGVsZXRlYCB8IGBjcmVhdGVTZXNzaW9uRGVsZXRlSGFuZGxlcmDvvIhQT1NU77yJIHwKCioq5pyr5bC+IHByZWZpeO+8iOacgOWQjuazqOWGjO+8jOWFnOW6lei9rOWPke+8iSoqCgp8IOerr+eCuSB8IGhhbmRsZXIgfAp8LS0tfC0tLXwKfCBgL2RzaHllcy9hcGlg77yIcHJlZml477yJIHwgYGNyZWF0ZVByb3h5SGFuZGxlcmDvvIjovazlj5HliLDov5znq6/lhaXlj6Pnq6/lj6PvvIkgfAoK5omA5pyJIHByZWZpeCDnq6/ngrnnlLEgYGN0eC53ZWJTZXJ2ZXIucmVnaXN0ZXIoe2tpbmQ6InByZWZpeCIsIHBhdGg6Ii9kc2h5ZXMvYXBpLzxuYW1lPiIsIC4uLn0pYCDms6jlhozvvIxleGFjdCDnq6/ngrnnlLEgYGN0eC5pbmplY3RgIOazqOWGjOOAggoKKipIb21lIEFzc2lzdGFudCDmsqHmnIkgSFRUUCDnq6/ngrkqKiDigJTigJQgMTQg5LiqIGBoYV8qYCDlt6XlhbfpgJrov4cgYGN0eC50b29scy5yZWdpc3RlcihkZWZpbmVUb29sKHsuLi59KSlgIOazqOWGjO+8jOWuoeaJuemXqOmAmui/hyBgY3R4Lm9uKCJ0b29scy9wcmUtZXhlY3V0ZSIsIC4uLilgIOaMgui9ve+8m+iuvue9ruWGmeWFpemAmueUqOmFjee9ruaWh+S7tu+8iGB+Ly5kc2gvLmRzaHllcy9kc2h5ZXMtZ2VuZXJhbC5qc29uYO+8ieeahCBgaGFFbmFibGVkYCAvIGBoYUJhc2VVcmxgIC8gYGhhVG9rZW5gIC8gYGhhUmVxdWlyZUFwcHJvdmFsYCAvIGBoYUFsbG93ZWREb21haW5zYOOAggoKIyMg5p6E5bu6IC8g6aqM6K+BCgpgYGBzaAojIOaUuSBjbGllbnQvIOmHjOeahOa6kOeggeWQju+8mgpub2RlIHNjcmlwdHMvYnVpbGQtY2xpZW50Lm1qcyAgICAgICAgICAjIOmHjeaWsOeUn+aIkCBsaWIvcmVtb3RlL2NsaWVudC5qc++8iGJ5dGUtb3JkZXIg5L+d6K+B77yJCgojIOaUuSBsaWIvIOWQju+8iOivreazlSArIOWvvOWHuuajgOafpe+8ie+8mgpub2RlIC0tY2hlY2sgbGliL2hvc3QuanMgbGliL2xhbi9pbmRleC5qcyBsaWIvc2V0dGluZ3MvaW5kZXguanMgXAogIGxpYi9wcm92aWRlci1lZGl0b3IvaW5kZXguanMgbGliL3ZvaWNlL2luZGV4LmpzIGxpYi9pbWdnZW4vaW5kZXguanMgXAogIGxpYi9zZXNzaW9ucy9pbmRleC5qcyBsaWIvYXBpL3JlYWQtYm9keS5qcyBcCiAgbGliL2hvbWVhc3Npc3RhbnQvaG9tZWFzc2lzdGFudC5qcyBsaWIvaG9tZWFzc2lzdGFudC9kYXNoYm9hcmQuanMgXAogIGxpYi9ob21lYXNzaXN0YW50L2NvbmZpZy5qcyBsaWIvaG9tZWFzc2lzdGFudC90b29scy5qcyBsaWIvaG9tZWFzc2lzdGFudC9pbmRleC5qcwoKIyDnq6/liLDnq68gc21va2UgdGVzdO+8iOingSBSRUFETUUg5a6J5YWo56ug6IqC77yb6ZyAIERTSCBob3N0IOi/kOihjO+8ie+8mgojIERTSF9IT01FPX4vLmRzaCBub2RlIGxpYi9ob3N0LmpzICAjIOS4jeeUseacrOS7k+W6k+ebtOaOpei/kOihjO+8jOeUsSBEU0gg5rOo5YWlCmBgYAoKKirph43opoHkuI3lj5jph48qKgoKLSBgbGliL3JlbW90ZS9jbGllbnQuanNgIOaYr+aehOW7uuS6p+eJqSDigJTigJQg55u05o6l57yW6L6R5Lya5Zyo5LiL5qyh5p6E5bu65pe26KKr6KaG55uW44CCCi0gYGxpYi9hcmNoaXZlL2Ag5ZKMIGBsaWIvdmVuZG9yL3FyY29kZS5qc2AgdmVuZG9yZWQg4oCU4oCUIOS4jeimgemHjeWGmeOAgeS4jeimgeaLhuOAggotIGBsaWIvcmVtb3RlL2hvc3QuanNgIHZlbmRvcmVkIOi/nOeoi+WFpeWPoyDigJTigJQg5LiN6KaB6YeN5YaZ44CCCi0gKipKU1gg5p6E5bu65b+F6aG755SoIEJhYmVsIOaooeW8jyBganN4cygidGFnIiwge3N0eWxlOiAuLi4sIGNoaWxkcmVuOiBbLi4uXX0pYCoq77yM5LiN6IO955So5pen5byPIHZhcmlhZGljIOiwg+eUqCBganN4cygidGFnIiwge3N0eWxlOiAuLi59LCBjaGlsZDEsIGNoaWxkMilg44CCUmVhY3QgMTguMy4xIOeahCBqc3gtcnVudGltZSDnrb7lkI3mmK8gYGpzeHModHlwZSwgY29uZmlnLCBrZXksIHNvdXJjZSwgc2VsZilgIOKAlCDnrKzkuInkuKrkvY3nva7lj4LmlbDkvJrooqvlvZPkvZwgYGtleWAg6ICM5LiN5piv5a2Q5YWD57Sg77yM5a+86Ie0IG91dGVyIGRpdiDmuLLmn5PkuLrnqbrjgIJgY2xpZW50L2hvbWVhc3Npc3RhbnQvaW5kZXguanNgIOabvuWboCBgbGliL3JlbW90ZS9jbGllbnQuanNgIOi/h+aXtuacqumHjeW7uuiAjOWkjeeOsOatpOmXrumimO+8iDIwMjYtMTEtMjbvvInjgILkv67mlLkgY2xpZW50LyDlkI7lv4XpobsgYG5vZGUgc2NyaXB0cy9idWlsZC1jbGllbnQubWpzYCDph43lu7rvvIzlkKbliJnpu5HmoYbnmb3lsY/jgIIKCiMjIOWmguS9leWKoOS4gOS4quaWsOWKn+iDvQoKYGBgCmNsaWVudC8gICAgICAgICAgICAgICAgICAgICAgICAjIOWuouaIt+err++8iFNESyDkvqfvvIkK4pSc4pSA4pSAIDxmZWF0dXJlLW5hbWVzcGFjZT4vICAgICAgICMg5bWM5aWX55uu5b2V77yI55So5L2g55qEIHNsdWfvvIkK4pSCICAg4pSU4pSA4pSAIDxzdWI+LyAgICAgICAgICAgICAgICAgIyDlrZDnibnlvoHvvIjlj6/pgInvvIkK4pSCICAgICAgIOKUlOKUgOKUgCBpbmRleC5qcyAgICAgICAgICAgIyDmqKHlnZfku6PnoIHvvIjkuI3opoEgd3JhcHBlcu+8iQrilIIKbGliLyAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5pyN5Yqh56uv77yIaG9zdCDkvqfvvIkK4pSU4pSA4pSAIDxmZWF0dXJlLW5hbWVzcGFjZT4vCiAgICDilJTilIDilIAgaW5kZXguanMgICAgICAgICAgICAgICAjIGhhbmRsZXIv6YC76L6R5qih5Z2X77yI5LiN6KaB6aG25bGCIEFQSSByb3V0Ze+8iQpgYGAKCioq5a6i5oi356uv5L6n5q2l6aqkKioKCjEuIOW7uiBgY2xpZW50LzxmZWF0dXJlPi9pbmRleC5qc2DvvIzlhpkgZmVhdHVyZSDku6PnoIHvvIjpobblsYIgYGNvbnN0YC9gZnVuY3Rpb25gL2ByZWdpc3RlcmDvvIwqKuS4jeimgSBgbW9kdWxlLmV4cG9ydHNgKiog4oCU4oCUIOaLvOaOpeWIsCBidW5kbGUg6YeM77yJ44CCCjIuIOe8lui+kSBgc2NyaXB0cy9idWlsZC1jbGllbnQubWpzYCDnmoQgYFBBUlRTYCDmlbDnu4TvvIzmj5LlhaUgYDxmZWF0dXJlPi9pbmRleC5qc2Ag6Lev5b6E77yI5oyJ5L6d6LWW6aG65bqP5pS+572u77yJ44CCCjMuIOi3kSBgbm9kZSBzY3JpcHRzL2J1aWxkLWNsaWVudC5tanNgIOKAlOKAlCDmo4Dmn6XnlJ/miJDnmoQgYGxpYi9yZW1vdGUvY2xpZW50LmpzYCDooYzmlbDlkowgYnl0ZSBkaWZm44CCCgoqKuacjeWKoeerr+S+p+atpemqpCoqCgoxLiDlu7ogYGxpYi88ZmVhdHVyZT4vaW5kZXguanNg77yM5a+85Ye654us56uL55qEIGhhbmRsZXIg5bel5Y6C77yIYGNyZWF0ZVh4eEhhbmRsZXIoZGVwcylgIOaooeW8j++8ieOAggoyLiDlnKggYGxpYi9ob3N0LmpzYCDpobbpg6jliqAgaW1wb3J0ICsg6KOF6YWN6LCD55So77yIYGN0eC5lZmZlY3RgIGZvciBwcmVmaXggLyBgY3R4LmluamVjdGAgZm9yIGV4YWN077yJ44CCCjMuIOWcqCBgU1RSVUNUVVJFLm1kYCDlkowgYFJFQURNRS5tZGAg5pu05paw5qih5Z2X6KGoICsg56uv54K55riF5Y2V44CCCgoqKuS4u+WFpeWPo+azqOWGjOmhuuW6j++8iOS4jeimgeS6pOWPie+8iSoqCgpgYGAKY2xpZW50L3NoZWxsLyAgICAgICAgICAgICAgICAgICMgMC4g5YyF6KOFICsgY3NzICsgaGVscGVyc++8iOacgOWFiOaLvOaOpe+8iQouLi5jbGllbnQvPGZlYXR1cmU+LyAgICAgICAgICAgIyBOLiDmjInlrp7pmYXkvp3otZbluo8KY2xpZW50L2FwcGx5LyAgICAgICAgICAgICAgICAgICMgTS4g5Li75YWl5Y+jIGFwcGx5KCkgKyBleHBvcnRz77yI5pyA5ZCO5ou85o6l77yJCmBgYAoKIyMg5o6S6Zmk6aG577yI56Gu6K6k5LiN6L+b5YyF77yJCgotIGBub2RlX21vZHVsZXMvYO+8iOS+nei1luebruW9le+8iQotIGBiaW4vZHNoeWVzLm1qc2Ag5pys6LqrKirkuI3lnKgqKiBgZmlsZXNgIOaVsOe7hOS4re+8iGBmaWxlcz1bImxpYiIsImJpbiIsImNvcmRpcy5wYXRjaC55bWwiXWDvvIxDTEkg6YCa6L+HIG5wbSBiaW4g6ZO+5o6l77yJCi0gdmVuZG9yZWQg55qEIGBsaWIvcmVtb3RlL2hvc3QuanNgIC8gYGxpYi9hcmNoaXZlL2AgLyBgbGliL3ZlbmRvci9xcmNvZGUuanNgIOS4jei/m+S7u+S9lSBidWlsZOOAggoKIyMg5b2T5YmN54q25oCB77yIMC4xLjDvvIkKCi0g4pyFIGNsaWVudCAxNC1mb2xkZXIgc3BsaXTvvIhieXRlLWlkZW50aWNhbCDliY0gMTMgcGFydHPvvIzmlrDlop4gaG9tZWFzc2lzdGFudO+8jDE0IHBhcnRz77yJCi0g4pyFIGxpYiBzcGxpdO+8iOiWhOe8luaOkuWZqCArIDEwIOaooeWdlyArIHZlbmRvcmVk77yJCi0g4pyFIOW9kuaho+euoeeQhuWZqO+8iHZlbmRvcmVk77yJCi0g4pyFIOmAmueUqOmFjee9riAvIEFTUiAvIHByb3ZpZGVyLWVkaXRvciAvIGltZy1nZW4gLyBzZXNzaW9uc++8iOmDveaciSBoYW5kbGVy77yJCi0g4pyFIEhvbWUgQXNzaXN0YW50IOmbhuaIkO+8iDE0IOS4qiBoYV8qIOW3peWFtyArIHRvb2xzL3ByZS1leGVjdXRlIOWuoeaJuemXqCArIOS7quihqOebmOiBiuWkqeiKgueCuSArIOmAmueUqOmFjee9ruWIh+aNou+8iQotIOKaoO+4jyAyMDI2LTExLTI277ya5Y+R546wIGBsaWIvcmVtb3RlL2NsaWVudC5qc2Ag6L+H5pe25pyq6YeN5bu6IOKGkiBKU1gg55So5pen5byPIHZhcmlhZGljIOaooeW8jyDihpIgb3V0ZXIgZGl2IOa4suafk+S4uuepuum7keahhuOAgua6kOeggSBgY2xpZW50L2hvbWVhc3Npc3RhbnQvaW5kZXguanNgIOacrOW3suaYr+ato+ehriBCYWJlbCDmqKHlvI/vvIhgY2hpbGRyZW46IFsuLi5dYO+8ie+8jOS7hemcgCBgbm9kZSBzY3JpcHRzL2J1aWxkLWNsaWVudC5tanNgIOWNs+WPr+aBouWkjeOAgioq5L+u5pS5IGNsaWVudC8g5b+F6aG76YeN5bu6KirjgIIK
+# STRUCTURE — dshyes 项目结构
+
+本文件面向**维护者 / 贡献者**，描述源码的目录组织、每个模块的职责、构建流程和加新功能的规范。
+
+用户向文档见 [`README.md`](README.md)（功能介绍）。
+
+## 顶层目录
+
+```
+dshyes/
+├── bin/dshyes.mjs          CLI 入口（systemd 服务管理）
+├── client/                 Web UI SDK 源码（按功能拆分，14 个目录）
+├── lib/                    服务端源码（按功能拆分，11 个模块 + archive vendored + homeassistant）
+├── scripts/build-client.mjs  客户端构建脚本（client/ → lib/remote/client.js）
+├── node_modules/           安装产物（gitignored）
+├── cordis.patch.yml        profile patch（本包的注入 marker 条目）
+├── package.json            npm 清单 + DSH peerDeps（唯一入口声明）
+└── README.md / STRUCTURE.md / LICENSE
+```
+
+**不是 git repo** —— 删除/移动前先复制到 `/tmp` 或自己设好备份。
+
+## 客户端：`client/`（14 个 feature 目录）
+
+浏览器侧代码。**不构建到独立产物，而是拼接成单文件** `lib/remote/client.js`，由 DSH Web 壳通过 `window.__ModuleLoader__.load({id:"dshyes", factory})` 加载。
+
+| 目录 | 内容 | 约 13 行 → 581 行 |
+|---|---|---|---|
+| `shell/` | ModuleLoader 包装器 + css registry（ORDER/PKG）+ 工具函数（readJson/messageOf/browseer/qrDataUri/copyText/CopyIcon） | 182 |
+| `settings-access/` | `RemoteAccessSection`（远程入口设置页，期望优先级 80） | 538 |
+| `voice/section/` | `VoiceSection`（语音设置页，含 createApi） + `VoiceNavIcon` | 253 |
+| `voice/mic/` | `VoiceMicButton`（input activity 录音按钮） | 188 |
+| `remote-nav/` | `RemoteAccessNavIcon`（设置左栏入口图标） | 187 |
+| `archive/` | **vendored 压缩 factory（minified，不要拆分 / 不要重读）** | 56 |
+| `ui-optimization/pinch-guard/` | 双指缩放禁用 | 31 |
+| `ui-optimization/model-editor/` | 模型配置编辑器（sglang 兼容、PUT partial-merge） | 274 |
+| `ui-optimization/keyboard/` | 键盘 guard：Enter 发送/换行模式、IME guard、composer 提升 | 169 |
+| `ui-optimization/swipe/` | 侧栏手势（右滑打开 / 左滑关闭） | 581 |
+| `ui-optimization/lightbox/` | 图片 lightbox | 87 |
+| `ui-optimization/session-menu/` | 会话长按菜单（export / delete / rename） | 163 |
+| `homeassistant/` | 家庭智能仪表盘聊天节点（`haDashboardView` + `haDashboardDefinition` + `initHaDashboard`） | 215 |
+| `apply/` | `apply(ctx)` 主入口 + exports（`{apply, inject}`）+ 关闭 wrapper | 81 |
+
+**约束**
+
+- 顺序敏感：`scripts/build-client.mjs` 的 `PARTS` 列表就是唯一的真相源，**沿用原 `client.js` 的字节序**。
+- `shell/` 和 `apply/` 负责 wrapper；其它目录只输出 feature 代码（顶层 `const` / `function` / `register`）。
+- **不要编辑 `lib/remote/client.js`** —— 下次构建会被静默覆盖。改 `client/` 里的对应目录。
+
+## 服务端：`lib/`（按功能拆分）
+
+| 路径 | 职责 | 约 8–464 行 |
+|---|---|---|
+| `host.js` | **薄编排器**（原 1462 行，208 行 incl. 头注释）。导出 `name="dshyes"` + `inject` 数组；装配 `ctx.effect`（prefix 注册）和 `ctx.inject`（exact 注册） | 208 |
+| `lan/` | LAN 面板：`MARKER` / `lanAddresses` / `panelTarget` / `buildInjectedBlock` / `injectBlock` / `remotePortFromState` / `createProxyHandler` | 153 |
+| `settings/` | 通用配置 API（`/dshyes/api/general`）：GET/PUT，`Object.assign` merge | 45 |
+| `provider-editor/` | 模型配置 YML 解析/写回 + settings/probe-model handler（authored partial-merge PUT + `supportsDeveloperRole` 同步） | 464 |
+| `voice/` | ASR 配置（`voice-asr.json`）：GET/PUT/探测 models + POST `/asr` 转录 | 165 |
+| `imggen/` | ComfyUI 生图（t2i/i2i）：buildT2iGraph / buildI2iGraph / pollForImages / uploadReferenceImage / N `/img-gen` | 280 |
+| `sessions/` | 会话 file-content / rename / export / delete（file-system-walk by `.dsh/sessions/<group>/<session>`） | 136 |
+| `homeassistant/` | 家庭智能集成：`homeassistant.js`（HomeAssistantClient + HomeAssistantWsClient） + `dashboard.js`（DASHBOARD_META_KIND + DashboardSnapshot） + `config.js`（readHaSettings 合并默认值） + `tools.js`（14 个 ha_* 工具） + `index.js`（applyHa：配置读取 + client/ws + ctx.effect + 注册 14 工具 + tools/pre-execute 审批门） | 12 |
+| `api/read-body.js` | `readBody(req)` 共用小工具 | 8 |
+| `remote/host.js` | **vendored 远程入口**（登录页、scrypt 认证、防爆破、转发），不动 | 1347 |
+| `remote/client.js` | Web UI SDK bundle（构建产物，**不要手改**） | 3228 |
+| `archive/` | vendored 归档管理器（源自 `@michengai/dsh-archive-manager`，17 文件，**不要重读/不要拆分**） | — |
+| `vendor/qrcode.js` | vendored QR encoder（MIT） | 2297 |
+
+### 端点清单
+
+**ctx.effect（前缀 `/dshyes/api`，流式）**
+
+| 端点 | handler |
+|---|---|
+| `/dshyes/api/settings` | `createSettingsHandler`（GET 404/parse→200；PUT partial-merge PUT） |
+| `/dshyes/api/probe-model` | `createProbeModelHandler`（GET） |
+| `/dshyes/api/asr-settings` | `createAsrSettingsHandler`（GET/PUT/clear） |
+| `/dshyes/api/asr-models` | `createAsrModelsHandler`（GET 地址探测） |
+| `/dshyes/api/asr` | `createAsrHandler`（POST 上传 webm→转录） |
+| `/dshyes/api/img-gen` | `createImgGenHandler`（GET 状态 / POST t2i·i2i） |
+| `/dshyes/api/img-gen/file?name=<f>` | 同一 handler（GET 图片文件） |
+
+**ctx.inject（exact 注册，在 proxy 之前）**
+
+| 端点 | handler |
+|---|---|
+| `/dshyes/api/file-content?path=<abs>` | `createFileContentHandler`（GET） |
+| `/dshyes/api/general` | `generalHandler`（GET/PUT） |
+| `/dshyes/api/session/rename` | `createSessionRenameHandler`（POST） |
+| `/dshyes/api/session/export` | `createSessionExportHandler`（GET） |
+| `/dshyes/api/session/delete` | `createSessionDeleteHandler`（POST） |
+
+**末尾 prefix（最后注册，兜底转发）**
+
+| 端点 | handler |
+|---|---|
+| `/dshyes/api`（prefix） | `createProxyHandler`（转发到远端入口端口） |
+
+所有 prefix 端点由 `ctx.webServer.register({kind:"prefix", path:"/dshyes/api/<name>", ...})` 注册，exact 端点由 `ctx.inject` 注册。
+
+**Home Assistant 没有 HTTP 端点** —— 14 个 `ha_*` 工具通过 `ctx.tools.register(defineTool({...}))` 注册，审批门通过 `ctx.on("tools/pre-execute", ...)` 挂载；设置写入通用配置文件（`~/.dsh/.dshyes/dshyes-general.json`）的 `haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`。
+
+## 构建 / 验证
+
+```sh
+# 改 client/ 里的源码后：
+node scripts/build-client.mjs          # 重新生成 lib/remote/client.js（byte-order 保证）
+
+# 改 lib/ 后（语法 + 导出检查）：
+node --check lib/host.js lib/lan/index.js lib/settings/index.js \
+  lib/provider-editor/index.js lib/voice/index.js lib/imggen/index.js \
+  lib/sessions/index.js lib/api/read-body.js \
+  lib/homeassistant/homeassistant.js lib/homeassistant/dashboard.js \
+  lib/homeassistant/config.js lib/homeassistant/tools.js lib/homeassistant/index.js
+
+# 端到端 smoke test（见 README 安全章节；需 DSH host 运行）：
+# DSH_HOME=~/.dsh node lib/host.js  # 不由本仓库直接运行，由 DSH 注入
+```
+
+**重要不变量**
+
+- `lib/remote/client.js` 是构建产物 —— 直接编辑会在下次构建时被覆盖。
+- `lib/archive/` 和 `lib/vendor/qrcode.js` vendored —— 不要重写、不要拆。
+- `lib/remote/host.js` vendored 远程入口 —— 不要重写。
+- **JSX 构建必须用 Babel 模式 `jsxs("tag", {style: ..., children: [...]})`**，不能用旧式 variadic 调用 `jsxs("tag", {style: ...}, child1, child2)`。React 18.3.1 的 jsx-runtime 签名是 `jsxs(type, config, key, source, self)` — 第三个位置参数会被当作 `key` 而不是子元素，导致 outer div 渲染为空。`client/homeassistant/index.js` 曾因 `lib/remote/client.js` 过时未重建而复现此问题（2026-11-26）。修改 client/ 后必须 `node scripts/build-client.mjs` 重建，否则黑框白屏。
+
+## 如何加一个新功能
+
+```
+client/                        # 客户端（SDK 侧）
+├── <feature-namespace>/       # 嵌套目录（用你的 slug）
+│   └── <sub>/                 # 子特征（可选）
+│       └── index.js           # 模块代码（不要 wrapper）
+│
+lib/                           # 服务端（host 侧）
+└── <feature-namespace>/
+    └── index.js               # handler/逻辑模块（不要顶层 API route）
+```
+
+**客户端侧步骤**
+
+1. 建 `client/<feature>/index.js`，写 feature 代码（顶层 `const`/`function`/`register`，**不要 `module.exports`** —— 拼接到 bundle 里）。
+2. 编辑 `scripts/build-client.mjs` 的 `PARTS` 数组，插入 `<feature>/index.js` 路径（按依赖顺序放置）。
+3. 跑 `node scripts/build-client.mjs` —— 检查生成的 `lib/remote/client.js` 行数和 byte diff。
+
+**服务端侧步骤**
+
+1. 建 `lib/<feature>/index.js`，导出独立的 handler 工厂（`createXxxHandler(deps)` 模式）。
+2. 在 `lib/host.js` 顶部加 import + 装配调用（`ctx.effect` for prefix / `ctx.inject` for exact）。
+3. 在 `STRUCTURE.md` 和 `README.md` 更新模块表 + 端点清单。
+
+**主入口注册顺序（不要交叉）**
+
+```
+client/shell/                  # 0. 包装 + css + helpers（最先拼接）
+...client/<feature>/           # N. 按实际依赖序
+client/apply/                  # M. 主入口 apply() + exports（最后拼接）
+```
+
+## 排除项（确认不进包）
+
+- `node_modules/`（依赖目录）
+- `bin/dshyes.mjs` 本身**不在** `files` 数组中（`files=["lib","bin","cordis.patch.yml"]`，CLI 通过 npm bin 链接）
+- vendored 的 `lib/remote/host.js` / `lib/archive/` / `lib/vendor/qrcode.js` 不进任何 build。
+
+## 当前状态（0.1.0）
+
+- ✅ client 14-folder split（byte-identical 前 13 parts，新增 homeassistant，14 parts）
+- ✅ lib split（薄编排器 + 10 模块 + vendored）
+- ✅ 归档管理器（vendored）
+- ✅ 通用配置 / ASR / provider-editor / img-gen / sessions（都有 handler）
+- ✅ Home Assistant 集成（14 个 ha_* 工具 + tools/pre-execute 审批门 + 仪表盘聊天节点 + 通用配置切换）
+- ⚠️ 2026-11-26：发现 `lib/remote/client.js` 过时未重建 → JSX 用旧式 variadic 模式 → outer div 渲染为空黑框。源码 `client/homeassistant/index.js` 本已是正确 Babel 模式（`children: [...]`），仅需 `node scripts/build-client.mjs` 即可恢复。**修改 client/ 必须重建**。

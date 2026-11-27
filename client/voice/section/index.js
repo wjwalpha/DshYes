@@ -1,1 +1,253 @@
-CQkvLyBWb2ljZSBpbnB1dCBuYXYgaWNvbiAobWljIGdseXBoLCBzYW1lIHN0eWxlIGFzIFJlbW90ZUFjY2Vzc05hdkljb24pLgoJCWZ1bmN0aW9uIFZvaWNlTmF2SWNvbih7IHNpemUgfSkgewoJCQlyZXR1cm4gLyogQF9fUFVSRV9fICovICgwLCByZWFjdF9qc3hfcnVudGltZS5qc3hzKSgic3ZnIiwgewoJCQkJd2lkdGg6IHNpemUsCgkJCQloZWlnaHQ6IHNpemUsCgkJCQl2aWV3Qm94OiAiMCAwIDE2IDE2IiwKCQkJCWZpbGw6ICJub25lIiwKCQkJCXN0cm9rZTogImN1cnJlbnRDb2xvciIsCgkJCQlzdHJva2VXaWR0aDogIjEuMyIsCgkJCQlzdHJva2VMaW5lY2FwOiAicm91bmQiLAoJCQkJc3Ryb2tlTGluZWpvaW46ICJyb3VuZCIsCgkJCQkiYXJpYS1oaWRkZW4iOiAidHJ1ZSIsCgkJCQljaGlsZHJlbjogWwoJCQkJCS8qIEBfX1BVUkVfXyAqLyAoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgicmVjdCIsIHsKCQkJCQkJeDogIjYiLAoJCQkJCQl5OiAiMS41IiwKCQkJCQkJd2lkdGg6ICI0IiwKCQkJCQkJaGVpZ2h0OiAiNy41IiwKCQkJCQkJcng6ICIyIgoJCQkJCX0pLAoJCQkJCS8qIEBfX1BVUkVfXyAqLyAoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgicGF0aCIsIHsgZDogIk0zLjUgN3YwLjVhNC41IDQuNSAwIDAgMCA5IDBWNyIgfSksCgkJCQkJLyogQF9fUFVSRV9fICovICgwLCByZWFjdF9qc3hfcnVudGltZS5qc3gpKCJsaW5lIiwgeyB4MTogIjgiLCB5MTogIjEyLjUiLCB4MjogIjgiLCB5MjogIjE0LjUiIH0pCgkJCQldCgkJCX0pOwoJCX0KCQkvKiogUmVuZGVyIHRoZSBkc2h5ZXMgdm9pY2UtaW5wdXQgc2V0dGluZ3MgcGFnZSAoQVNSIGVuZHBvaW50IGNvbmZpZykuICovCgkJZnVuY3Rpb24gVm9pY2VTZWN0aW9uKHsgdCwgYXNyTG9hZCwgYXNyU2F2ZSwgYXNyTW9kZWxzLCBhc3JUcmFuc2NyaWJlIH0pIHsKCQkJY29uc3QgYmFzZUlkID0gKDAsIHJlYWN0LnVzZUlkKSgpOwoJCQljb25zdCBbdXJsLCBzZXRVcmxdID0gKDAsIHJlYWN0LnVzZVN0YXRlKSgiIik7CgkJCWNvbnN0IFttb2RlbCwgc2V0TW9kZWxdID0gKDAsIHJlYWN0LnVzZVN0YXRlKSgiIik7CgkJCWNvbnN0IFtsYW5ndWFnZSwgc2V0TGFuZ3VhZ2VdID0gKDAsIHJlYWN0LnVzZVN0YXRlKSgiIik7CgkJCWNvbnN0IFtub3RpY2UsIHNldE5vdGljZV0gPSAoMCwgcmVhY3QudXNlU3RhdGUpKHZvaWQgMCk7CgkJCWNvbnN0IFtidXN5LCBzZXRCdXN5XSA9ICgwLCByZWFjdC51c2VTdGF0ZSkoZmFsc2UpOyAvLyBzYXZlIG9ubHkKCQkJY29uc3QgW3Rlc3RpbmcsIHNldFRlc3RpbmddID0gKDAsIHJlYWN0LnVzZVN0YXRlKShmYWxzZSk7CgkJCWNvbnN0IFt0ZXN0QnVzeSwgc2V0VGVzdEJ1c3ldID0gKDAsIHJlYWN0LnVzZVN0YXRlKShmYWxzZSk7IC8vIGF1ZGlvIHRlc3Qgb25seQoJCQljb25zdCBbbG9hZFN0YXRlLCBzZXRMb2FkU3RhdGVdID0gKDAsIHJlYWN0LnVzZVN0YXRlKSgibG9hZGluZyIpOyAvLyAibG9hZGluZyIgfCAibG9hZGVkIiB8ICJlcnJvciIKCQkJY29uc3QgW3NhdmVkVXJsLCBzZXRTYXZlZFVybF0gPSAoMCwgcmVhY3QudXNlU3RhdGUpKCIiKTsgLy8gbGFzdCBzYXZlZCB1cmwgKGJhZGdlIHNvdXJjZSkKCQkJY29uc3QgW21vZGVsU3RhdGUsIHNldE1vZGVsU3RhdGVdID0gKDAsIHJlYWN0LnVzZVN0YXRlKSgiIik7IC8vICIiIHwgbG9hZGluZyB8IG5vbmUgfCBlcnJvcgoJCQljb25zdCBbdGVzdFJlc3VsdCwgc2V0VGVzdFJlc3VsdF0gPSAoMCwgcmVhY3QudXNlU3RhdGUpKCIiKTsKCQkJY29uc3QgY29uZmlndXJlZCA9ICEhdXJsICYmIHVybC50cmltKCkubGVuZ3RoID4gMDsKCgkJCSgwLCByZWFjdC51c2VFZmZlY3QpKCgpID0+IHsKCQkJCWxldCBhbGl2ZSA9IHRydWU7CgkJCQlhc3JMb2FkKCkudGhlbigodikgPT4gewoJCQkJCWlmICghYWxpdmUpIHJldHVybjsKCQkJCQlzZXRVcmwodi51cmwgfHwgIiIpOwoJCQkJCXNldE1vZGVsKHYubW9kZWwgfHwgIiIpOwoJCQkJCXNldExhbmd1YWdlKHYubGFuZ3VhZ2UgfHwgIiIpOwoJCQkJCXNldFNhdmVkVXJsKHYudXJsIHx8ICIiKTsKCQkJCQlzZXRMb2FkU3RhdGUoImxvYWRlZCIpOwoJCQkJfSkuY2F0Y2goKGUpID0+IHsKCQkJCQlpZiAoIWFsaXZlKSByZXR1cm47CgkJCQkJc2V0TG9hZFN0YXRlKCJlcnJvciIpOwoJCQkJCXNldE5vdGljZSh7IGtpbmQ6ICJlcnJvciIsIHRleHQ6IGUubWVzc2FnZSB9KTsKCQkJCX0pOwoJCQkJcmV0dXJuICgpID0+IHsgYWxpdmUgPSBmYWxzZTsgfTsKCQkJfSwgW10pOwoKCQkJLy8gTm8gYXV0by1mZXRjaCBvbiBVUkwgY2hhbmdlOiB0aGUgbW9kZWwgaXMgb25seSBwdWxsZWQgd2hlbiB0aGUKCQkJLy8gdXNlciB0YXBzIOivhuWIqyAoc2VlIHJlY29nbml6ZSBiZWxvdykg4oCUIGV4cGxpY2l0IGFjdGlvbiBvbmx5LgoKCQkJLy8g6K+G5YirOiByZWNvcmQgfjNzIG9mIGF1ZGlvLCB0cmFuc2NyaWJlIGl0LCBzaG93IHRoZSByZXN1bHQuCgkJCS8vIOivhuWIqzogZmV0Y2ggdGhlIG1vZGVsIG5hbWUgdmlhIHRoZSBhZGRyZXNzIOKAlCB2ZXJpZmllcyB0aGUgYWRkcmVzcwoJCQkvLyBpcyBjb3JyZWN0IGFuZCBmaWxscyB0aGUgbW9kZWwgZmllbGQuIE5vIGF1ZGlvIGludm9sdmVkLgoJCQljb25zdCByZWNvZ25pemUgPSAoKSA9PiAoYXN5bmMgKCkgPT4gewoJCQkJaWYgKCFjb25maWd1cmVkKSB7IHNldE5vdGljZSh7IGtpbmQ6ICJlcnJvciIsIHRleHQ6IHQoInZvaWNlTm90Q29uZmlndXJlZCIpIH0pOyByZXR1cm47IH0KCQkJCXNldFRlc3RpbmcodHJ1ZSk7IHNldE5vdGljZSh2b2lkIDApOwoJCQkJc2V0TW9kZWxTdGF0ZSgibG9hZGluZyIpOwoJCQkJdHJ5IHsKCQkJCQljb25zdCByID0gYXdhaXQgYXNyTW9kZWxzKHVybC50cmltKCkpOwoJCQkJCWlmIChyICYmIHIub2sgJiYgQXJyYXkuaXNBcnJheShyLm1vZGVscykgJiYgci5tb2RlbHMubGVuZ3RoKSB7CgkJCQkJCXNldE1vZGVsKHIubW9kZWxzWzBdKTsgc2V0TW9kZWxTdGF0ZSgiIik7CgkJCQkJCXNldE5vdGljZSh7IGtpbmQ6ICJvayIsIHRleHQ6IHQoInZvaWNlUHJvYmVPayIpICsgIiAiICsgci5tb2RlbHMuam9pbigiLCAiKSB9KTsKCQkJCQl9IGVsc2UgewoJCQkJCQlzZXRNb2RlbFN0YXRlKCJub25lIik7CgkJCQkJCXNldE5vdGljZSh7IGtpbmQ6ICJlcnJvciIsIHRleHQ6IChyICYmIHIuZXJyb3IpIHx8IHQoInZvaWNlUHJvYmVGYWlsIikgfSk7CgkJCQkJfQoJCQkJfSBjYXRjaCAoZSkgewoJCQkJCXNldE1vZGVsU3RhdGUoImVycm9yIik7CgkJCQkJc2V0Tm90aWNlKHsga2luZDogImVycm9yIiwgdGV4dDogZS5tZXNzYWdlIH0pOwoJCQkJfSBmaW5hbGx5IHsKCQkJCQlzZXRUZXN0aW5nKGZhbHNlKTsKCQkJCX0KCQkJfSkoKTsKCgkJCS8vIOa1i+ivlTogdGhlIHJlYWwgYXVkaW8gdGVzdCDigJQgcmVjb3JkIDNzLCB0cmFuc2NyaWJlLCBzaG93IHRoZSB0ZXh0CgkJCS8vIGluIHRoZSDmtYvor5Xor63pn7Por4bliKvlhoXlrrkgZmllbGQuCgkJCWNvbnN0IHByb2JlID0gKCkgPT4gKGFzeW5jICgpID0+IHsKCQkJCWlmICghY29uZmlndXJlZCkgeyBzZXROb3RpY2UoeyBraW5kOiAiZXJyb3IiLCB0ZXh0OiB0KCJ2b2ljZU5vdENvbmZpZ3VyZWQiKSB9KTsgcmV0dXJuOyB9CgkJCQlpZiAoIW1vZGVsKSB7IHNldE5vdGljZSh7IGtpbmQ6ICJlcnJvciIsIHRleHQ6IHQoInZvaWNlVGVzdE5vTW9kZWwiKSB9KTsgcmV0dXJuOyB9CgkJCQlzZXRUZXN0QnVzeSh0cnVlKTsgc2V0Tm90aWNlKHZvaWQgMCk7IHNldFRlc3RSZXN1bHQoIiIpOwoJCQkJdHJ5IHsKCQkJCQlpZiAoIW5hdmlnYXRvci5tZWRpYURldmljZXMgfHwgIW5hdmlnYXRvci5tZWRpYURldmljZXMuZ2V0VXNlck1lZGlhKSB7CgkJCQkJCXNldE5vdGljZSh7IGtpbmQ6ICJlcnJvciIsIHRleHQ6IHQoInZvaWNlTm9NaWMiKSB9KTsgcmV0dXJuOwoJCQkJCX0KCQkJCQljb25zdCBzdHJlYW0gPSBhd2FpdCBuYXZpZ2F0b3IubWVkaWFEZXZpY2VzLmdldFVzZXJNZWRpYSh7IGF1ZGlvOiB0cnVlIH0pOwoJCQkJCWNvbnN0IHJlYyA9IG5ldyBNZWRpYVJlY29yZGVyKHN0cmVhbSk7CgkJCQkJY29uc3QgY2h1bmtzID0gW107CgkJCQkJcmVjLm9uZGF0YWF2YWlsYWJsZSA9IChlKSA9PiB7IGlmIChlLmRhdGEgJiYgZS5kYXRhLnNpemUpIGNodW5rcy5wdXNoKGUuZGF0YSk7IH07CgkJCQkJY29uc3Qgc3RvcHBlZCA9IG5ldyBQcm9taXNlKChyZXNvbHZlKSA9PiB7IHJlYy5vbnN0b3AgPSByZXNvbHZlOyB9KTsKCQkJCQlyZWMuc3RhcnQoMjUwKTsKCQkJCQlhd2FpdCBuZXcgUHJvbWlzZSgocikgPT4gc2V0VGltZW91dChyLCAzMDAwKSk7CgkJCQkJcmVjLnN0b3AoKTsKCQkJCQlhd2FpdCBzdG9wcGVkOwoJCQkJCXN0cmVhbS5nZXRUcmFja3MoKS5mb3JFYWNoKCh0cikgPT4gdHIuc3RvcCgpKTsKCQkJCQljb25zdCBibG9iID0gbmV3IEJsb2IoY2h1bmtzLCB7IHR5cGU6IHJlYy5taW1lVHlwZSB8fCAiYXVkaW8vd2VibSIgfSk7CgkJCQkJY29uc3QgYjY0ID0gYXdhaXQgbmV3IFByb21pc2UoKHJlc29sdmUsIHJlamVjdCkgPT4gewoJCQkJCQljb25zdCBmciA9IG5ldyBGaWxlUmVhZGVyKCk7CgkJCQkJCWZyLm9ubG9hZCA9ICgpID0+IHJlc29sdmUoU3RyaW5nKGZyLnJlc3VsdCkuc3BsaXQoIiwiKVsxXSB8fCAiIik7CgkJCQkJCWZyLm9uZXJyb3IgPSByZWplY3Q7CgkJCQkJCWZyLnJlYWRBc0RhdGFVUkwoYmxvYik7CgkJCQkJfSk7CgkJCQkJLy8gVGVzdCB1c2VzIHRoZSBhZGRyZXNzL21vZGVsIGN1cnJlbnRseSBpbiB0aGUgZm9ybSwgbm90CgkJCQkJLy8gdGhlIHNhdmVkIGNvbmZpZyDigJQgdGhlIHVzZXIgdGVzdHMgYmVmb3JlIHNhdmluZy4KCQkJCQljb25zdCByID0gYXdhaXQgYXNyVHJhbnNjcmliZSh7IGF1ZGlvOiBiNjQsIGxhbmd1YWdlLCB1cmw6IHVybC50cmltKCksIG1vZGVsIH0pOwoJCQkJCXNldFRlc3RSZXN1bHQociAmJiByLm9rID8gKHIudGV4dCB8fCAiIikgOiAociAmJiByLmVycm9yID8gci5lcnJvciA6IHQoInZvaWNlVGVzdEZhaWwiKSkpOwoJCQkJfSBjYXRjaCAoZSkgewoJCQkJCXNldFRlc3RSZXN1bHQoZSAmJiBlLm1lc3NhZ2UgPyBlLm1lc3NhZ2UgOiB0KCJ2b2ljZVRlc3RGYWlsIikpOwoJCQkJfSBmaW5hbGx5IHsKCQkJCQlzZXRUZXN0QnVzeShmYWxzZSk7CgkJCQl9CgkJCX0pKCk7CgoJCQljb25zdCBzYXZlID0gKCkgPT4gKGFzeW5jICgpID0+IHsKCQkJCXNldEJ1c3kodHJ1ZSk7IHNldE5vdGljZSh2b2lkIDApOwoJCQkJdHJ5IHsKCQkJCQljb25zdCByID0gYXdhaXQgYXNyU2F2ZSh7IHVybDogdXJsLnRyaW0oKSwgbW9kZWwsIGxhbmd1YWdlIH0pOwoJCQkJCS8vIFNhdmluZyB3aXRoIGFuIGVtcHR5IHVybCBjbGVhcnMgdGhlIGNvbmZpZyAoZmVhdHVyZSBvZmYpLgoJCQkJCXNldFNhdmVkVXJsKHVybC50cmltKCkpOwoJCQkJCXNldE5vdGljZShyICYmIHIuY2xlYXJlZCA/IHsga2luZDogIm9rIiwgdGV4dDogdCgidm9pY2VDbGVhcmVkIikgfSA6IHsga2luZDogIm9rIiwgdGV4dDogdCgic2F2ZWQiKSB9KTsKCQkJCX0KCQkJCWNhdGNoIChlKSB7IHNldE5vdGljZSh7IGtpbmQ6ICJlcnJvciIsIHRleHQ6IGUubWVzc2FnZSB9KTsgfQoJCQkJZmluYWxseSB7IHNldEJ1c3koZmFsc2UpOyB9CgkJCX0pKCk7CgoJCQkvLyBIZWFkZXIgYmFkZ2U6IGxvYWRpbmfigKYgLyDliqDovb3lpLHotKUgLyDlt7LphY3nva4gLyDmnKrphY3nva4KCQkJY29uc3QgYmFkZ2VUZXh0ID0gbG9hZFN0YXRlID09PSAibG9hZGluZyIgPyB0KCJ2b2ljZUxvYWRpbmciKQoJCQkJOiBsb2FkU3RhdGUgPT09ICJlcnJvciIgPyB0KCJ2b2ljZUxvYWRGYWlsZWQiKQoJCQkJOiBzYXZlZFVybCA/IHQoInZvaWNlQ29uZmlndXJlZCIpIDogdCgidm9pY2VVbmNvbmZpZ3VyZWQiKTsKCgkJCWNvbnN0IG1vZGVsSGludCA9IG1vZGVsU3RhdGUgPT09ICJsb2FkaW5nIiA/IHQoInZvaWNlTW9kZWxMb2FkaW5nIikKCQkJCTogbW9kZWxTdGF0ZSA9PT0gIm5vbmUiID8gdCgidm9pY2VNb2RlbE5vbmUiKQoJCQkJOiBtb2RlbFN0YXRlID09PSAiZXJyb3IiID8gdCgidm9pY2VNb2RlbEVyciIpCgkJCQk6IHQoInZvaWNlQXNyTW9kZWxIaW50Iik7CgoJCQlyZXR1cm4gLyogQF9fUFVSRV9fICovICgwLCByZWFjdF9qc3hfcnVudGltZS5qc3hzKSgiZGl2IiwgewoJCQkJY2xhc3NOYW1lOiBTZXR0aW5nc1RhYl9tb2R1bGVfY3NzX2RlZmF1bHQuc2VjdGlvbiwKCQkJCWNoaWxkcmVuOiBbCgkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeHMpKCJkaXYiLCB7CgkJCQkJCWNsYXNzTmFtZTogU2V0dGluZ3NUYWJfbW9kdWxlX2Nzc19kZWZhdWx0LmhlYWRlciwKCQkJCQkJY2hpbGRyZW46IFsKCQkJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3hzKSgiZGl2IiwgewoJCQkJCQkJCXN0eWxlOiB7IGRpc3BsYXk6ICJmbGV4IiwgYWxpZ25JdGVtczogImNlbnRlciIsIGdhcDogIjhweCIgfSwKCQkJCQkJCQljaGlsZHJlbjogWwoJCQkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgiaDMiLCB7IGNsYXNzTmFtZTogU2V0dGluZ3NUYWJfbW9kdWxlX2Nzc19kZWZhdWx0LnRpdGxlLCBjaGlsZHJlbjogdCgidm9pY2VUaXRsZSIpIH0pLAoJCQkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgic3BhbiIsIHsKCQkJCQkJCQkJCWNsYXNzTmFtZTogKGxvYWRTdGF0ZSA9PT0gImxvYWRlZCIgJiYgc2F2ZWRVcmwpID8gU2V0dGluZ3NUYWJfbW9kdWxlX2Nzc19kZWZhdWx0LmJhZGdlT24gOiBTZXR0aW5nc1RhYl9tb2R1bGVfY3NzX2RlZmF1bHQuYmFkZ2VPZmYsCgkJCQkJCQkJCQljaGlsZHJlbjogYmFkZ2VUZXh0CgkJCQkJCQkJCX0pCgkJCQkJCQkJXQoJCQkJCQkJfSksCgkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgicCIsIHsgY2xhc3NOYW1lOiBTZXR0aW5nc1RhYl9tb2R1bGVfY3NzX2RlZmF1bHQuc3VidGl0bGUsIGNoaWxkcmVuOiB0KCJ2b2ljZVN1YnRpdGxlIikgfSkKCQkJCQkJXQoJCQkJCX0pLAoJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3hzKSgiZGl2IiwgewoJCQkJCQljbGFzc05hbWU6IFNldHRpbmdzVGFiX21vZHVsZV9jc3NfZGVmYXVsdC5jYXJkLAoJCQkJCQljaGlsZHJlbjogWwoJCQkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeHMpKCJsYWJlbCIsIHsgY2xhc3NOYW1lOiBTZXR0aW5nc1RhYl9tb2R1bGVfY3NzX2RlZmF1bHQubGFiZWwsIGh0bWxGb3I6IGAke2Jhc2VJZH0tdXJsYCwgY2hpbGRyZW46IHQoInZvaWNlQXNyVXJsIikgfSksCgkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgiaW5wdXQiLCB7IGNsYXNzTmFtZTogU2V0dGluZ3NUYWJfbW9kdWxlX2Nzc19kZWZhdWx0LmlucHV0LCBpZDogYCR7YmFzZUlkfS11cmxgLCB2YWx1ZTogdXJsLCBwbGFjZWhvbGRlcjogImh0dHA6Ly8xMjcuMC4wLjE6ODAwMC92MSIsIG9uQ2hhbmdlOiAoZSkgPT4gc2V0VXJsKGUudGFyZ2V0LnZhbHVlKSB9KSwKCQkJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3gpKCJwIiwgeyBjbGFzc05hbWU6IFNldHRpbmdzVGFiX21vZHVsZV9jc3NfZGVmYXVsdC5oaW50LCBjaGlsZHJlbjogdCgidm9pY2VBc3JVcmxIaW50IikgfSksCgkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4cykoImxhYmVsIiwgeyBjbGFzc05hbWU6IFNldHRpbmdzVGFiX21vZHVsZV9jc3NfZGVmYXVsdC5sYWJlbCwgaHRtbEZvcjogYCR7YmFzZUlkfS1tb2RlbGAsIGNoaWxkcmVuOiB0KCJ2b2ljZUFzck1vZGVsIikgfSksCgkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgiaW5wdXQiLCB7IGNsYXNzTmFtZTogU2V0dGluZ3NUYWJfbW9kdWxlX2Nzc19kZWZhdWx0LmlucHV0LCBpZDogYCR7YmFzZUlkfS1tb2RlbGAsIHZhbHVlOiBtb2RlbCwgcmVhZE9ubHk6IHRydWUsIG9uQ2hhbmdlOiAoKSA9PiB7fSB9KSwKCQkJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3gpKCJwIiwgeyBjbGFzc05hbWU6IFNldHRpbmdzVGFiX21vZHVsZV9jc3NfZGVmYXVsdC5oaW50LCBjaGlsZHJlbjogbW9kZWxIaW50IH0pLAoJCQkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeHMpKCJsYWJlbCIsIHsgY2xhc3NOYW1lOiBTZXR0aW5nc1RhYl9tb2R1bGVfY3NzX2RlZmF1bHQubGFiZWwsIGh0bWxGb3I6IGAke2Jhc2VJZH0tbGFuZ2AsIGNoaWxkcmVuOiB0KCJ2b2ljZUFzckxhbmd1YWdlIikgfSksCgkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgiaW5wdXQiLCB7IGNsYXNzTmFtZTogU2V0dGluZ3NUYWJfbW9kdWxlX2Nzc19kZWZhdWx0LmlucHV0LCBpZDogYCR7YmFzZUlkfS1sYW5nYCwgdmFsdWU6IGxhbmd1YWdlLCBvbkNoYW5nZTogKGUpID0+IHNldExhbmd1YWdlKGUudGFyZ2V0LnZhbHVlKSB9KSwKCQkJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3gpKCJwIiwgeyBjbGFzc05hbWU6IFNldHRpbmdzVGFiX21vZHVsZV9jc3NfZGVmYXVsdC5oaW50LCBjaGlsZHJlbjogdCgidm9pY2VBc3JMYW5ndWFnZUhpbnQiKSB9KSwKCQkJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3hzKSgibGFiZWwiLCB7IGNsYXNzTmFtZTogU2V0dGluZ3NUYWJfbW9kdWxlX2Nzc19kZWZhdWx0LmxhYmVsLCBodG1sRm9yOiBgJHtiYXNlSWR9LXRlc3RyZXN1bHRgLCBjaGlsZHJlbjogdCgidm9pY2VUZXN0UmVzdWx0IikgfSksCgkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgiaW5wdXQiLCB7IGNsYXNzTmFtZTogU2V0dGluZ3NUYWJfbW9kdWxlX2Nzc19kZWZhdWx0LmlucHV0LCBpZDogYCR7YmFzZUlkfS10ZXN0cmVzdWx0YCwgdmFsdWU6IHRlc3RSZXN1bHQsIHJlYWRPbmx5OiB0cnVlLCBwbGFjZWhvbGRlcjogdCgidm9pY2VUZXN0UmVzdWx0UGxhY2Vob2xkZXIiKSwgb25DaGFuZ2U6ICgpID0+IHt9IH0pCgkJCQkJCV0KCQkJCQl9KSwKCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4cykoImRpdiIsIHsKCQkJCQkJc3R5bGU6IHsgZGlzcGxheTogImZsZXgiLCBnYXA6ICI4cHgiLCBmbGV4V3JhcDogIndyYXAiLCBhbGlnbkl0ZW1zOiAiY2VudGVyIiB9LAoJCQkJCQljaGlsZHJlbjogWwoJCQkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeCkoImJ1dHRvbiIsIHsgY2xhc3NOYW1lOiBTZXR0aW5nc1RhYl9tb2R1bGVfY3NzX2RlZmF1bHQucHJpbWFyeSwgZGlzYWJsZWQ6ICFjb25maWd1cmVkIHx8IHRlc3RpbmcsIG9uQ2xpY2s6IHJlY29nbml6ZSwgY2hpbGRyZW46IHRlc3RpbmcgPyB0KCJ2b2ljZVJlY29nbml6aW5nIikgOiB0KCJ2b2ljZVJlY29nbml6ZSIpIH0pLAoJCQkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeHMpKCJkaXYiLCB7CgkJCQkJCQkJc3R5bGU6IHsgbWFyZ2luTGVmdDogImF1dG8iLCBkaXNwbGF5OiAiZmxleCIsIGdhcDogIjhweCIgfSwKCQkJCQkJCQljaGlsZHJlbjogWwoJCQkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgiYnV0dG9uIiwgeyBjbGFzc05hbWU6IFNldHRpbmdzVGFiX21vZHVsZV9jc3NfZGVmYXVsdC5wcmltYXJ5LCBkaXNhYmxlZDogdGVzdEJ1c3kgfHwgIWNvbmZpZ3VyZWQsIG9uQ2xpY2s6IHByb2JlLCBjaGlsZHJlbjogdGVzdEJ1c3kgPyB0KCJ2b2ljZVRlc3RpbmciKSA6IHQoInZvaWNlVGVzdCIpIH0pLAoJCQkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgiYnV0dG9uIiwgeyBjbGFzc05hbWU6IFNldHRpbmdzVGFiX21vZHVsZV9jc3NfZGVmYXVsdC5wcmltYXJ5LCBkaXNhYmxlZDogYnVzeSwgb25DbGljazogc2F2ZSwgY2hpbGRyZW46IGJ1c3kgPyB0KCJzYXZpbmciKSA6IHQoInNhdmUiKSB9KQoJCQkJCQkJCV0KCQkJCQkJCX0pCgkJCQkJCV0KCQkJCQl9KSwKCQkJCQlub3RpY2UgPT09IHZvaWQgMCA/IG51bGwgOiAoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgicCIsIHsKCQkJCQkJY2xhc3NOYW1lOiBub3RpY2Uua2luZCA9PT0gIm9rIiA/IFNldHRpbmdzVGFiX21vZHVsZV9jc3NfZGVmYXVsdC5ub3RpY2VPayA6IFNldHRpbmdzVGFiX21vZHVsZV9jc3NfZGVmYXVsdC5ub3RpY2VFcnJvciwKCQkJCQkJcm9sZTogbm90aWNlLmtpbmQgPT09ICJvayIgPyAic3RhdHVzIiA6ICJhbGVydCIsCgkJCQkJCWNoaWxkcmVuOiBub3RpY2UudGV4dAoJCQkJCX0pCgkJCQldCgkJCX0pOwoJCX0KCQkvKiogQnVpbGQgdGhlIEFQSSBjbGllbnQgYm91bmQgdG8gdGhpcyBwYWdlJ3Mgb3JpZ2luLiAqLwoJCWZ1bmN0aW9uIGNyZWF0ZUFwaSgpIHsKCQkJcmV0dXJuIHsKCQkJCWxvYWQ6IGFzeW5jICgpID0+IGF3YWl0IHJlcXVlc3QoIi9zdGF0ZSIpLAoJCQkJY29uZmlndXJlOiBhc3luYyAocGF0Y2gpID0+IHsKCQkJCQlyZXR1cm4gYXdhaXQgcmVxdWVzdCgiL2NvbmZpZyIsIHsKCQkJCQkJbWV0aG9kOiAiUE9TVCIsCgkJCQkJCWhlYWRlcnM6IHsgImNvbnRlbnQtdHlwZSI6ICJhcHBsaWNhdGlvbi9qc29uIiB9LAoJCQkJCQlib2R5OiBKU09OLnN0cmluZ2lmeShwYXRjaCkKCQkJCQl9KTsKCQkJCX0sCgkJCQlzZXRQYXNzd29yZDogYXN5bmMgKG5leHQpID0+IHsKCQkJCQlyZXR1cm4gYXdhaXQgcmVxdWVzdCgiL3Bhc3N3b3JkIiwgewoJCQkJCQltZXRob2Q6ICJQT1NUIiwKCQkJCQkJaGVhZGVyczogeyAiY29udGVudC10eXBlIjogImFwcGxpY2F0aW9uL2pzb24iIH0sCgkJCQkJCWJvZHk6IEpTT04uc3RyaW5naWZ5KHsgbmV4dCB9KQoJCQkJCX0pOwoJCQkJfSwKCQkJCWFzckxvYWQ6IGFzeW5jICgpID0+IHsKCQkJCQlyZXR1cm4gYXdhaXQgcmVxdWVzdCgiL2Fzci1zZXR0aW5ncyIpOwoJCQkJfSwKCQkJCWFzclNhdmU6IGFzeW5jIChwYXRjaCkgPT4gewoJCQkJCXJldHVybiBhd2FpdCByZXF1ZXN0KCIvYXNyLXNldHRpbmdzIiwgewoJCQkJCQltZXRob2Q6ICJQVVQiLAoJCQkJCQloZWFkZXJzOiB7ICJjb250ZW50LXR5cGUiOiAiYXBwbGljYXRpb24vanNvbiIgfSwKCQkJCQkJYm9keTogSlNPTi5zdHJpbmdpZnkocGF0Y2gpCgkJCQkJfSk7CgkJCQl9LAoJCQkJYXNyTW9kZWxzOiBhc3luYyAodXJsKSA9PiB7CgkJCQkJcmV0dXJuIGF3YWl0IHJlcXVlc3QoIi9hc3ItbW9kZWxzIiArICh1cmwgPyAiP3VybD0iICsgZW5jb2RlVVJJQ29tcG9uZW50KHVybCkgOiAiIikpOwoJCQkJfSwKCQkJCWFzclRyYW5zY3JpYmU6IGFzeW5jIChwYXRjaCkgPT4gewoJCQkJCXJldHVybiBhd2FpdCByZXF1ZXN0KCIvYXNyIiwgewoJCQkJCQltZXRob2Q6ICJQT1NUIiwKCQkJCQkJaGVhZGVyczogeyAiY29udGVudC10eXBlIjogImFwcGxpY2F0aW9uL2pzb24iIH0sCgkJCQkJCWJvZHk6IEpTT04uc3RyaW5naWZ5KHBhdGNoKQoJCQkJCX0pOwoJCQkJfSwKCQkJCWdlbmVyYWxMb2FkOiBhc3luYyAoKSA9PiB7CgkJCQkJcmV0dXJuIGF3YWl0IHJlcXVlc3QoIi9nZW5lcmFsIik7CgkJCQl9LAoJCQkJZ2VuZXJhbFNhdmU6IGFzeW5jIChwYXRjaCkgPT4gewoJCQkJCXJldHVybiBhd2FpdCByZXF1ZXN0KCIvZ2VuZXJhbCIsIHsKCQkJCQkJbWV0aG9kOiAiUFVUIiwKCQkJCQkJaGVhZGVyczogeyAiY29udGVudC10eXBlIjogImFwcGxpY2F0aW9uL2pzb24iIH0sCgkJCQkJCWJvZHk6IEpTT04uc3RyaW5naWZ5KHBhdGNoKQoJCQkJCX0pOwoJCQkJfQoJCQl9OwoJCX0KCQkvLyAuLi9zcmMvY2xpZW50L1NlY3Rpb25JY29uLnRzeAoJCS8qKiDmuLLmn5PlnLDnkIPlrZflvaLjgIIgKi8K
+		// Voice input nav icon (mic glyph, same style as RemoteAccessNavIcon).
+		function VoiceNavIcon({ size }) {
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("svg", {
+				width: size,
+				height: size,
+				viewBox: "0 0 16 16",
+				fill: "none",
+				stroke: "currentColor",
+				strokeWidth: "1.3",
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				"aria-hidden": "true",
+				children: [
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("rect", {
+						x: "6",
+						y: "1.5",
+						width: "4",
+						height: "7.5",
+						rx: "2"
+					}),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("path", { d: "M3.5 7v0.5a4.5 4.5 0 0 0 9 0V7" }),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("line", { x1: "8", y1: "12.5", x2: "8", y2: "14.5" })
+				]
+			});
+		}
+		/** Render the dshyes voice-input settings page (ASR endpoint config). */
+		function VoiceSection({ t, asrLoad, asrSave, asrModels, asrTranscribe }) {
+			const baseId = (0, react.useId)();
+			const [url, setUrl] = (0, react.useState)("");
+			const [model, setModel] = (0, react.useState)("");
+			const [language, setLanguage] = (0, react.useState)("");
+			const [notice, setNotice] = (0, react.useState)(void 0);
+			const [busy, setBusy] = (0, react.useState)(false); // save only
+			const [testing, setTesting] = (0, react.useState)(false);
+			const [testBusy, setTestBusy] = (0, react.useState)(false); // audio test only
+			const [loadState, setLoadState] = (0, react.useState)("loading"); // "loading" | "loaded" | "error"
+			const [savedUrl, setSavedUrl] = (0, react.useState)(""); // last saved url (badge source)
+			const [modelState, setModelState] = (0, react.useState)(""); // "" | loading | none | error
+			const [testResult, setTestResult] = (0, react.useState)("");
+			const configured = !!url && url.trim().length > 0;
+
+			(0, react.useEffect)(() => {
+				let alive = true;
+				asrLoad().then((v) => {
+					if (!alive) return;
+					setUrl(v.url || "");
+					setModel(v.model || "");
+					setLanguage(v.language || "");
+					setSavedUrl(v.url || "");
+					setLoadState("loaded");
+				}).catch((e) => {
+					if (!alive) return;
+					setLoadState("error");
+					setNotice({ kind: "error", text: e.message });
+				});
+				return () => { alive = false; };
+			}, []);
+
+			// No auto-fetch on URL change: the model is only pulled when the
+			// user taps 识别 (see recognize below) — explicit action only.
+
+			// 识别: record ~3s of audio, transcribe it, show the result.
+			// 识别: fetch the model name via the address — verifies the address
+			// is correct and fills the model field. No audio involved.
+			const recognize = () => (async () => {
+				if (!configured) { setNotice({ kind: "error", text: t("voiceNotConfigured") }); return; }
+				setTesting(true); setNotice(void 0);
+				setModelState("loading");
+				try {
+					const r = await asrModels(url.trim());
+					if (r && r.ok && Array.isArray(r.models) && r.models.length) {
+						setModel(r.models[0]); setModelState("");
+						setNotice({ kind: "ok", text: t("voiceProbeOk") + " " + r.models.join(", ") });
+					} else {
+						setModelState("none");
+						setNotice({ kind: "error", text: (r && r.error) || t("voiceProbeFail") });
+					}
+				} catch (e) {
+					setModelState("error");
+					setNotice({ kind: "error", text: e.message });
+				} finally {
+					setTesting(false);
+				}
+			})();
+
+			// 测试: the real audio test — record 3s, transcribe, show the text
+			// in the 测试语音识别内容 field.
+			const probe = () => (async () => {
+				if (!configured) { setNotice({ kind: "error", text: t("voiceNotConfigured") }); return; }
+				if (!model) { setNotice({ kind: "error", text: t("voiceTestNoModel") }); return; }
+				setTestBusy(true); setNotice(void 0); setTestResult("");
+				try {
+					if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+						setNotice({ kind: "error", text: t("voiceNoMic") }); return;
+					}
+					const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+					const rec = new MediaRecorder(stream);
+					const chunks = [];
+					rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+					const stopped = new Promise((resolve) => { rec.onstop = resolve; });
+					rec.start(250);
+					await new Promise((r) => setTimeout(r, 3000));
+					rec.stop();
+					await stopped;
+					stream.getTracks().forEach((tr) => tr.stop());
+					const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+					const b64 = await new Promise((resolve, reject) => {
+						const fr = new FileReader();
+						fr.onload = () => resolve(String(fr.result).split(",")[1] || "");
+						fr.onerror = reject;
+						fr.readAsDataURL(blob);
+					});
+					// Test uses the address/model currently in the form, not
+					// the saved config — the user tests before saving.
+					const r = await asrTranscribe({ audio: b64, language, url: url.trim(), model });
+					setTestResult(r && r.ok ? (r.text || "") : (r && r.error ? r.error : t("voiceTestFail")));
+				} catch (e) {
+					setTestResult(e && e.message ? e.message : t("voiceTestFail"));
+				} finally {
+					setTestBusy(false);
+				}
+			})();
+
+			const save = () => (async () => {
+				setBusy(true); setNotice(void 0);
+				try {
+					const r = await asrSave({ url: url.trim(), model, language });
+					// Saving with an empty url clears the config (feature off).
+					setSavedUrl(url.trim());
+					setNotice(r && r.cleared ? { kind: "ok", text: t("voiceCleared") } : { kind: "ok", text: t("saved") });
+				}
+				catch (e) { setNotice({ kind: "error", text: e.message }); }
+				finally { setBusy(false); }
+			})();
+
+			// Header badge: loading… / 加载失败 / 已配置 / 未配置
+			const badgeText = loadState === "loading" ? t("voiceLoading")
+				: loadState === "error" ? t("voiceLoadFailed")
+				: savedUrl ? t("voiceConfigured") : t("voiceUnconfigured");
+
+			const modelHint = modelState === "loading" ? t("voiceModelLoading")
+				: modelState === "none" ? t("voiceModelNone")
+				: modelState === "error" ? t("voiceModelErr")
+				: t("voiceAsrModelHint");
+
+			return /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+				className: SettingsTab_module_css_default.section,
+				children: [
+					(0, react_jsx_runtime.jsxs)("div", {
+						className: SettingsTab_module_css_default.header,
+						children: [
+							(0, react_jsx_runtime.jsxs)("div", {
+								style: { display: "flex", alignItems: "center", gap: "8px" },
+								children: [
+									(0, react_jsx_runtime.jsx)("h3", { className: SettingsTab_module_css_default.title, children: t("voiceTitle") }),
+									(0, react_jsx_runtime.jsx)("span", {
+										className: (loadState === "loaded" && savedUrl) ? SettingsTab_module_css_default.badgeOn : SettingsTab_module_css_default.badgeOff,
+										children: badgeText
+									})
+								]
+							}),
+							(0, react_jsx_runtime.jsx)("p", { className: SettingsTab_module_css_default.subtitle, children: t("voiceSubtitle") })
+						]
+					}),
+					(0, react_jsx_runtime.jsxs)("div", {
+						className: SettingsTab_module_css_default.card,
+						children: [
+							(0, react_jsx_runtime.jsxs)("label", { className: SettingsTab_module_css_default.label, htmlFor: `${baseId}-url`, children: t("voiceAsrUrl") }),
+							(0, react_jsx_runtime.jsx)("input", { className: SettingsTab_module_css_default.input, id: `${baseId}-url`, value: url, placeholder: "http://127.0.0.1:8000/v1", onChange: (e) => setUrl(e.target.value) }),
+							(0, react_jsx_runtime.jsx)("p", { className: SettingsTab_module_css_default.hint, children: t("voiceAsrUrlHint") }),
+							(0, react_jsx_runtime.jsxs)("label", { className: SettingsTab_module_css_default.label, htmlFor: `${baseId}-model`, children: t("voiceAsrModel") }),
+							(0, react_jsx_runtime.jsx)("input", { className: SettingsTab_module_css_default.input, id: `${baseId}-model`, value: model, readOnly: true, onChange: () => {} }),
+							(0, react_jsx_runtime.jsx)("p", { className: SettingsTab_module_css_default.hint, children: modelHint }),
+							(0, react_jsx_runtime.jsxs)("label", { className: SettingsTab_module_css_default.label, htmlFor: `${baseId}-lang`, children: t("voiceAsrLanguage") }),
+							(0, react_jsx_runtime.jsx)("input", { className: SettingsTab_module_css_default.input, id: `${baseId}-lang`, value: language, onChange: (e) => setLanguage(e.target.value) }),
+							(0, react_jsx_runtime.jsx)("p", { className: SettingsTab_module_css_default.hint, children: t("voiceAsrLanguageHint") }),
+							(0, react_jsx_runtime.jsxs)("label", { className: SettingsTab_module_css_default.label, htmlFor: `${baseId}-testresult`, children: t("voiceTestResult") }),
+							(0, react_jsx_runtime.jsx)("input", { className: SettingsTab_module_css_default.input, id: `${baseId}-testresult`, value: testResult, readOnly: true, placeholder: t("voiceTestResultPlaceholder"), onChange: () => {} })
+						]
+					}),
+					(0, react_jsx_runtime.jsxs)("div", {
+						style: { display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" },
+						children: [
+							(0, react_jsx_runtime.jsx)("button", { className: SettingsTab_module_css_default.primary, disabled: !configured || testing, onClick: recognize, children: testing ? t("voiceRecognizing") : t("voiceRecognize") }),
+							(0, react_jsx_runtime.jsxs)("div", {
+								style: { marginLeft: "auto", display: "flex", gap: "8px" },
+								children: [
+									(0, react_jsx_runtime.jsx)("button", { className: SettingsTab_module_css_default.primary, disabled: testBusy || !configured, onClick: probe, children: testBusy ? t("voiceTesting") : t("voiceTest") }),
+									(0, react_jsx_runtime.jsx)("button", { className: SettingsTab_module_css_default.primary, disabled: busy, onClick: save, children: busy ? t("saving") : t("save") })
+								]
+							})
+						]
+					}),
+					notice === void 0 ? null : (0, react_jsx_runtime.jsx)("p", {
+						className: notice.kind === "ok" ? SettingsTab_module_css_default.noticeOk : SettingsTab_module_css_default.noticeError,
+						role: notice.kind === "ok" ? "status" : "alert",
+						children: notice.text
+					})
+				]
+			});
+		}
+		/** Build the API client bound to this page's origin. */
+		function createApi() {
+			return {
+				load: async () => await request("/state"),
+				configure: async (patch) => {
+					return await request("/config", {
+						method: "POST",
+						headers: { "content-type": "application/json" },
+						body: JSON.stringify(patch)
+					});
+				},
+				setPassword: async (next) => {
+					return await request("/password", {
+						method: "POST",
+						headers: { "content-type": "application/json" },
+						body: JSON.stringify({ next })
+					});
+				},
+				asrLoad: async () => {
+					return await request("/asr-settings");
+				},
+				asrSave: async (patch) => {
+					return await request("/asr-settings", {
+						method: "PUT",
+						headers: { "content-type": "application/json" },
+						body: JSON.stringify(patch)
+					});
+				},
+				asrModels: async (url) => {
+					return await request("/asr-models" + (url ? "?url=" + encodeURIComponent(url) : ""));
+				},
+				asrTranscribe: async (patch) => {
+					return await request("/asr", {
+						method: "POST",
+						headers: { "content-type": "application/json" },
+						body: JSON.stringify(patch)
+					});
+				},
+				generalLoad: async () => {
+					return await request("/general");
+				},
+				generalSave: async (patch) => {
+					return await request("/general", {
+						method: "PUT",
+						headers: { "content-type": "application/json" },
+						body: JSON.stringify(patch)
+					});
+				}
+			};
+		}
+		// ../src/client/SectionIcon.tsx
+		/** 渲染地球字形。 */

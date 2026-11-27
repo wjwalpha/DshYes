@@ -1,1 +1,82 @@
-CQlmdW5jdGlvbiBhcHBseShjdHgpIHsKCQkJLy8gRWFjaCBpbml0aWFsaXplciBpc29sYXRlZDogYSB0aHJvdyBpbiBvbmUgbXVzdCBub3QgYWJvcnQgdGhlIHJlc3QKCQkJLy8gKHNpZGViYXIgc3dpcGUgaW5pdCBvbmNlIGRpZWQgYmVoaW5kIGFuIHVucmVsYXRlZCBpbml0aWFsaXplcikuCgkJCXZhciBJTklUUyA9IFsKCQkJCVsicGluY2hHdWFyZCIsIGZ1bmN0aW9uICgpIHsgaW5pdFBpbmNoR3VhcmQoKTsgfV0sCgkJCQlbIm1vZGVsRWRpdG9yIiwgZnVuY3Rpb24gKCkgeyBpbml0TW9kZWxFZGl0b3IoKTsgfV0sCgkJCQlbImNvbXBvc2VyTGlmdCIsIGZ1bmN0aW9uICgpIHsgaW5pdENvbXBvc2VyS2V5Ym9hcmRMaWZ0KCk7IH1dLAoJCQkJWyJrZXlib2FyZEd1YXJkIiwgZnVuY3Rpb24gKCkgeyBpbml0Q29tcG9zZXJLZXlib2FyZEd1YXJkKCk7IH1dLAoJCQkJWyJ2aWV3cG9ydE1ldGEiLCBmdW5jdGlvbiAoKSB7IGluaXRWaWV3cG9ydE1ldGEoKTsgfV0sCgkJCQlbImVudGVyTmV3bGluZSIsIGZ1bmN0aW9uICgpIHsgaW5pdENvbXBvc2VyRW50ZXJOZXdsaW5lKCk7IH1dLAoJCQkJWyJzaWRlYmFyU3dpcGUiLCBmdW5jdGlvbiAoKSB7IGluaXRTaWRlYmFyU3dpcGUoY3R4KTsgfV0sCgkJCQlbImxpZ2h0Ym94IiwgZnVuY3Rpb24gKCkgeyBpbml0SW1hZ2VMaWdodGJveCgpOyB9XSwKCQkJCVsic2Vzc2lvbk1lbnUiLCBmdW5jdGlvbiAoKSB7IGluaXRTZXNzaW9uTWVudSgpOyB9XSwKCQkJCVsibWljTW91bnQiLCBmdW5jdGlvbiAoKSB7IGluaXRNaWNNb3VudChjdHgpOyB9XSwKCQkJCVsiaGFEYXNoYm9hcmQiLCBmdW5jdGlvbiAoKSB7IGluaXRIYURhc2hib2FyZChjdHgpOyB9XQoJCQldOwoJCQlmb3IgKHZhciBpID0gMDsgaSA8IElOSVRTLmxlbmd0aDsgaSsrKSB7CgkJCQl0cnkgeyBJTklUU1tpXVsxXSgpOyB9CgkJCQljYXRjaCAoZSkge30KCQkJfQoJCQljdHguZWZmZWN0KCgpID0+IGN0eC5sb2NhbGUucmVnaXN0ZXIoTE9DQUxFX05TLCB7CgkJCQl6aCwKCQkJCWVuCgkJCX0pLCAiZHNoeWVzOiBkaWN0aW9uYXJpZXMiKTsKCQkJY29uc3QgdCA9IGN0eC5sb2NhbGUuYmluZChMT0NBTEVfTlMpOwoJCQljb25zdCBhcGkgPSBjcmVhdGVBcGkoKTsKCQkJY3R4LnNsb3RzLmluamVjdCgic2V0dGluZ3Muc2VjdGlvbiIsICgpID0+IGN0eC5zbG90cy5yZWdpc3Rlcih7CgkJCQluYW1lOiAic2V0dGluZ3Muc2VjdGlvbiIsCgkJCQlpZDogImRzaHllcyIsCgkJCQlvcmRlcjogODAsCgkJCQlsYWJlbDogKCkgPT4gdCgibmF2IiksCgkJCQlpbmplY3Q6ICgpID0+ICh7CgkJCQkJdCwKCQkJCQkuLi5hcGkKCQkJCX0pCgkJCX0sIFJlbW90ZUFjY2Vzc1NlY3Rpb24pKTsKCQkJY3R4LnNsb3RzLmluamVjdCgic2V0dGluZ3Muc2VjdGlvbi5pY29uIiwgKCkgPT4gY3R4LnNsb3RzLnJlZ2lzdGVyKHsKCQkJCW5hbWU6ICJzZXR0aW5ncy5zZWN0aW9uLmljb24iLAoJCQkJaWQ6ICJkc2h5ZXMiCgkJCX0sIFJlbW90ZUFjY2Vzc05hdkljb24pKTsKCQkvLyBkc2h5ZXMgdm9pY2UtaW5wdXQgc2V0dGluZ3Mg4oCUIHJlZ2lzdGVyZWQgYWJvdmUgdGhlIHJlbW90ZS1hY2Nlc3Mgcm93CgkJLy8gKG9yZGVyIDc5IDwgODApIHNvIGl0IHNpdHMganVzdCBhYm92ZSAiZHNoeWVz6L+c56iL6YWN572uIiBpbiB0aGUgc2lkZWJhci4KCQljdHguc2xvdHMuaW5qZWN0KCJzZXR0aW5ncy5zZWN0aW9uIiwgKCkgPT4gY3R4LnNsb3RzLnJlZ2lzdGVyKHsKCQkJbmFtZTogInNldHRpbmdzLnNlY3Rpb24iLAoJCQlpZDogImRzaHllcy12b2ljZSIsCgkJCW9yZGVyOiA3OSwKCQkJbGFiZWw6ICgpID0+IHQoInZvaWNlTmF2IiksCgkJCWluamVjdDogKCkgPT4gKHsKCQkJCXQsCgkJCQkuLi5hcGkKCQkJfSkKCQl9LCBWb2ljZVNlY3Rpb24pKTsKCQljdHguc2xvdHMuaW5qZWN0KCJzZXR0aW5ncy5zZWN0aW9uLmljb24iLCAoKSA9PiBjdHguc2xvdHMucmVnaXN0ZXIoewoJCQluYW1lOiAic2V0dGluZ3Muc2VjdGlvbi5pY29uIiwKCQkJaWQ6ICJkc2h5ZXMtdm9pY2UiCgkJfSwgVm9pY2VOYXZJY29uKSk7CgkJLy8gTWljIGJ1dHRvbjogcmVnaXN0ZXJlZCB2aWEgY29udmVyc2F0aW9uLmlucHV0LmFjdGl2aXR5IHNsb3QuCgkJLy8gVGhlIHNsb3Qgc3lzdGVtIGhhbmRsZXMgbW91bnQvdW5tb3VudCwgc2Vzc2lvbiBzd2l0Y2hpbmcsIGFuZCBwb3NpdGlvbmluZy4KCQlmdW5jdGlvbiBpbml0TWljTW91bnQoY3R4KSB7CgkJCWN0eC5zbG90cy5pbmplY3QoImNvbnZlcnNhdGlvbi5pbnB1dC5hY3Rpdml0eSIsICgpID0+IGN0eC5zbG90cy5yZWdpc3Rlcih7CgkJCQluYW1lOiAiY29udmVyc2F0aW9uLmlucHV0LmFjdGl2aXR5IiwKCQkJCWlkOiAiZHNoeWVzLW1pYyIsCgkJCX0sIFZvaWNlTWljQnV0dG9uKSk7CgkJfQoJCX0KCQl2YXIgX2RzaHllc0FwcGx5ID0gYXBwbHk7CgkJZXhwb3J0cy5hcHBseSA9IGFzeW5jIGZ1bmN0aW9uIChjdHgpIHsKCQkJLy8gZHNoeWVzJ3Mgb3duIHJlZ2lzdHJhdGlvbiAoc2V0dGluZ3MsIGxvY2FsZSwgbWljIHNsb3QsIGV0Yy4pIHN0YXlzIHN5bmNocm9ub3VzLgoJCQl0cnkgeyBfZHNoeWVzQXBwbHkoY3R4KTsgfSBjYXRjaCAoZSkgeyBjb25zb2xlLmVycm9yKCJbZHNoeWVzXSBhcHBseSBlcnJvcjoiLCBlKTsgfQoJCQl2YXIgYXJjaGl2ZURpc3Bvc2UgPSBudWxsOwoJCQl0cnkgeyBhcmNoaXZlRGlzcG9zZSA9IGF3YWl0IChfX2FyY2hpdmVBcHBseSA/IF9fYXJjaGl2ZUFwcGx5KGN0eCkgOiBudWxsKTsgfQoJCQljYXRjaCAoZSkgeyBjb25zb2xlLmVycm9yKCJbZHNoeWVzXSBhcmNoaXZlIGFwcGx5IGVycm9yOiIsIGUpOyB9CgkJCXJldHVybiBhc3luYyBmdW5jdGlvbiAoKSB7CgkJCQl0cnkgeyBpZiAodHlwZW9mIGFyY2hpdmVEaXNwb3NlID09PSAiZnVuY3Rpb24iKSBhd2FpdCBhcmNoaXZlRGlzcG9zZSgpOyB9IGNhdGNoIChlKSB7fQoJCQl9OwoJCX07CgkJZXhwb3J0cy5pbmplY3QgPSBfbWVyZ2VkSW5qZWN0OwoJCXJldHVybiBtb2R1bGUuZXhwb3J0czsKCX0KfSk7CgovLyMgc291cmNlTWFwcGluZ1VSTD1jbGllbnQuanMubWFw
+		function apply(ctx) {
+			// Each initializer isolated: a throw in one must not abort the rest
+			// (sidebar swipe init once died behind an unrelated initializer).
+			var INITS = [
+				["pinchGuard", function () { initPinchGuard(); }],
+				["modelEditor", function () { initModelEditor(); }],
+				["composerLift", function () { initComposerKeyboardLift(); }],
+				["keyboardGuard", function () { initComposerKeyboardGuard(); }],
+				["viewportMeta", function () { initViewportMeta(); }],
+				["enterNewline", function () { initComposerEnterNewline(); }],
+				["sidebarSwipe", function () { initSidebarSwipe(ctx); }],
+				["lightbox", function () { initImageLightbox(); }],
+				["sessionMenu", function () { initSessionMenu(); }],
+				["micMount", function () { initMicMount(ctx); }],
+				["haDashboard", function () { initHaDashboard(ctx); }]
+			];
+			for (var i = 0; i < INITS.length; i++) {
+				try { INITS[i][1](); }
+				catch (e) {}
+			}
+			ctx.effect(() => ctx.locale.register(LOCALE_NS, {
+				zh,
+				en
+			}), "dshyes: dictionaries");
+			const t = ctx.locale.bind(LOCALE_NS);
+			const api = createApi();
+			ctx.slots.inject("settings.section", () => ctx.slots.register({
+				name: "settings.section",
+				id: "dshyes",
+				order: 80,
+				label: () => t("nav"),
+				inject: () => ({
+					t,
+					...api
+				})
+			}, RemoteAccessSection));
+			ctx.slots.inject("settings.section.icon", () => ctx.slots.register({
+				name: "settings.section.icon",
+				id: "dshyes"
+			}, RemoteAccessNavIcon));
+		// dshyes voice-input settings — registered above the remote-access row
+		// (order 79 < 80) so it sits just above "dshyes远程配置" in the sidebar.
+		ctx.slots.inject("settings.section", () => ctx.slots.register({
+			name: "settings.section",
+			id: "dshyes-voice",
+			order: 79,
+			label: () => t("voiceNav"),
+			inject: () => ({
+				t,
+				...api
+			})
+		}, VoiceSection));
+		ctx.slots.inject("settings.section.icon", () => ctx.slots.register({
+			name: "settings.section.icon",
+			id: "dshyes-voice"
+		}, VoiceNavIcon));
+		// Mic button: registered via conversation.input.activity slot.
+		// The slot system handles mount/unmount, session switching, and positioning.
+		function initMicMount(ctx) {
+			ctx.slots.inject("conversation.input.activity", () => ctx.slots.register({
+				name: "conversation.input.activity",
+				id: "dshyes-mic",
+			}, VoiceMicButton));
+		}
+		}
+		var _dshyesApply = apply;
+		exports.apply = async function (ctx) {
+			// dshyes's own registration (settings, locale, mic slot, etc.) stays synchronous.
+			try { _dshyesApply(ctx); } catch (e) { console.error("[dshyes] apply error:", e); }
+			var archiveDispose = null;
+			try { archiveDispose = await (__archiveApply ? __archiveApply(ctx) : null); }
+			catch (e) { console.error("[dshyes] archive apply error:", e); }
+			return async function () {
+				try { if (typeof archiveDispose === "function") await archiveDispose(); } catch (e) {}
+			};
+		};
+		exports.inject = _mergedInject;
+		return module.exports;
+	}
+});
+
+//# sourceMappingURL=client.js.map

@@ -1,1 +1,256 @@
-CQkvLyA9PT09PSBIb21lIEFzc2lzdGFudCBmZWF0dXJlIChzbWFydGhvbWUpID09PT09CgkJLy8gQnJvd3NlciBoYWxmOiByZW5kZXJzIHRoZSBob21lLWRhc2hib2FyZCBjYXJkIGludG8gdGhlIGNvbnZlcnNhdGlvbgoJCS8vIHdoZW4gYGhhX2Rhc2hib2FyZGAgcnVucy4gTG9hZGVkIGJ5IHRoZSBXZWIgQ2xpZW50J3MgbW9kdWxlIGxvYWRlci4KCQkvLyBQb3J0ZWQgZnJvbSBkc2gtc21hcnRob21lIChNSVQpOyBkdXBsaWNhdGVkIGxpdGVyYWwgYmV0d2VlbiBob3N0IGFuZAoJCS8vIGNsaWVudCBzbyBuZWl0aGVyIHNpZGUgbmVlZHMgYSBydW50aW1lIGltcG9ydCBvZiB0aGUgb3RoZXIuCgkJY29uc3QgSEFfREFTSEJPQVJEX0tJTkQgPSAic21hcnRob21lLWRhc2hib2FyZCI7CgoJCWNvbnN0IEhBX0NPTE9SUyA9IHsKCQkJYmc6ICIjMTIxNTFhIiwKCQkJY2FyZDogIiMxNjE5MWUiLAoJCQlib3JkZXI6ICIjMjYyYjMzIiwKCQkJdGV4dDogIiNlNmU5ZWUiLAoJCQltdXRlZDogIiM4YjkzYTEiLAoJCQlvbjogIiM2ZWU3YjciLAoJCQlvZmY6ICIjNGE1MTYwIiwKCQkJYWNjZW50OiAiIzRkN2NmZSIsCgkJCXdhcm46ICIjZmJiZjI0IiwKCQkJZGFuZ2VyOiAiI2Y4NzE3MSIsCgkJfTsKCgkJZnVuY3Rpb24gaGFJY29uRm9yKGVudGl0eUlkKSB7CgkJCWNvbnN0IGRvbWFpbiA9IGVudGl0eUlkLnNwbGl0KCIuIilbMF07CgkJCWlmIChkb21haW4gPT09ICJsaWdodCIpIHJldHVybiAi8J+SoSI7CgkJCWlmIChkb21haW4gPT09ICJzd2l0Y2giKSByZXR1cm4gIvCflIwiOwoJCQlpZiAoZG9tYWluID09PSAiY2xpbWF0ZSIpIHJldHVybiAi4p2E77iPIjsKCQkJaWYgKGRvbWFpbiA9PT0gIm1lZGlhX3BsYXllciIpIHJldHVybiAi8J+TuiI7CgkJCWlmIChkb21haW4gPT09ICJiaW5hcnlfc2Vuc29yIikgcmV0dXJuIGVudGl0eUlkLmluY2x1ZGVzKCJkb29yIikgPyAi8J+aqiIgOiAi8J+ToSI7CgkJCWlmIChkb21haW4gPT09ICJjb3ZlciIpIHJldHVybiAi8J+qnyI7CgkJCWlmIChkb21haW4gPT09ICJmYW4iKSByZXR1cm4gIvCfjIAiOwoJCQlpZiAoZG9tYWluID09PSAidmFjdXVtIikgcmV0dXJuICLwn6e5IjsKCQkJaWYgKGRvbWFpbiA9PT0gImxvY2siKSByZXR1cm4gIvCflJIiOwoJCQlpZiAoZG9tYWluID09PSAiY2FtZXJhIikgcmV0dXJuICLwn5O3IjsKCQkJaWYgKGRvbWFpbiA9PT0gInNlbnNvciIpIHsKCQkJCWlmIChlbnRpdHlJZC5pbmNsdWRlcygidGVtcCIpKSByZXR1cm4gIvCfjKHvuI8iOwoJCQkJaWYgKGVudGl0eUlkLmluY2x1ZGVzKCJodW1pZCIpKSByZXR1cm4gIvCfkqciOwoJCQkJaWYgKGVudGl0eUlkLmluY2x1ZGVzKCJwb3dlciIpIHx8IGVudGl0eUlkLmluY2x1ZGVzKCJlbmVyZ3kiKSB8fCBlbnRpdHlJZC5pbmNsdWRlcygid2F0dCIpKSByZXR1cm4gIuKaoSI7CgkJCQlyZXR1cm4gIvCfk4oiOwoJCQl9CgkJCXJldHVybiAi8J+PoCI7CgkJfQoKCQlmdW5jdGlvbiBoYVN0YXRlQ29sb3Ioc3RhdGUpIHsKCQkJaWYgKHN0YXRlID09PSAib24iIHx8IHN0YXRlID09PSAiaG9tZSIgfHwgc3RhdGUgPT09ICJkZXRlY3RlZCIpIHJldHVybiBIQV9DT0xPUlMub247CgkJCWlmIChzdGF0ZSA9PT0gIm9mZiIgfHwgc3RhdGUgPT09ICJhd2F5IiB8fCBzdGF0ZSA9PT0gIm5vdF9kZXRlY3RlZCIpIHJldHVybiBIQV9DT0xPUlMub2ZmOwoJCQlpZiAoc3RhdGUgPT09ICJ1bmF2YWlsYWJsZSIgfHwgc3RhdGUgPT09ICJ1bmtub3duIikgcmV0dXJuIEhBX0NPTE9SUy5kYW5nZXI7CgkJCXJldHVybiBIQV9DT0xPUlMuYWNjZW50OwoJCX0KCgkJZnVuY3Rpb24gaGFTaG9ydFRpbWUoaXNvKSB7CgkJCWNvbnN0IGQgPSBuZXcgRGF0ZShpc28pOwoJCQlpZiAoaXNOYU4oZC5nZXRUaW1lKCkpKSByZXR1cm4gIiI7CgkJCXJldHVybiBkLnRvTG9jYWxlVGltZVN0cmluZygiemgtQ04iLCB7IGhvdXIxMjogZmFsc2UgfSk7CgkJfQoKCQljb25zdCBIQV9ET01BSU5fVElUTEVTID0gWwoJCQlbImxpZ2h0LiIsICLwn5KhIOeBr+WFiSJdLAoJCQlbInN3aXRjaC4iLCAi8J+UjCDlvIDlhbMiXSwKCQkJWyJzZW5zb3IuIiwgIvCfk4og5Lyg5oSf5ZmoIl0sCgkJCVsiY2xpbWF0ZS4iLCAi4p2E77iPIOepuuiwgyJdLAoJCQlbIm1lZGlhX3BsYXllci4iLCAi8J+TuiDlvbHpn7MiXSwKCQkJWyJiaW5hcnlfc2Vuc29yLiIsICLwn5qqIOmXqOeqlyJdLAoJCQlbImNvdmVyLiIsICLwn6qfIOeql+W4mCJdLAoJCQlbImZhbi4iLCAi8J+MgCDpo47miYciXSwKCQkJWyJ2YWN1dW0uIiwgIvCfp7kg5riF5rSBIl0sCgkJCVsibG9jay4iLCAi8J+UkiDpl6jplIEiXSwKCQldOwoKCQlmdW5jdGlvbiBoYUdyb3VwRW50aXRpZXMoZW50aXRpZXMpIHsKCQkJY29uc3QgZ3JvdXBzID0gSEFfRE9NQUlOX1RJVExFUy5tYXAoKFtwcmVmaXgsIHRpdGxlXSkgPT4gKHsKCQkJCXRpdGxlLAoJCQkJaXRlbXM6IGVudGl0aWVzLmZpbHRlcigoZSkgPT4gZS5lbnRpdHlfaWQuc3RhcnRzV2l0aChwcmVmaXgpKSwKCQkJfSkpOwoJCQljb25zdCBvdGhlcnMgPSBlbnRpdGllcy5maWx0ZXIoKGUpID0+ICFIQV9ET01BSU5fVElUTEVTLnNvbWUoKFtwcmVmaXhdKSA9PiBlLmVudGl0eV9pZC5zdGFydHNXaXRoKHByZWZpeCkpKTsKCQkJaWYgKG90aGVycy5sZW5ndGggPiAwKSBncm91cHMucHVzaCh7IHRpdGxlOiAi8J+PoCDlhbbku5YiLCBpdGVtczogb3RoZXJzIH0pOwoJCQlyZXR1cm4gZ3JvdXBzLmZpbHRlcigoZykgPT4gZy5pdGVtcy5sZW5ndGggPiAwKTsKCQl9CgoJCWZ1bmN0aW9uIGhhRW50aXR5Um93KHsgZW50aXR5IH0pIHsKCQkJY29uc3QgdmFsdWUgPSBlbnRpdHkuc3RhdGUgPT09ICJvbiIgfHwgZW50aXR5LnN0YXRlID09PSAib2ZmIgoJCQkJPyBlbnRpdHkuc3RhdGUKCQkJCTogYCR7ZW50aXR5LnN0YXRlfSR7ZW50aXR5LnVuaXQgPyBgICR7ZW50aXR5LnVuaXR9YCA6ICIifWA7CgkJCXJldHVybiAoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4cykoImRpdiIsIHsKCQkJCXN0eWxlOiB7CgkJCQkJZGlzcGxheTogImZsZXgiLCBhbGlnbkl0ZW1zOiAiY2VudGVyIiwgZ2FwOiA4LAoJCQkJCXBhZGRpbmc6ICI2cHggMTBweCIsIGJvcmRlclJhZGl1czogOCwgYmFja2dyb3VuZDogSEFfQ09MT1JTLmNhcmQsCgkJCQkJYm9yZGVyOiBgMXB4IHNvbGlkICR7SEFfQ09MT1JTLmJvcmRlcn1gLAoJCQkJfSwKCQkJCWNoaWxkcmVuOiBbCgkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeCkoInNwYW4iLCB7IHN0eWxlOiB7IGZvbnRTaXplOiAxNSB9LCBjaGlsZHJlbjogaGFJY29uRm9yKGVudGl0eS5lbnRpdHlfaWQpIH0pLAoJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3gpKCJzcGFuIiwgewoJCQkJCQlzdHlsZTogeyBmbGV4OiAxLCBjb2xvcjogSEFfQ09MT1JTLnRleHQsIGZvbnRTaXplOiAxMywgb3ZlcmZsb3c6ICJoaWRkZW4iLCB0ZXh0T3ZlcmZsb3c6ICJlbGxpcHNpcyIsIHdoaXRlU3BhY2U6ICJub3dyYXAiIH0sCgkJCQkJCWNoaWxkcmVuOiBlbnRpdHkuZnJpZW5kbHlfbmFtZSB8fCBlbnRpdHkuZW50aXR5X2lkLAoJCQkJCX0pLAoJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3hzKSgic3BhbiIsIHsgc3R5bGU6IHsgZGlzcGxheTogImlubGluZS1mbGV4IiwgYWxpZ25JdGVtczogImNlbnRlciIsIGdhcDogNiB9LAoJCQkJCQljaGlsZHJlbjogWwoJCQkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeCkoInNwYW4iLCB7IHN0eWxlOiB7IGZvbnRTaXplOiAxMiwgY29sb3I6IGhhU3RhdGVDb2xvcihlbnRpdHkuc3RhdGUpLCBmb250V2VpZ2h0OiA2MDAgfSwgY2hpbGRyZW46IHZhbHVlIH0pLAoJCQkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeCkoInNwYW4iLCB7IHN0eWxlOiB7IHdpZHRoOiA3LCBoZWlnaHQ6IDcsIGJvcmRlclJhZGl1czogIjUwJSIsIGJhY2tncm91bmQ6IGhhU3RhdGVDb2xvcihlbnRpdHkuc3RhdGUpIH0gfSksCgkJCQkJCV0sCgkJCQkJfSksCgkJCQldLAoJCQl9KTsKCQl9CgoJCWZ1bmN0aW9uIGhhRGFzaGJvYXJkVmlldyhwcm9wcykgewoJCQkvLyBUaGUgY29udmVyc2F0aW9uLmNoYXQubm9kZSBzbG90IG1heSBwYXNzIGVpdGhlciB7IG5vZGUgfSBvciB0aGUgdmlldwoJCQkvLyBub2RlIGRpcmVjdGx5IOKAlCBoYW5kbGUgYm90aCwgbmV2ZXIgdGhyb3cgcGFzdCB0aGUgZXJyb3IgYm91bmRhcnkuCgkJCXRyeSB7IGNvbnNvbGUubG9nKCJbaGEtZGFzaGJvYXJkXSB2aWV3IGNhbGxlZCIsIEpTT04uc3RyaW5naWZ5KHByb3BzICYmIHByb3BzLm5vZGUgPyB7a2luZDogcHJvcHMubm9kZS5raW5kLCBoYXNEYXRhOiAhIXByb3BzLm5vZGUuZGF0YSwgZGF0YUtleXM6IHByb3BzLm5vZGUuZGF0YSA/IE9iamVjdC5rZXlzKHByb3BzLm5vZGUuZGF0YSkgOiBudWxsfSA6IHByb3BzKSk7IH0gY2F0Y2ggKGUpIHt9CgkJCWNvbnN0IHZpZXdOb2RlID0gcHJvcHM/Lm5vZGUgPz8gcHJvcHM7CgkJCWNvbnN0IHNuYXBzaG90ID0gdmlld05vZGU/LmRhdGE/LnNuYXBzaG90ID8/IHt9OwoJCQl0cnkgeyBjb25zb2xlLmxvZygiW2hhLWRhc2hib2FyZF0gc25hcHNob3Q6IiwgSlNPTi5zdHJpbmdpZnkoe2VudGl0aWVzOiAoc25hcHNob3QuZW50aXRpZXMgfHwgW10pLmxlbmd0aCwgc2NlbmVzOiAoc25hcHNob3Quc2NlbmVzIHx8IFtdKS5sZW5ndGgsIGV2ZW50czogKHNuYXBzaG90LmV2ZW50cyB8fCBbXSkubGVuZ3RoLCBnZW5lcmF0ZWRBdDogc25hcHNob3QuZ2VuZXJhdGVkQXQsIGtpbmQ6IHNuYXBzaG90LmtpbmQsIGtleXM6IE9iamVjdC5rZXlzKHNuYXBzaG90KX0pKTsgfSBjYXRjaCAoZSkge30KCQkJdHJ5IHsgY29uc29sZS5sb2coIltoYS1kYXNoYm9hcmRdIGVudGVyaW5nIEpTWCBidWlsZCwga2V5czoiLCBKU09OLnN0cmluZ2lmeShPYmplY3Qua2V5cyhzbmFwc2hvdCkpLCAiZW50aXRpZXM6IiwgKHNuYXBzaG90LmVudGl0aWVzIHx8IFtdKS5sZW5ndGgpOyB9IGNhdGNoIChlKSB7fQoJCQljb25zdCBncm91cHMgPSBoYUdyb3VwRW50aXRpZXMoc25hcHNob3QuZW50aXRpZXMgPz8gW10pOwoJCQljb25zdCBvbkNvdW50ID0gKHNuYXBzaG90LmVudGl0aWVzID8/IFtdKS5maWx0ZXIoKGUpID0+IGUuc3RhdGUgPT09ICJvbiIpLmxlbmd0aDsKCQkJY29uc3QgcmVjZW50RXZlbnRzID0gKHNuYXBzaG90LmV2ZW50cyA/PyBbXSkuc2xpY2UoLTUpLnJldmVyc2UoKTsKCQkJdHJ5IHsgY29uc29sZS5sb2coIltoYS1kYXNoYm9hcmRdIGdyb3Vwcz0iLCBncm91cHMubGVuZ3RoLCAiZ3JvdXAwPSIsIGdyb3Vwc1swXSA/IGdyb3Vwc1swXS50aXRsZSArICI6IiArIGdyb3Vwc1swXS5pdGVtcy5sZW5ndGggOiAibnVsbCIsICJvbkNvdW50PSIsIG9uQ291bnQsICJyZWNlbnQ9IiwgcmVjZW50RXZlbnRzLmxlbmd0aCk7IH0gY2F0Y2ggKGUpIHt9CgkJCWNvbnN0IHNjZW5lRWxlbWVudHMgPSAoc25hcHNob3Quc2NlbmVzID8/IFtdKS5tYXAoKHNjZW5lKSA9PgoJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeCkoInNwYW4iLCB7CgkJCQkJa2V5OiBzY2VuZS5lbnRpdHlfaWQsCgkJCQkJc3R5bGU6IHsKCQkJCQkJZm9udFNpemU6IDEyLCBjb2xvcjogSEFfQ09MT1JTLnRleHQsIGJhY2tncm91bmQ6IEhBX0NPTE9SUy5jYXJkLAoJCQkJCQlib3JkZXI6IGAxcHggc29saWQgJHtIQV9DT0xPUlMuYm9yZGVyfWAsIGJvcmRlclJhZGl1czogOTksIHBhZGRpbmc6ICIzcHggMTBweCIsCgkJCQkJfSwKCQkJCQljaGlsZHJlbjogYPCfjqwgJHtzY2VuZS5mcmllbmRseV9uYW1lfWAsCgkJCQl9KSwKCQkJKTsKCQkJY29uc3QgaGVhZGVyRWwgPSAoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4cykoImRpdiIsIHsKCQkJCXN0eWxlOiB7IGRpc3BsYXk6ICJmbGV4IiwgYWxpZ25JdGVtczogImNlbnRlciIsIGdhcDogOCwgbWFyZ2luQm90dG9tOiAxMCB9LAoJCQkJY2hpbGRyZW46IFsKCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgic3BhbiIsIHsgc3R5bGU6IHsgZm9udFNpemU6IDE2IH0sIGNoaWxkcmVuOiAi8J+PoCIgfSksCgkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeCkoInNwYW4iLCB7IHN0eWxlOiB7IGNvbG9yOiBIQV9DT0xPUlMudGV4dCwgZm9udFdlaWdodDogNzAwLCBmb250U2l6ZTogMTQsIGZsZXg6IDEgfSwgY2hpbGRyZW46ICLlrrbluq3ku6rooajnm5giIH0pLAoJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3gpKCJzcGFuIiwgeyBzdHlsZTogeyBjb2xvcjogSEFfQ09MT1JTLm11dGVkLCBmb250U2l6ZTogMTEgfSwgY2hpbGRyZW46IGAkeyhzbmFwc2hvdC5lbnRpdGllcyA/PyBbXSkubGVuZ3RofSDkuKrorr7lpIcgwrcgJHtvbkNvdW50fSDlnKjnur8gwrcgJHtoYVNob3J0VGltZShzbmFwc2hvdC5nZW5lcmF0ZWRBdCl9YCB9KSwKCQkJCV0sCgkJCX0pOwoJCQljb25zdCBncm91cEVsZW1lbnRzID0gZ3JvdXBzLm1hcCgoZ3JvdXApID0+CgkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4cykoImRpdiIsIHsKCQkJCQlrZXk6IGdyb3VwLnRpdGxlLAoJCQkJCXN0eWxlOiB7IG1hcmdpbkJvdHRvbTogOCB9LAoJCQkJCWNoaWxkcmVuOiBbCgkJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3gpKCJkaXYiLCB7IHN0eWxlOiB7IGNvbG9yOiBIQV9DT0xPUlMubXV0ZWQsIGZvbnRTaXplOiAxMSwgbWFyZ2luQm90dG9tOiA0IH0sIGNoaWxkcmVuOiBncm91cC50aXRsZSB9KSwKCQkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeHMpKCJkaXYiLCB7CgkJCQkJCQlzdHlsZTogeyBkaXNwbGF5OiAiZ3JpZCIsIGdyaWRUZW1wbGF0ZUNvbHVtbnM6ICIxZnIgMWZyIiwgZ2FwOiA2IH0sCgkJCQkJCQljaGlsZHJlbjogZ3JvdXAuaXRlbXMubWFwKChlbnRpdHkpID0+ICgwLCByZWFjdF9qc3hfcnVudGltZS5qc3gpKGhhRW50aXR5Um93LCB7IGtleTogZW50aXR5LmVudGl0eV9pZCwgZW50aXR5IH0pKSwKCQkJCQkJfSksCgkJCQkJXSwKCQkJCX0pLAoJCQkpOwoJCQljb25zdCBldmVudEVsZW1lbnRzID0gcmVjZW50RXZlbnRzLm1hcCgoZXZlbnQsIGkpID0+CgkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4cykoImRpdiIsIHsKCQkJCQlrZXk6IGksCgkJCQkJc3R5bGU6IHsgY29sb3I6IEhBX0NPTE9SUy5tdXRlZCwgZm9udFNpemU6IDEyLCBkaXNwbGF5OiAiZmxleCIsIGdhcDogNiB9LAoJCQkJCWNoaWxkcmVuOiBbCgkJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3gpKCJzcGFuIiwgeyBjaGlsZHJlbjogaGFJY29uRm9yKGV2ZW50LmVudGl0eV9pZCkgfSksCgkJCQkJCSgwLCByZWFjdF9qc3hfcnVudGltZS5qc3hzKSgic3BhbiIsIHsgc3R5bGU6IHsgZmxleDogMSB9LAoJCQkJCQkJY2hpbGRyZW46IFsKCQkJCQkJCQlgJHtldmVudC5lbnRpdHlfaWR9OiAke2V2ZW50Lm9sZF9zdGF0ZSA/PyAi4oCUIn0g4oaSIGAsCgkJCQkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeCkoInNwYW4iLCB7IHN0eWxlOiB7IGNvbG9yOiBoYVN0YXRlQ29sb3IoZXZlbnQuc3RhdGUpIH0sIGNoaWxkcmVuOiBldmVudC5zdGF0ZSB9KSwKCQkJCQkJCV0sCgkJCQkJCX0pLAoJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgic3BhbiIsIHsgY2hpbGRyZW46IGhhU2hvcnRUaW1lKGV2ZW50Lmxhc3RfY2hhbmdlZCkgfSksCgkJCQkJXSwKCQkJCX0pLAoJCQkpOwoJCQljb25zdCByZXN1bHQgPSAoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4cykoImRpdiIsIHsKCQkJCXN0eWxlOiB7CgkJCQkJYmFja2dyb3VuZDogSEFfQ09MT1JTLmJnLCBib3JkZXI6IGAxcHggc29saWQgJHtIQV9DT0xPUlMuYm9yZGVyfWAsIGJvcmRlclJhZGl1czogMTIsCgkJCQkJcGFkZGluZzogIjEycHggMTRweCIsIG1heFdpZHRoOiA1NjAsIGZvbnRGYW1pbHk6ICJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIFwiUGluZ0ZhbmcgU0NcIiwgc2Fucy1zZXJpZiIsCgkJCQl9LAoJCQkJY2hpbGRyZW46IFsKCQkJCQloZWFkZXJFbCwKCQkJCQkuLi4oKHNuYXBzaG90LnNjZW5lcyA/PyBbXSkubGVuZ3RoID4gMCA/IFsKCQkJCQkJKDAsIHJlYWN0X2pzeF9ydW50aW1lLmpzeHMpKCJkaXYiLCB7CgkJCQkJCQlrZXk6ICJzY2VuZXMiLAoJCQkJCQkJc3R5bGU6IHsgZGlzcGxheTogImZsZXgiLCBmbGV4V3JhcDogIndyYXAiLCBnYXA6IDYsIG1hcmdpbkJvdHRvbTogMTAgfSwKCQkJCQkJCWNoaWxkcmVuOiBzY2VuZUVsZW1lbnRzLAoJCQkJCQl9KSwKCQkJCQldIDogW10pLAoJCQkJCS4uLmdyb3VwRWxlbWVudHMsCgkJCQkJLi4uKHJlY2VudEV2ZW50cy5sZW5ndGggPiAwID8gWwoJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4cykoImRpdiIsIHsKCQkJCQkJCWtleTogImV2ZW50cyIsCgkJCQkJCQlzdHlsZTogeyBtYXJnaW5Ub3A6IDgsIHBhZGRpbmdUb3A6IDgsIGJvcmRlclRvcDogYDFweCBzb2xpZCAke0hBX0NPTE9SUy5ib3JkZXJ9YCB9LAoJCQkJCQkJY2hpbGRyZW46IFsKCQkJCQkJCQkoMCwgcmVhY3RfanN4X3J1bnRpbWUuanN4KSgiZGl2IiwgeyBzdHlsZTogeyBjb2xvcjogSEFfQ09MT1JTLm11dGVkLCBmb250U2l6ZTogMTEsIG1hcmdpbkJvdHRvbTogNCB9LCBjaGlsZHJlbjogIvCflZAg5pyA6L+R5Y+Y5YyWIiB9KSwKCQkJCQkJCQkuLi5ldmVudEVsZW1lbnRzLAoJCQkJCQkJXSwKCQkJCQkJfSksCgkJCQkJXSA6IFtdKSwKCQkJCV0sCgkJCX0pOwoJCQl0cnkgeyBjb25zb2xlLmxvZygiW2hhLWRhc2hib2FyZF0gSlNYIHJldHVybmVkLCB0eXBlOiIsIHJlc3VsdCAmJiB0eXBlb2YgcmVzdWx0LCAidHlwZUNsYXNzOiIsIHJlc3VsdCA/IFN0cmluZyhyZXN1bHQudHlwZSB8fCAidW5kZWZpbmVkIikgOiAibnVsbCIpOyB9IGNhdGNoIChlKSB7fQoJCQlyZXR1cm4gcmVzdWx0OwoJCX0KCgkJZnVuY3Rpb24gaGFMb2NhdGlvbk9mKGNvbnRleHQpIHsKCQkJcmV0dXJuIChjb250ZXh0LnN0YXJ0ICYmIGNvbnRleHQuc3RhcnQubG9jYXRpb24pIHx8IChjb250ZXh0Lm1hdGNoZXMgJiYgY29udGV4dC5tYXRjaGVzWzBdICYmIGNvbnRleHQubWF0Y2hlc1swXS5sb2NhdGlvbikgfHwgeyBraW5kOiAidW5yZXNvbHZlZCIgfTsKCQl9CgoJCWZ1bmN0aW9uIGhhSXNEYXNoYm9hcmRNZXRhKG1ldGEpIHsKCQkJcmV0dXJuIHR5cGVvZiBtZXRhID09PSAib2JqZWN0IiAmJiBtZXRhICE9PSBudWxsICYmIG1ldGEua2luZCA9PT0gSEFfREFTSEJPQVJEX0tJTkQ7CgkJfQoKCQkvLyBPbmUgZGFzaGJvYXJkIGNhbGwgPSBvbmUgY2hlY2twb2ludCBldmVudDogaGFfZGFzaGJvYXJkIHJldHVybnMgdGhlIFdIT0xFCgkJLy8gc25hcHNob3QgaW4gdG9vbC9yZXN1bHQgbWV0YSwgc28gZWFjaCBldmVudCBjYXJyaWVzIGNvbXBsZXRlIGZhbGxiYWNrIHN0YXRlLgoJCWNvbnN0IGhhRGFzaGJvYXJkRGVmaW5pdGlvbiA9IHsKCQkJa2luZDogInNtYXJ0aG9tZS1kYXNoYm9hcmQiLAoJCQl0YXJnZXQ6ICJjaGF0IiwKCQkJbWF0Y2g6IChldmVudCkgPT4gewoJCQkJaWYgKGV2ZW50LnR5cGUgIT09ICJ0b29sL3Jlc3VsdCIpIHJldHVybiBudWxsOwoJCQkJaWYgKCFoYUlzRGFzaGJvYXJkTWV0YShldmVudC5kYXRhLm1ldGEpKSByZXR1cm4gbnVsbDsKCQkJCWNvbnN0IGJsb2NrID0gZXZlbnQuZGF0YS5tZXNzYWdlLmNvbnRlbnRbMF07CgkJCQljb25zdCBjYWxsSWQgPSBibG9jayAhPT0gdW5kZWZpbmVkICYmIGJsb2NrLnR5cGUgPT09ICJ0b29sLXJlc3VsdCIKCQkJCQk/IFN0cmluZyhibG9jay50b29sQ2FsbElkKQoJCQkJCTogU3RyaW5nKGV2ZW50LnNlcSk7CgkJCQlyZXR1cm4geyBpZDogY2FsbElkLCByb2xlOiAic3RhcnQiLCBldmVudCB9OwoJCQl9LAoJCQlzdGFydDogKF9jb250ZXh0LCBtYXRjaCkgPT4gewoJCQkJaWYgKG1hdGNoLmV2ZW50LnR5cGUgIT09ICJ0b29sL3Jlc3VsdCIgfHwgIWhhSXNEYXNoYm9hcmRNZXRhKG1hdGNoLmV2ZW50LmRhdGEubWV0YSkpIHsKCQkJCQl0aHJvdyBuZXcgRXJyb3IoInNtYXJ0aG9tZS1kYXNoYm9hcmQgcmVxdWlyZXMgYSB0b29sL3Jlc3VsdCBjYXJyeWluZyBkYXNoYm9hcmQgbWV0YSIpOwoJCQkJfQoJCQkJcmV0dXJuIHsKCQkJCQl0dXJuOiBtYXRjaC5ldmVudC5kYXRhLnR1cm4sCgkJCQkJc3RlcDogbWF0Y2guZXZlbnQuZGF0YS5zdGVwLAoJCQkJCXNuYXBzaG90OiBtYXRjaC5ldmVudC5kYXRhLm1ldGEsCgkJCQl9OwoJCQl9LAoJCQl1cGRhdGU6IChjb250ZXh0KSA9PiBjb250ZXh0LnN0YXRlLAoJCQlwdWJsaWNhdGlvbjogKCkgPT4gImltbWVkaWF0ZSIsCgkJCWJ1aWxkVmlld05vZGU6IChjb250ZXh0KSA9PiB7CgkJCQlpZiAoY29udGV4dC5zdGF0ZSA9PT0gdW5kZWZpbmVkKSByZXR1cm4gbnVsbDsKCQkJCXJldHVybiB7CgkJCQkJa2V5OiBjb250ZXh0LmtleSwKCQkJCQlraW5kOiAic21hcnRob21lLWRhc2hib2FyZCIsCgkJCQkJaWQ6IGNvbnRleHQuaWQsCgkJCQkJdGFyZ2V0OiAiY2hhdCIsCgkJCQkJYW5jaG9yU2VxOiAoY29udGV4dC5zdGFydCAmJiBjb250ZXh0LnN0YXJ0LmV2ZW50ICYmIGNvbnRleHQuc3RhcnQuZXZlbnQuc2VxKSA/PyAoY29udGV4dC5tYXRjaGVzICYmIGNvbnRleHQubWF0Y2hlc1swXSAmJiBjb250ZXh0Lm1hdGNoZXNbMF0uZXZlbnQgJiYgY29udGV4dC5tYXRjaGVzWzBdLmV2ZW50LnNlcSkgPz8gMCwKCQkJCQlsb2NhdGlvbjogaGFMb2NhdGlvbk9mKGNvbnRleHQpLAoJCQkJCXZpc2liaWxpdHk6ICJ2aXNpYmxlIiwKCQkJCQlkYXRhOiB7IHNuYXBzaG90OiBjb250ZXh0LnN0YXRlLnNuYXBzaG90IH0sCgkJCQl9OwoJCQl9LAoJCX07CgoJCWZ1bmN0aW9uIGluaXRIYURhc2hib2FyZChjdHgpIHsKCQkJdHJ5IHsgY29uc29sZS5sb2coIltoYS1kYXNoYm9hcmRdIGluaXQgY2FsbGVkOyB1aUNvbnZlcnNhdGlvbj0iLCAhIWN0eD8udWlDb252ZXJzYXRpb24sICJldmVudHM9IiwgISFjdHg/LnVpQ29udmVyc2F0aW9uPy5ldmVudHMsICJyZWdpc3Rlcj0iLCB0eXBlb2YgY3R4Py51aUNvbnZlcnNhdGlvbj8uZXZlbnRzPy5yZWdpc3RlciwgInNsb3RzPSIsICEhY3R4Py5zbG90cywgImluamVjdD0iLCB0eXBlb2YgY3R4Py5zbG90cz8uaW5qZWN0KTsgfSBjYXRjaCAoZSkge30KCQkJY29uc3QgdWlDb252ZXJzYXRpb24gPSBjdHgudWlDb252ZXJzYXRpb247CgkJCWlmICh1aUNvbnZlcnNhdGlvbiAmJiB1aUNvbnZlcnNhdGlvbi5ldmVudHMgJiYgdHlwZW9mIHVpQ29udmVyc2F0aW9uLmV2ZW50cy5yZWdpc3RlciA9PT0gImZ1bmN0aW9uIikgewoJCQkJdWlDb252ZXJzYXRpb24uZXZlbnRzLnJlZ2lzdGVyKGhhRGFzaGJvYXJkRGVmaW5pdGlvbik7CgkJCQl0cnkgeyBjb25zb2xlLmxvZygiW2hhLWRhc2hib2FyZF0gZXZlbnRzLnJlZ2lzdGVyIE9LIik7IH0gY2F0Y2ggKGUpIHt9CgkJCX0gZWxzZSB7CgkJCQl0cnkgeyBjb25zb2xlLmxvZygiW2hhLWRhc2hib2FyZF0gZXZlbnRzLnJlZ2lzdGVyIFNLSVBQRUQg4oCUIHVpQ29udmVyc2F0aW9uIG9yIGV2ZW50cyBtaXNzaW5nIik7IH0gY2F0Y2ggKGUpIHt9CgkJCX0KCQkJY3R4LnNsb3RzLmluamVjdCgiY29udmVyc2F0aW9uLmNoYXQubm9kZSIsICgpID0+IGN0eC5zbG90cy5yZWdpc3Rlcih7CgkJCQluYW1lOiAiY29udmVyc2F0aW9uLmNoYXQubm9kZSIsCgkJCQlrZXk6ICJzbWFydGhvbWUtZGFzaGJvYXJkIiwKCQkJfSwgaGFEYXNoYm9hcmRWaWV3KSk7CgkJfQo=
+		// ===== Home Assistant feature (smarthome) =====
+		// Browser half: renders the home-dashboard card into the conversation
+		// when `ha_dashboard` runs. Loaded by the Web Client's module loader.
+		// Ported from dsh-smarthome (MIT); duplicated literal between host and
+		// client so neither side needs a runtime import of the other.
+		const HA_DASHBOARD_KIND = "smarthome-dashboard";
+
+		const HA_COLORS = {
+			bg: "#12151a",
+			card: "#16191e",
+			border: "#262b33",
+			text: "#e6e9ee",
+			muted: "#8b93a1",
+			on: "#6ee7b7",
+			off: "#4a5160",
+			accent: "#4d7cfe",
+			warn: "#fbbf24",
+			danger: "#f87171",
+		};
+
+		function haIconFor(entityId) {
+			const domain = entityId.split(".")[0];
+			if (domain === "light") return "💡";
+			if (domain === "switch") return "🔌";
+			if (domain === "climate") return "❄️";
+			if (domain === "media_player") return "📺";
+			if (domain === "binary_sensor") return entityId.includes("door") ? "🚪" : "📡";
+			if (domain === "cover") return "🪟";
+			if (domain === "fan") return "🌀";
+			if (domain === "vacuum") return "🧹";
+			if (domain === "lock") return "🔒";
+			if (domain === "camera") return "📷";
+			if (domain === "sensor") {
+				if (entityId.includes("temp")) return "🌡️";
+				if (entityId.includes("humid")) return "💧";
+				if (entityId.includes("power") || entityId.includes("energy") || entityId.includes("watt")) return "⚡";
+				return "📊";
+			}
+			return "🏠";
+		}
+
+		function haStateColor(state) {
+			if (state === "on" || state === "home" || state === "detected") return HA_COLORS.on;
+			if (state === "off" || state === "away" || state === "not_detected") return HA_COLORS.off;
+			if (state === "unavailable" || state === "unknown") return HA_COLORS.danger;
+			return HA_COLORS.accent;
+		}
+
+		function haShortTime(iso) {
+			const d = new Date(iso);
+			if (isNaN(d.getTime())) return "";
+			return d.toLocaleTimeString("zh-CN", { hour12: false });
+		}
+
+		const HA_DOMAIN_TITLES = [
+			["light.", "💡 灯光"],
+			["switch.", "🔌 开关"],
+			["sensor.", "📊 传感器"],
+			["climate.", "❄️ 空调"],
+			["media_player.", "📺 影音"],
+			["binary_sensor.", "🚪 门窗"],
+			["cover.", "🪟 窗帘"],
+			["fan.", "🌀 风扇"],
+			["vacuum.", "🧹 清洁"],
+			["lock.", "🔒 门锁"],
+		];
+
+		function haGroupEntities(entities) {
+			const groups = HA_DOMAIN_TITLES.map(([prefix, title]) => ({
+				title,
+				items: entities.filter((e) => e.entity_id.startsWith(prefix)),
+			}));
+			const others = entities.filter((e) => !HA_DOMAIN_TITLES.some(([prefix]) => e.entity_id.startsWith(prefix)));
+			if (others.length > 0) groups.push({ title: "🏠 其他", items: others });
+			return groups.filter((g) => g.items.length > 0);
+		}
+
+		function haEntityRow({ entity }) {
+			const value = entity.state === "on" || entity.state === "off"
+				? entity.state
+				: `${entity.state}${entity.unit ? ` ${entity.unit}` : ""}`;
+			return (0, react_jsx_runtime.jsxs)("div", {
+				style: {
+					display: "flex", alignItems: "center", gap: 8,
+					padding: "6px 10px", borderRadius: 8, background: HA_COLORS.card,
+					border: `1px solid ${HA_COLORS.border}`,
+				},
+				children: [
+					(0, react_jsx_runtime.jsx)("span", { style: { fontSize: 15 }, children: haIconFor(entity.entity_id) }),
+					(0, react_jsx_runtime.jsx)("span", {
+						style: { flex: 1, color: HA_COLORS.text, fontSize: 13, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+						children: entity.friendly_name || entity.entity_id,
+					}),
+					(0, react_jsx_runtime.jsxs)("span", { style: { display: "inline-flex", alignItems: "center", gap: 6 },
+						children: [
+							(0, react_jsx_runtime.jsx)("span", { style: { fontSize: 12, color: haStateColor(entity.state), fontWeight: 600 }, children: value }),
+							(0, react_jsx_runtime.jsx)("span", { style: { width: 7, height: 7, borderRadius: "50%", background: haStateColor(entity.state) } }),
+						],
+					}),
+				],
+			});
+		}
+
+		function haDashboardView(props) {
+			// The conversation.chat.node slot may pass either { node } or the view
+			// node directly — handle both, never throw past the error boundary.
+			try { console.log("[ha-dashboard] view called", JSON.stringify(props && props.node ? {kind: props.node.kind, hasData: !!props.node.data, dataKeys: props.node.data ? Object.keys(props.node.data) : null} : props)); } catch (e) {}
+			const viewNode = props?.node ?? props;
+			const snapshot = viewNode?.data?.snapshot ?? {};
+			try { console.log("[ha-dashboard] snapshot:", JSON.stringify({entities: (snapshot.entities || []).length, scenes: (snapshot.scenes || []).length, events: (snapshot.events || []).length, generatedAt: snapshot.generatedAt, kind: snapshot.kind, keys: Object.keys(snapshot)})); } catch (e) {}
+			try { console.log("[ha-dashboard] entering JSX build, keys:", JSON.stringify(Object.keys(snapshot)), "entities:", (snapshot.entities || []).length); } catch (e) {}
+			const groups = haGroupEntities(snapshot.entities ?? []);
+			const onCount = (snapshot.entities ?? []).filter((e) => e.state === "on").length;
+			const recentEvents = (snapshot.events ?? []).slice(-5).reverse();
+			try { console.log("[ha-dashboard] groups=", groups.length, "group0=", groups[0] ? groups[0].title + ":" + groups[0].items.length : "null", "onCount=", onCount, "recent=", recentEvents.length); } catch (e) {}
+			const sceneElements = (snapshot.scenes ?? []).map((scene) =>
+				(0, react_jsx_runtime.jsx)("span", {
+					key: scene.entity_id,
+					style: {
+						fontSize: 12, color: HA_COLORS.text, background: HA_COLORS.card,
+						border: `1px solid ${HA_COLORS.border}`, borderRadius: 99, padding: "3px 10px",
+					},
+					children: `🎬 ${scene.friendly_name}`,
+				}),
+			);
+			const headerEl = (0, react_jsx_runtime.jsxs)("div", {
+				style: { display: "flex", alignItems: "center", gap: 8, marginBottom: 10 },
+				children: [
+					(0, react_jsx_runtime.jsx)("span", { style: { fontSize: 16 }, children: "🏠" }),
+					(0, react_jsx_runtime.jsx)("span", { style: { color: HA_COLORS.text, fontWeight: 700, fontSize: 14, flex: 1 }, children: "家庭仪表盘" }),
+					(0, react_jsx_runtime.jsx)("span", { style: { color: HA_COLORS.muted, fontSize: 11 }, children: `${(snapshot.entities ?? []).length} 个设备 · ${onCount} 在线 · ${haShortTime(snapshot.generatedAt)}` }),
+				],
+			});
+			const groupElements = groups.map((group) =>
+				(0, react_jsx_runtime.jsxs)("div", {
+					key: group.title,
+					style: { marginBottom: 8 },
+					children: [
+						(0, react_jsx_runtime.jsx)("div", { style: { color: HA_COLORS.muted, fontSize: 11, marginBottom: 4 }, children: group.title }),
+						(0, react_jsx_runtime.jsxs)("div", {
+							style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 },
+							children: group.items.map((entity) => (0, react_jsx_runtime.jsx)(haEntityRow, { key: entity.entity_id, entity })),
+						}),
+					],
+				}),
+			);
+			const eventElements = recentEvents.map((event, i) =>
+				(0, react_jsx_runtime.jsxs)("div", {
+					key: i,
+					style: { color: HA_COLORS.muted, fontSize: 12, display: "flex", gap: 6 },
+					children: [
+						(0, react_jsx_runtime.jsx)("span", { children: haIconFor(event.entity_id) }),
+						(0, react_jsx_runtime.jsxs)("span", { style: { flex: 1 },
+							children: [
+								`${event.entity_id}: ${event.old_state ?? "—"} → `,
+								(0, react_jsx_runtime.jsx)("span", { style: { color: haStateColor(event.state) }, children: event.state }),
+							],
+						}),
+						(0, react_jsx_runtime.jsx)("span", { children: haShortTime(event.last_changed) }),
+					],
+				}),
+			);
+			const result = (0, react_jsx_runtime.jsxs)("div", {
+				style: {
+					background: HA_COLORS.bg, border: `1px solid ${HA_COLORS.border}`, borderRadius: 12,
+					padding: "12px 14px", maxWidth: 560, fontFamily: "system-ui, -apple-system, \"PingFang SC\", sans-serif",
+				},
+				children: [
+					headerEl,
+					...((snapshot.scenes ?? []).length > 0 ? [
+						(0, react_jsx_runtime.jsxs)("div", {
+							key: "scenes",
+							style: { display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10 },
+							children: sceneElements,
+						}),
+					] : []),
+					...groupElements,
+					...(recentEvents.length > 0 ? [
+						(0, react_jsx_runtime.jsxs)("div", {
+							key: "events",
+							style: { marginTop: 8, paddingTop: 8, borderTop: `1px solid ${HA_COLORS.border}` },
+							children: [
+								(0, react_jsx_runtime.jsx)("div", { style: { color: HA_COLORS.muted, fontSize: 11, marginBottom: 4 }, children: "🕐 最近变化" }),
+								...eventElements,
+							],
+						}),
+					] : []),
+				],
+			});
+			try { console.log("[ha-dashboard] JSX returned, type:", result && typeof result, "typeClass:", result ? String(result.type || "undefined") : "null"); } catch (e) {}
+			return result;
+		}
+
+		function haLocationOf(context) {
+			return (context.start && context.start.location) || (context.matches && context.matches[0] && context.matches[0].location) || { kind: "unresolved" };
+		}
+
+		function haIsDashboardMeta(meta) {
+			return typeof meta === "object" && meta !== null && meta.kind === HA_DASHBOARD_KIND;
+		}
+
+		// One dashboard call = one checkpoint event: ha_dashboard returns the WHOLE
+		// snapshot in tool/result meta, so each event carries complete fallback state.
+		const haDashboardDefinition = {
+			kind: "smarthome-dashboard",
+			target: "chat",
+			match: (event) => {
+				if (event.type !== "tool/result") return null;
+				if (!haIsDashboardMeta(event.data.meta)) return null;
+				const block = event.data.message.content[0];
+				const callId = block !== undefined && block.type === "tool-result"
+					? String(block.toolCallId)
+					: String(event.seq);
+				return { id: callId, role: "start", event };
+			},
+			start: (_context, match) => {
+				if (match.event.type !== "tool/result" || !haIsDashboardMeta(match.event.data.meta)) {
+					throw new Error("smarthome-dashboard requires a tool/result carrying dashboard meta");
+				}
+				return {
+					turn: match.event.data.turn,
+					step: match.event.data.step,
+					snapshot: match.event.data.meta,
+				};
+			},
+			update: (context) => context.state,
+			publication: () => "immediate",
+			buildViewNode: (context) => {
+				if (context.state === undefined) return null;
+				return {
+					key: context.key,
+					kind: "smarthome-dashboard",
+					id: context.id,
+					target: "chat",
+					anchorSeq: (context.start && context.start.event && context.start.event.seq) ?? (context.matches && context.matches[0] && context.matches[0].event && context.matches[0].event.seq) ?? 0,
+					location: haLocationOf(context),
+					visibility: "visible",
+					data: { snapshot: context.state.snapshot },
+				};
+			},
+		};
+
+		function initHaDashboard(ctx) {
+			try { console.log("[ha-dashboard] init called; uiConversation=", !!ctx?.uiConversation, "events=", !!ctx?.uiConversation?.events, "register=", typeof ctx?.uiConversation?.events?.register, "slots=", !!ctx?.slots, "inject=", typeof ctx?.slots?.inject); } catch (e) {}
+			const uiConversation = ctx.uiConversation;
+			if (uiConversation && uiConversation.events && typeof uiConversation.events.register === "function") {
+				uiConversation.events.register(haDashboardDefinition);
+				try { console.log("[ha-dashboard] events.register OK"); } catch (e) {}
+			} else {
+				try { console.log("[ha-dashboard] events.register SKIPPED — uiConversation or events missing"); } catch (e) {}
+			}
+			ctx.slots.inject("conversation.chat.node", () => ctx.slots.register({
+				name: "conversation.chat.node",
+				key: "smarthome-dashboard",
+			}, haDashboardView));
+		}

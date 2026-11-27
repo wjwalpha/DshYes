@@ -1,1 +1,64 @@
-Ly8gQnVpbGQgbGliL3JlbW90ZS9jbGllbnQuanMgZnJvbSB0aGUgcGVyLWZlYXR1cmUgc291cmNlcy4KLy8KLy8gVGhlIHJ1bnRpbWUgcGx1Z2luIGNvbnN1bWVzIGEgc2luZ2xlIHNlbGYtY29udGFpbmVkIEVTIG1vZHVsZSBzZXJ2ZWQgdG8gdGhlCi8vIGJyb3dzZXIgc2hlbGw6IHdpbmRvdy5fX01vZHVsZUxvYWRlcl9fLmxvYWQoeyBpZDogImRzaHllcyIsIGZhY3Rvcnk6IChyZXF1aXJlKSA9PiB7IC4uLiB9IH0pLgovLwovLyBUaGUgc291cmNlcyBsaXZlIGluIG9uZSBmb2xkZXIgcGVyIGZlYXR1cmUgdW5kZXIgY2xpZW50LyDigJQgZWRpdCB0aGVyZSwgdGhlbgovLyBydW4gYG5vZGUgc2NyaXB0cy9idWlsZC1jbGllbnQubWpzYCB0byByZWdlbmVyYXRlIHRoZSBidW5kbGUuIFRoZSBjb25jYXRlbmF0aW9uCi8vIG9yZGVyIG1hdHRlcnMgYW5kIGlzIHRoZSBvcmRlciBvZiBQQVJUUyBpbiB0aGlzIGZpbGUuIFRoZSBzaGVsbC8gZm9sZGVyIG93bnMgdGhlCi8vIHdyYXBwZXIgKHdpbmRvdy5fX01vZHVsZUxvYWRlcl9fLmxvYWQgLi4uKSBhbmQgdGhlIGFwcGx5LyBmb2xkZXIgb3ducyBib3RoCi8vIHRoZSBleHBvcnRzIGFuZCB0aGUgY2xvc2luZyB3cmFwcGVyLCBzbyB0aGUgb3V0cHV0IGlzIGFsd2F5cyBhIHZhbGlkIG1vZHVsZS4KLy8KLy8gRmVhdHVyZSBmb2xkZXJzIChuZXN0ZWQpOgovLyAgIHNoZWxsLyAgICAgICAgICAgICAgICAgIHNoYXJlZCBoZWFkL2Nzcy9oZWxwZXJzIChsb2FkZXIgd3JhcHBlcikKLy8gICBzZXR0aW5ncy1hY2Nlc3MvICAgICAgICByZW1vdGUtYWNjZXNzIHNldHRpbmdzIHNlY3Rpb24KLy8gICB2b2ljZS8gICAgICAgICAgICAgICAgICB2b2ljZSBpbnB1dCBmZWF0dXJlOiBzZWN0aW9uLyAoVm9pY2VTZWN0aW9uK1ZvaWNlTmF2SWNvbikgKyBtaWMvIChWb2ljZU1pY0J1dHRvbikKLy8gICByZW1vdGUtbmF2LyAgICAgICAgICAgICByZW1vdGUtYWNjZXNzIG5hdiBpY29uCi8vICAgYXJjaGl2ZS8gICAgICAgICAgICAgICAgc2VsZi1jb250YWluZWQgbWluaWZpZWQgYXJjaGl2ZSBmYWN0b3J5IChkbyBub3QgcmUtcmVhZC9yZS13cml0ZSkKLy8gICB1aS1vcHRpbWl6YXRpb24vICAgICAgICBVSSBvcHRpbWl6YXRpb24gZmVhdHVyZXM6IHBpbmNoLWd1YXJkLCBtb2RlbC1lZGl0b3IsIGtleWJvYXJkLCBzd2lwZSwgbGlnaHRib3gsIHNlc3Npb24tbWVudQovLyAgIGFwcGx5LyAgICAgICAgICAgICAgICAgIGFwcGx5KCksIGV4cG9ydHMsIGNsb3Npbmcgd3JhcHBlcgovLyAgIGhvbWVhc3Npc3RhbnQvICAgICAgICAgIEhvbWUgQXNzaXN0YW50IGludGVncmF0aW9uIChzZXJ2ZXIgdG9vbHMgKyBjbGllbnQgZGFzaGJvYXJkKQovLwovLyBUaGUgYnVpbGQgb3ZlcndyaXRlcyB0aGUgYnVuZGxlIHVuY29uZGl0aW9uYWxseS4gSWYgeW91IGVkaXQgbGliL3JlbW90ZS9jbGllbnQuanMKLy8gZGlyZWN0bHkgaXQgd2lsbCBiZSBzaWxlbnRseSByZXBsYWNlZCBvbiB0aGUgbmV4dCBidWlsZCDigJQgbWFrZSB0aGUgY2hhbmdlIGluCi8vIGNsaWVudC8gaW5zdGVhZC4KCmltcG9ydCB7IHJlYWRGaWxlU3luYywgd3JpdGVGaWxlU3luYywgZXhpc3RzU3luYyB9IGZyb20gIm5vZGU6ZnMiOwppbXBvcnQgeyBmaWxlVVJMVG9QYXRoIH0gZnJvbSAibm9kZTp1cmwiOwppbXBvcnQgeyBkaXJuYW1lLCBqb2luIH0gZnJvbSAibm9kZTpwYXRoIjsKCmNvbnN0IGhlcmUgPSBkaXJuYW1lKGZpbGVVUkxUb1BhdGgoaW1wb3J0Lm1ldGEudXJsKSk7CmNvbnN0IHJvb3QgPSBqb2luKGhlcmUsICIuLiIpOwoKLy8gQnVuZGxlIG9yZGVyIOKAlCBtdXN0IG1hdGNoIHRoZSBvcmlnaW5hbCBjbGllbnQuanMgYnl0ZSBvcmRlci4KY29uc3QgUEFSVFMgPSBbCiAgInNoZWxsL2luZGV4LmpzIiwKICAic2V0dGluZ3MtYWNjZXNzL2luZGV4LmpzIiwKICAidm9pY2Uvc2VjdGlvbi9pbmRleC5qcyIsCiAgInJlbW90ZS1uYXYvaW5kZXguanMiLAogICJhcmNoaXZlL2luZGV4LmpzIiwKICAidm9pY2UvbWljL2luZGV4LmpzIiwKICAidWktb3B0aW1pemF0aW9uL3BpbmNoLWd1YXJkL2luZGV4LmpzIiwKICAidWktb3B0aW1pemF0aW9uL21vZGVsLWVkaXRvci9pbmRleC5qcyIsCiAgInVpLW9wdGltaXphdGlvbi9rZXlib2FyZC9pbmRleC5qcyIsCiAgInVpLW9wdGltaXphdGlvbi9zd2lwZS9pbmRleC5qcyIsCiAgInVpLW9wdGltaXphdGlvbi9saWdodGJveC9pbmRleC5qcyIsCiAgInVpLW9wdGltaXphdGlvbi9zZXNzaW9uLW1lbnUvaW5kZXguanMiLAogICJob21lYXNzaXN0YW50L2luZGV4LmpzIiwKICAiYXBwbHkvaW5kZXguanMiLApdOwoKY29uc3QgY2xpZW50UGF0aCA9IGpvaW4ocm9vdCwgImxpYiIsICJyZW1vdGUiLCAiY2xpZW50LmpzIik7Cgpjb25zdCBwYXJ0cyA9IFtdOwpmb3IgKGNvbnN0IHBhcnQgb2YgUEFSVFMpIHsKICBjb25zdCBmaWxlID0gam9pbihyb290LCAiY2xpZW50IiwgcGFydCk7CiAgaWYgKCFleGlzdHNTeW5jKGZpbGUpKSB7CiAgICB0aHJvdyBuZXcgRXJyb3IoYG1pc3NpbmcgY2xpZW50IHNvdXJjZTogJHtmaWxlfWApOwogIH0KICBwYXJ0cy5wdXNoKHJlYWRGaWxlU3luYyhmaWxlLCAidXRmOCIpKTsKfQoKY29uc3Qgb3V0ID0gcGFydHMuam9pbigiIik7CndyaXRlRmlsZVN5bmMoY2xpZW50UGF0aCwgb3V0LCAidXRmOCIpOwpjb25zb2xlLmxvZyhgYnVpbHQgJHtjbGllbnRQYXRofSAoJHtvdXQuc3BsaXQoIlxuIikubGVuZ3RofSBsaW5lcyBmcm9tICR7UEFSVFMubGVuZ3RofSBwYXJ0cylgKTsK
+// Build lib/remote/client.js from the per-feature sources.
+//
+// The runtime plugin consumes a single self-contained ES module served to the
+// browser shell: window.__ModuleLoader__.load({ id: "dshyes", factory: (require) => { ... } }).
+//
+// The sources live in one folder per feature under client/ — edit there, then
+// run `node scripts/build-client.mjs` to regenerate the bundle. The concatenation
+// order matters and is the order of PARTS in this file. The shell/ folder owns the
+// wrapper (window.__ModuleLoader__.load ...) and the apply/ folder owns both
+// the exports and the closing wrapper, so the output is always a valid module.
+//
+// Feature folders (nested):
+//   shell/                  shared head/css/helpers (loader wrapper)
+//   settings-access/        remote-access settings section
+//   voice/                  voice input feature: section/ (VoiceSection+VoiceNavIcon) + mic/ (VoiceMicButton)
+//   remote-nav/             remote-access nav icon
+//   archive/                self-contained minified archive factory (do not re-read/re-write)
+//   ui-optimization/        UI optimization features: pinch-guard, model-editor, keyboard, swipe, lightbox, session-menu
+//   apply/                  apply(), exports, closing wrapper
+//   homeassistant/          Home Assistant integration (server tools + client dashboard)
+//
+// The build overwrites the bundle unconditionally. If you edit lib/remote/client.js
+// directly it will be silently replaced on the next build — make the change in
+// client/ instead.
+
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, "..");
+
+// Bundle order — must match the original client.js byte order.
+const PARTS = [
+  "shell/index.js",
+  "settings-access/index.js",
+  "voice/section/index.js",
+  "remote-nav/index.js",
+  "archive/index.js",
+  "voice/mic/index.js",
+  "ui-optimization/pinch-guard/index.js",
+  "ui-optimization/model-editor/index.js",
+  "ui-optimization/keyboard/index.js",
+  "ui-optimization/swipe/index.js",
+  "ui-optimization/lightbox/index.js",
+  "ui-optimization/session-menu/index.js",
+  "homeassistant/index.js",
+  "apply/index.js",
+];
+
+const clientPath = join(root, "lib", "remote", "client.js");
+
+const parts = [];
+for (const part of PARTS) {
+  const file = join(root, "client", part);
+  if (!existsSync(file)) {
+    throw new Error(`missing client source: ${file}`);
+  }
+  parts.push(readFileSync(file, "utf8"));
+}
+
+const out = parts.join("");
+writeFileSync(clientPath, out, "utf8");
+console.log(`built ${clientPath} (${out.split("\n").length} lines from ${PARTS.length} parts)`);

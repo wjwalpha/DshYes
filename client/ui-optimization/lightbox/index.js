@@ -1,1 +1,87 @@
-CQlmdW5jdGlvbiBpbml0SW1hZ2VMaWdodGJveCgpIHsKCQkJdmFyIG92ZXJsYXkgPSBudWxsOwoKCQkJZnVuY3Rpb24gY3JlYXRlT3ZlcmxheShzcmMpIHsKCQkJCXJlbW92ZU92ZXJsYXkoKTsKCQkJCW92ZXJsYXkgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJkaXYiKTsKCQkJCW92ZXJsYXkuc3R5bGUuY3NzVGV4dCA9ICJwb3NpdGlvbjpmaXhlZDtpbnNldDowO3otaW5kZXg6OTk5OTtiYWNrZ3JvdW5kOnJnYmEoMCwwLDAsMC45Mik7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO2N1cnNvcjpwb2ludGVyOyI7CgkJCQlvdmVybGF5LnNldEF0dHJpYnV0ZSgiZGF0YS1kc2h5ZXMtbGlnaHRib3giLCAiMSIpOwoKCQkJCXZhciBpbWcgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJpbWciKTsKCQkJCWltZy5zcmMgPSBzcmM7CgkJCQlpbWcuc3R5bGUuY3NzVGV4dCA9ICJtYXgtd2lkdGg6OTV2dzttYXgtaGVpZ2h0Ojk1dmg7b2JqZWN0LWZpdDpjb250YWluO3RyYW5zaXRpb246dHJhbnNmb3JtIDAuMTVzIGVhc2Utb3V0O3RvdWNoLWFjdGlvbjpub25lOyI7CgkJCQlvdmVybGF5LmFwcGVuZENoaWxkKGltZyk7CgoJCQkJdmFyIGNsb3NlSGludCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImRpdiIpOwoJCQkJY2xvc2VIaW50LnN0eWxlLmNzc1RleHQgPSAicG9zaXRpb246YWJzb2x1dGU7Ym90dG9tOjE2cHg7bGVmdDo1MCU7dHJhbnNmb3JtOnRyYW5zbGF0ZVgoLTUwJSk7Y29sb3I6cmdiYSgyNTUsMjU1LDI1NSwwLjYpO2ZvbnQtc2l6ZToxM3B4O3BvaW50ZXItZXZlbnRzOm5vbmU7IjsKCQkJCWNsb3NlSGludC50ZXh0Q29udGVudCA9ICLngrnmjInlhbPpl60gwrcg5Y+M5oyH57yp5pS+IjsKCQkJCW92ZXJsYXkuYXBwZW5kQ2hpbGQoY2xvc2VIaW50KTsKCgkJCQkvLyBUb3VjaDogcGluY2ggem9vbSArIHBhbgoJCQkJdmFyIHNjYWxlID0gMSwgdHggPSAwLCB0eSA9IDAsIHBpbmNoU3RhcnQgPSAwLCBzY2FsZVN0YXJ0ID0gMTsKCQkJCWZ1bmN0aW9uIGFwcGx5VHJhbnNmb3JtKCkgewoJCQkJCWltZy5zdHlsZS50cmFuc2Zvcm0gPSAidHJhbnNsYXRlKCIgKyB0eCArICJweCwiICsgdHkgKyAicHgpIHNjYWxlKCIgKyBzY2FsZSArICIpIjsKCQkJCX0KCQkJCW92ZXJsYXkuYWRkRXZlbnRMaXN0ZW5lcigidG91Y2hzdGFydCIsIGZ1bmN0aW9uIChlKSB7CgkJCQkJaWYgKGUudG91Y2hlcy5sZW5ndGggPT09IDIpIHsKCQkJCQkJZS5wcmV2ZW50RGVmYXVsdCgpOwoJCQkJCQlwaW5jaFN0YXJ0ID0gTWF0aC5oeXBvdChlLnRvdWNoZXNbMF0uY2xpZW50WCAtIGUudG91Y2hlc1sxXS5jbGllbnRYLCBlLnRvdWNoZXNbMF0uY2xpZW50WSAtIGUudG91Y2hlc1sxXS5jbGllbnRZKTsKCQkJCQkJc2NhbGVTdGFydCA9IHNjYWxlOwoJCQkJCX0KCQkJCX0sIHsgcGFzc2l2ZTogZmFsc2UgfSk7CgkJCQlvdmVybGF5LmFkZEV2ZW50TGlzdGVuZXIoInRvdWNobW92ZSIsIGZ1bmN0aW9uIChlKSB7CgkJCQkJaWYgKGUudG91Y2hlcy5sZW5ndGggPT09IDIpIHsKCQkJCQkJZS5wcmV2ZW50RGVmYXVsdCgpOwoJCQkJCQl2YXIgZGlzdCA9IE1hdGguaHlwb3QoZS50b3VjaGVzWzBdLmNsaWVudFggLSBlLnRvdWNoZXNbMV0uY2xpZW50WCwgZS50b3VjaGVzWzBdLmNsaWVudFkgLSBlLnRvdWNoZXNbMV0uY2xpZW50WSk7CgkJCQkJCXNjYWxlID0gTWF0aC5taW4oNSwgTWF0aC5tYXgoMC41LCBzY2FsZVN0YXJ0ICogKGRpc3QgLyBwaW5jaFN0YXJ0KSkpOwoJCQkJCQlhcHBseVRyYW5zZm9ybSgpOwoJCQkJCX0gZWxzZSBpZiAoZS50b3VjaGVzLmxlbmd0aCA9PT0gMSAmJiBzY2FsZSA+IDEpIHsKCQkJCQkJZS5wcmV2ZW50RGVmYXVsdCgpOwoJCQkJCQlpZiAoIV9wYW5TdGFydCkgX3BhblN0YXJ0ID0geyB4OiBlLnRvdWNoZXNbMF0uY2xpZW50WCwgeTogZS50b3VjaGVzWzBdLmNsaWVudFksIHR4OiB0eCwgdHk6IHR5IH07CgkJCQkJCXR4ID0gX3BhblN0YXJ0LnR4ICsgKGUudG91Y2hlc1swXS5jbGllbnRYIC0gX3BhblN0YXJ0LngpOwoJCQkJCQl0eSA9IF9wYW5TdGFydC50eSArIChlLnRvdWNoZXNbMF0uY2xpZW50WSAtIF9wYW5TdGFydC55KTsKCQkJCQkJYXBwbHlUcmFuc2Zvcm0oKTsKCQkJCQl9CgkJCQl9LCB7IHBhc3NpdmU6IGZhbHNlIH0pOwoJCQkJdmFyIF9wYW5TdGFydCA9IG51bGw7CgkJCQlvdmVybGF5LmFkZEV2ZW50TGlzdGVuZXIoInRvdWNoZW5kIiwgZnVuY3Rpb24gKGUpIHsKCQkJCQlpZiAoZS50b3VjaGVzLmxlbmd0aCA8IDIpIHsgX3BhblN0YXJ0ID0gbnVsbDsgfQoJCQkJCWlmIChlLnRvdWNoZXMubGVuZ3RoID09PSAwICYmIHNjYWxlID4gMS4wNSkgewoJCQkJCQkvLyBSZXNldCBvbiBjbG9zZQoJCQkJCX0KCQkJCX0pOwoKCQkJCS8vIENsaWNrIHRvIGNsb3NlIChvbmx5IGlmIG5vdCB6b29tZWQpCgkJCQlvdmVybGF5LmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgZnVuY3Rpb24gKGUpIHsKCQkJCQlpZiAoZS50YXJnZXQgPT09IG92ZXJsYXkgfHwgKGUudGFyZ2V0ID09PSBpbWcgJiYgc2NhbGUgPD0gMS4wNSkpIHsKCQkJCQkJcmVtb3ZlT3ZlcmxheSgpOwoJCQkJCX0KCQkJCX0pOwoKCQkJCWRvY3VtZW50LmJvZHkuYXBwZW5kQ2hpbGQob3ZlcmxheSk7CgkJCQlkb2N1bWVudC5ib2R5LnN0eWxlLm92ZXJmbG93ID0gImhpZGRlbiI7CgkJCX0KCQkJZnVuY3Rpb24gcmVtb3ZlT3ZlcmxheSgpIHsKCQkJCWlmIChvdmVybGF5KSB7IG92ZXJsYXkucmVtb3ZlKCk7IG92ZXJsYXkgPSBudWxsOyB9CgkJCQlkb2N1bWVudC5ib2R5LnN0eWxlLm92ZXJmbG93ID0gIiI7CgkJCX0KCgkJCS8vIERlbGVnYXRlOiBjbGljayBvbiBpbWFnZXMgaW4gY29udmVyc2F0aW9uCgkJCWRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgZnVuY3Rpb24gKGUpIHsKCQkJCXZhciBpbWcgPSBlLnRhcmdldC5jbG9zZXN0KCJpbWciKTsKCQkJCWlmICghaW1nKSByZXR1cm47CgkJCQkvLyBPbmx5IGltYWdlcyBpbiBjb252ZXJzYXRpb24gY29udGVudCAobm90IGljb25zLCBhdmF0YXJzLCBldGMuKQoJCQkJaWYgKGltZy53aWR0aCA8IDgwICYmIGltZy5oZWlnaHQgPCA4MCkgcmV0dXJuOyAvLyBza2lwIHNtYWxsIGljb25zCgkJCQl2YXIgc3JjID0gaW1nLnNyYyB8fCBpbWcuZ2V0QXR0cmlidXRlKCJzcmMiKTsKCQkJCWlmICghc3JjIHx8IHNyYy5zdGFydHNXaXRoKCJkYXRhOmltYWdlL3N2ZyIpKSByZXR1cm47CgkJCQllLnByZXZlbnREZWZhdWx0KCk7CgkJCQljcmVhdGVPdmVybGF5KHNyYyk7CgkJCX0sIHRydWUpOwoKCQkJLy8gRXNjYXBlIGtleSB0byBjbG9zZQoJCQlkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCJrZXlkb3duIiwgZnVuY3Rpb24gKGUpIHsKCQkJCWlmIChlLmtleSA9PT0gIkVzY2FwZSIgJiYgb3ZlcmxheSkgcmVtb3ZlT3ZlcmxheSgpOwoJCQl9KTsKCQl9CgoJCS8vIDcuIFNlc3Npb24gbWVudSAobG9uZy1wcmVzcyBvbiBzZXNzaW9uIGl0ZW1zKQo=
+		function initImageLightbox() {
+			var overlay = null;
+
+			function createOverlay(src) {
+				removeOverlay();
+				overlay = document.createElement("div");
+				overlay.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);display:flex;align-items:center;justify-content:center;cursor:pointer;";
+				overlay.setAttribute("data-dshyes-lightbox", "1");
+
+				var img = document.createElement("img");
+				img.src = src;
+				img.style.cssText = "max-width:95vw;max-height:95vh;object-fit:contain;transition:transform 0.15s ease-out;touch-action:none;";
+				overlay.appendChild(img);
+
+				var closeHint = document.createElement("div");
+				closeHint.style.cssText = "position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.6);font-size:13px;pointer-events:none;";
+				closeHint.textContent = "点按关闭 · 双指缩放";
+				overlay.appendChild(closeHint);
+
+				// Touch: pinch zoom + pan
+				var scale = 1, tx = 0, ty = 0, pinchStart = 0, scaleStart = 1;
+				function applyTransform() {
+					img.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")";
+				}
+				overlay.addEventListener("touchstart", function (e) {
+					if (e.touches.length === 2) {
+						e.preventDefault();
+						pinchStart = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+						scaleStart = scale;
+					}
+				}, { passive: false });
+				overlay.addEventListener("touchmove", function (e) {
+					if (e.touches.length === 2) {
+						e.preventDefault();
+						var dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+						scale = Math.min(5, Math.max(0.5, scaleStart * (dist / pinchStart)));
+						applyTransform();
+					} else if (e.touches.length === 1 && scale > 1) {
+						e.preventDefault();
+						if (!_panStart) _panStart = { x: e.touches[0].clientX, y: e.touches[0].clientY, tx: tx, ty: ty };
+						tx = _panStart.tx + (e.touches[0].clientX - _panStart.x);
+						ty = _panStart.ty + (e.touches[0].clientY - _panStart.y);
+						applyTransform();
+					}
+				}, { passive: false });
+				var _panStart = null;
+				overlay.addEventListener("touchend", function (e) {
+					if (e.touches.length < 2) { _panStart = null; }
+					if (e.touches.length === 0 && scale > 1.05) {
+						// Reset on close
+					}
+				});
+
+				// Click to close (only if not zoomed)
+				overlay.addEventListener("click", function (e) {
+					if (e.target === overlay || (e.target === img && scale <= 1.05)) {
+						removeOverlay();
+					}
+				});
+
+				document.body.appendChild(overlay);
+				document.body.style.overflow = "hidden";
+			}
+			function removeOverlay() {
+				if (overlay) { overlay.remove(); overlay = null; }
+				document.body.style.overflow = "";
+			}
+
+			// Delegate: click on images in conversation
+			document.addEventListener("click", function (e) {
+				var img = e.target.closest("img");
+				if (!img) return;
+				// Only images in conversation content (not icons, avatars, etc.)
+				if (img.width < 80 && img.height < 80) return; // skip small icons
+				var src = img.src || img.getAttribute("src");
+				if (!src || src.startsWith("data:image/svg")) return;
+				e.preventDefault();
+				createOverlay(src);
+			}, true);
+
+			// Escape key to close
+			document.addEventListener("keydown", function (e) {
+				if (e.key === "Escape" && overlay) removeOverlay();
+			});
+		}
+
+		// 7. Session menu (long-press on session items)

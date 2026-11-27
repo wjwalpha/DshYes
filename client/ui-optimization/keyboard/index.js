@@ -1,1 +1,169 @@
-CQlmdW5jdGlvbiBpbml0Q29tcG9zZXJLZXlib2FyZExpZnQoKSB7CgkJCXZhciB1YSA9IG5hdmlnYXRvci51c2VyQWdlbnQ7CgkJCXZhciBpc0lPUyA9IC9pUGFkfGlQaG9uZXxpUG9kLy50ZXN0KHVhKSB8fCAobmF2aWdhdG9yLnBsYXRmb3JtID09PSAiTWFjSW50ZWwiICYmIG5hdmlnYXRvci5tYXhUb3VjaFBvaW50cyA+IDEpOwoJCQlpZiAoIWlzSU9TIHx8ICF3aW5kb3cudmlzdWFsVmlld3BvcnQpIHJldHVybjsKCQkJdmFyIGNsZWFudXAgPSBudWxsOwoJCQlmdW5jdGlvbiBmaW5kQ29tcG9zZXIoKSB7CgkJCQlyZXR1cm4gZG9jdW1lbnQucXVlcnlTZWxlY3RvcignW2RhdGEtc2xvdD0iY29udmVyc2F0aW9uLWlucHV0Il0nKQoJCQkJCXx8IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJ1tjbGFzcyo9ImNvbXBvc2VyIl0gW2NvbnRlbnRlZGl0YWJsZT0idHJ1ZSJdJyk/LmNsb3Nlc3QoJ1tjbGFzcyo9ImNvbXBvc2VyIl0nKQoJCQkJCXx8IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoJ1tjb250ZW50ZWRpdGFibGU9InRydWUiXScpPy5jbG9zZXN0KCdmb3JtLCBbY2xhc3MqPSJpbnB1dCJdLCBbY2xhc3MqPSJjb21wb3NlciJdJyk7CgkJCX0KCQkJZnVuY3Rpb24gb25Gb2N1c0luKCkgewoJCQkJaWYgKGNsZWFudXApIHJldHVybjsKCQkJCXZhciBjb21wb3NlciA9IGZpbmRDb21wb3NlcigpOwoJCQkJaWYgKCFjb21wb3NlcikgcmV0dXJuOwoJCQkJdmFyIGFwcGxpZWRMaWZ0ID0gMDsKCQkJCXZhciBlbCA9IGNvbXBvc2VyOwoJCQkJZnVuY3Rpb24gc3luYygpIHsKCQkJCQlyZXF1ZXN0QW5pbWF0aW9uRnJhbWUoZnVuY3Rpb24gKCkgewoJCQkJCQl2YXIgdnYgPSB3aW5kb3cudmlzdWFsVmlld3BvcnQ7CgkJCQkJCXZhciByZWN0ID0gZWwuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7CgkJCQkJCXZhciB2aXNpYmxlQm90dG9tID0gdnYuaGVpZ2h0ICsgdnYub2Zmc2V0VG9wOwoJCQkJCQl2YXIgb3ZlcmxhcCA9IHJlY3QuYm90dG9tIC0gdmlzaWJsZUJvdHRvbTsKCQkJCQkJdmFyIGxpZnQgPSBNYXRoLm1heCgwLCBvdmVybGFwKTsKCQkJCQkJaWYgKE1hdGguYWJzKGxpZnQgLSBhcHBsaWVkTGlmdCkgPiAyKSB7CgkJCQkJCQlhcHBsaWVkTGlmdCA9IGxpZnQ7CgkJCQkJCQllbC5zdHlsZS50cmFuc2Zvcm0gPSBsaWZ0ID4gMCA/ICJ0cmFuc2xhdGVZKC0iICsgbGlmdCArICJweCkiIDogIiI7CgkJCQkJCQllbC5zdHlsZS50cmFuc2l0aW9uID0gInRyYW5zZm9ybSAwLjEycyBlYXNlLW91dCI7CgkJCQkJCQllbC5zdHlsZS56SW5kZXggPSBsaWZ0ID4gMCA/ICIxMDAiIDogIiI7CgkJCQkJCX0KCQkJCQl9KTsKCQkJCX0KCQkJCXdpbmRvdy52aXN1YWxWaWV3cG9ydC5hZGRFdmVudExpc3RlbmVyKCJyZXNpemUiLCBzeW5jKTsKCQkJCXdpbmRvdy52aXN1YWxWaWV3cG9ydC5hZGRFdmVudExpc3RlbmVyKCJzY3JvbGwiLCBzeW5jKTsKCQkJCXN5bmMoKTsKCQkJCWNsZWFudXAgPSBmdW5jdGlvbiAoKSB7CgkJCQkJd2luZG93LnZpc3VhbFZpZXdwb3J0LnJlbW92ZUV2ZW50TGlzdGVuZXIoInJlc2l6ZSIsIHN5bmMpOwoJCQkJCXdpbmRvdy52aXN1YWxWaWV3cG9ydC5yZW1vdmVFdmVudExpc3RlbmVyKCJzY3JvbGwiLCBzeW5jKTsKCQkJCQllbC5zdHlsZS50cmFuc2Zvcm0gPSAiIjsKCQkJCQllbC5zdHlsZS50cmFuc2l0aW9uID0gIiI7CgkJCQkJZWwuc3R5bGUuekluZGV4ID0gIiI7CgkJCQkJY2xlYW51cCA9IG51bGw7CgkJCQl9OwoJCQl9CgkJCWZ1bmN0aW9uIG9uRm9jdXNPdXQoZSkgewoJCQkJdmFyIGNvbXBvc2VyID0gZmluZENvbXBvc2VyKCk7CgkJCQlpZiAoY29tcG9zZXIgJiYgIWNvbXBvc2VyLmNvbnRhaW5zKGUucmVsYXRlZFRhcmdldCkgJiYgY2xlYW51cCkgY2xlYW51cCgpOwoJCQl9CgkJCWRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoImZvY3VzaW4iLCBvbkZvY3VzSW4sIHRydWUpOwoJCQlkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCJmb2N1c291dCIsIG9uRm9jdXNPdXQsIHRydWUpOwoJCX0KCgkJLy8gMi4gVmlld3BvcnQgbWV0YSBwcmVzZXJ2YXRpb24gKyBzdGFibGUgdmgKCQlmdW5jdGlvbiBpbml0Vmlld3BvcnRNZXRhKCkgewoJCQl2YXIgVklFV1BPUlRfQ09OVEVOVCA9ICJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MSwgbWF4aW11bS1zY2FsZT0xLCB1c2VyLXNjYWxhYmxlPW5vLCB2aWV3cG9ydC1maXQ9Y292ZXIiOwoJCQlmdW5jdGlvbiBlbnN1cmVNZXRhKCkgewoJCQkJdmFyIG1ldGEgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCdtZXRhW25hbWU9InZpZXdwb3J0Il0nKTsKCQkJCWlmICghbWV0YSkgewoJCQkJCW1ldGEgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJtZXRhIik7CgkJCQkJbWV0YS5uYW1lID0gInZpZXdwb3J0IjsKCQkJCQlkb2N1bWVudC5oZWFkLnByZXBlbmQobWV0YSk7CgkJCQl9CgkJCQlpZiAobWV0YS5jb250ZW50ICE9PSBWSUVXUE9SVF9DT05URU5UKSBtZXRhLmNvbnRlbnQgPSBWSUVXUE9SVF9DT05URU5UOwoJCQl9CgkJCWVuc3VyZU1ldGEoKTsKCQkJdmFyIG9icyA9IG5ldyBNdXRhdGlvbk9ic2VydmVyKGZ1bmN0aW9uICgpIHsKCQkJCXZhciBtZXRhID0gZG9jdW1lbnQucXVlcnlTZWxlY3RvcignbWV0YVtuYW1lPSJ2aWV3cG9ydCJdJyk7CgkJCQlpZiAobWV0YSAmJiBtZXRhLmNvbnRlbnQgIT09IFZJRVdQT1JUX0NPTlRFTlQpIG1ldGEuY29udGVudCA9IFZJRVdQT1JUX0NPTlRFTlQ7CgkJCX0pOwoJCQlvYnMub2JzZXJ2ZShkb2N1bWVudC5oZWFkLCB7IGNoaWxkTGlzdDogdHJ1ZSwgc3VidHJlZTogdHJ1ZSwgYXR0cmlidXRlczogdHJ1ZSwgYXR0cmlidXRlRmlsdGVyOiBbImNvbnRlbnQiXSB9KTsKCQkJLy8gU3RhYmxlIHZpZXdwb3J0IGhlaWdodCBDU1MgdmFyaWFibGUKCQkJdmFyIHJhZjEgPSAwLCByYWYyID0gMDsKCQkJZnVuY3Rpb24gc3luY1ZoKCkgewoJCQkJY2FuY2VsQW5pbWF0aW9uRnJhbWUocmFmMSk7CgkJCQlyYWYxID0gcmVxdWVzdEFuaW1hdGlvbkZyYW1lKGZ1bmN0aW9uICgpIHsKCQkJCQlyYWYyID0gcmVxdWVzdEFuaW1hdGlvbkZyYW1lKGZ1bmN0aW9uICgpIHsKCQkJCQkJdmFyIHZ2ID0gd2luZG93LnZpc3VhbFZpZXdwb3J0OwoJCQkJCQl2YXIgaCA9IHZ2ID8gdnYuaGVpZ2h0IDogd2luZG93LmlubmVySGVpZ2h0OwoJCQkJCQlkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuc3R5bGUuc2V0UHJvcGVydHkoIi0tZHNoeWVzLXZoIiwgaCArICJweCIpOwoJCQkJCX0pOwoJCQkJfSk7CgkJCX0KCQkJc3luY1ZoKCk7CgkJCXdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCJyZXNpemUiLCBzeW5jVmgpOwoJCQlpZiAod2luZG93LnZpc3VhbFZpZXdwb3J0KSB3aW5kb3cudmlzdWFsVmlld3BvcnQuYWRkRXZlbnRMaXN0ZW5lcigicmVzaXplIiwgc3luY1ZoKTsKCQl9CgoJCS8vIDMuIENvbXBvc2VyIEVudGVyID0gbmV3bGluZSAobW9iaWxlOiBhdm9pZCBhY2NpZGVudGFsIHNlbmQpCgkJZnVuY3Rpb24gaW5pdENvbXBvc2VyRW50ZXJOZXdsaW5lKCkgewoJCQkvLyBFbnRlci1tb2RlIHByZWYgKEdlbmVyYWwgc2V0dGluZ3Mgc3dpdGNoKTogdHJ1ZSA9IEVudGVyIHNlbmRzIChkZWZhdWx0LAoJCQkvLyBuYXRpdmUgTGV4aWNhbCBiZWhhdmlvciksIGZhbHNlID0gRW50ZXIgaW5zZXJ0cyBhIG5ld2xpbmUuIExvYWRlZCBmcm9tCgkJCS8vIC9kc2h5ZXMvYXBpL2dlbmVyYWw7IHRoZSBrZXlkb3duIGhhbmRsZXIgcmVhZHMgd2luZG93Ll9fZHNoeWVzRW50ZXJTZW5kcwoJCQkvLyBsaXZlIHNvIHRvZ2dsaW5nIGFwcGxpZXMgd2l0aG91dCByZWxvYWQuCgkJCWlmICh3aW5kb3cuX19kc2h5ZXNFbnRlclNlbmRzID09PSB2b2lkIDApIHdpbmRvdy5fX2RzaHllc0VudGVyU2VuZHMgPSB0cnVlOwoJCQlyZXF1ZXN0KCIvZ2VuZXJhbCIpLnRoZW4oKHYpID0+IHsKCQkJCXdpbmRvdy5fX2RzaHllc0VudGVyU2VuZHMgPSB2LmVudGVyU2VuZHMgIT09IGZhbHNlOwoJCQl9LCAoKSA9PiB2b2lkIDApOwoJCQkvLyBXZWIgbW9kZTogbm8gaGFuZGxlciBhdCBhbGwg4oCUIERTSCBoYW5kbGVzIEVudGVyIG5hdGl2ZWx5IChzZW5kKS4KCQkJaWYgKChuYXZpZ2F0b3IubWF4VG91Y2hQb2ludHMgfHwgMCkgPD0gMSkgcmV0dXJuOwoJCQkvLyBNb2JpbGU6IERTSCByZWdpc3RlcnMgYSBjYXB0dXJlLXBoYXNlIGtleWRvd24gb24gYSBQQVJFTlQgZWxlbWVudCB0aGF0CgkJCS8vIGludGVyY2VwdHMgRW50ZXIgYW5kIHNlbmRzLiBXZSBtdXN0IGZpcmUgQkVGT1JFIGl0IOKGkiBkb2N1bWVudCBjYXB0dXJlCgkJCS8vIHBoYXNlICsgc3RvcFByb3BhZ2F0aW9uIHRvIGJsb2NrIERTSCdzIGhhbmRsZXIuCgkJCWRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoImtleWRvd24iLCBmdW5jdGlvbiAoZSkgewoJCQkJaWYgKGUua2V5ICE9PSAiRW50ZXIiIHx8IGUuc2hpZnRLZXkgfHwgZS5jdHJsS2V5IHx8IGUubWV0YUtleSB8fCBlLmFsdEtleSkgcmV0dXJuOwoJCQkJaWYgKGUuaXNDb21wb3NpbmcgfHwgZS5rZXlDb2RlID09PSAyMjkpIHJldHVybjsKCQkJCWlmICghZS5pc1RydXN0ZWQpIHJldHVybjsKCQkJCWlmICh3aW5kb3cuX19kc2h5ZXNFbnRlclNlbmRzICE9PSBmYWxzZSkgcmV0dXJuOwoJCQkJLy8gT25seSBpbnRlcmNlcHQgd2hlbiB0eXBpbmcgaW4gdGhlIGNvbXBvc2VyCgkJCQl2YXIgdCA9IGUudGFyZ2V0OwoJCQkJaWYgKCF0IHx8ICF0LmNsb3Nlc3QgfHwgIXQuY2xvc2VzdCgnW2NvbnRlbnRlZGl0YWJsZT0idHJ1ZSJdJykpIHJldHVybjsKCQkJCWUucHJldmVudERlZmF1bHQoKTsKCQkJCWUuc3RvcFByb3BhZ2F0aW9uKCk7CgkJCQlkb2N1bWVudC5leGVjQ29tbWFuZCgiaW5zZXJ0VGV4dCIsIGZhbHNlLCAiXG4iKTsKCQkJfSwgdHJ1ZSk7CgkJfQoKCgkJLy8g4pSA4pSAIGRzaHllczogY29tcG9zZXIga2V5Ym9hcmQgZ3VhcmQgKG1vYmlsZS1vbmx5KSDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIDilIAKCQkvLyBUYXBwaW5nIGEgY29tcG9zZXIgY29udHJvbCAoKyBidXR0b24sIG1pYywg4oCmKSBtdXN0IG5vdCBmb2N1cyB0aGUKCQkvLyBlZGl0aW5nIHN1cmZhY2Ug4oCUIHRoZSBleHBsaWNpdCBmb2N1cygpIGNhbGwgaW4gdGhlIGJ1dHRvbiBmbG93CgkJLy8gd291bGQgb3RoZXJ3aXNlIHBvcCB0aGUgSU1FLiBBcHByb2FjaCAoaSk6IGxldCBmb2N1cygpIGZpcmUgZm9yIHJlYWwKCQkvLyAoc28gdGhlICsgdG9nZ2xlIGNoYWluIHN0YXlzIGludGFjdCDigJQgbWVudSBvcGVucyBpbiBvbmUgY2xpY2spLCBidXQKCQkvLyBibHVyIHRoZSBlZGl0aW5nIHN1cmZhY2Ugd2l0aGluIGEgc2hvcnQgd2luZG93IGFmdGVyIGEgY29udHJvbCB0YXAsCgkJLy8gc28gdGhlIElNRSBkb2VzIG5vdCBzdGF5IG9wZW4uIFR5cGluZyBwYXRoIGFuZCBibGFuayBhcmVhcyBwYXNzCgkJLy8gdGhyb3VnaCB1bnRvdWNoZWQuCgkJZnVuY3Rpb24gaW5pdENvbXBvc2VyS2V5Ym9hcmRHdWFyZCgpIHsKCQkJdmFyIGNvYXJzZSA9IGZhbHNlOwoJCQl0cnkgeyBjb2Fyc2UgPSBtYXRjaE1lZGlhKCIocG9pbnRlcjogY29hcnNlKSIpLm1hdGNoZXM7IH0gY2F0Y2ggKGUpIHt9CgkJCXZhciBpc0lPUyA9IC9pUGFkfGlQaG9uZXxpUG9kLy50ZXN0KG5hdmlnYXRvci51c2VyQWdlbnQpIHx8IChuYXZpZ2F0b3IucGxhdGZvcm0gPT09ICJNYWNJbnRlbCIgJiYgbmF2aWdhdG9yLm1heFRvdWNoUG9pbnRzID4gMSk7CgkJCWlmICghKGNvYXJzZSB8fCBpc0lPUykpIHJldHVybjsKCQkJdmFyIENBUkRfU0VMRUNUT1IgPSAiW2RhdGEtY29tcG9zZXItY2FyZF0iOwoJCQl2YXIgSU5QVVRfU0VMRUNUT1IgPSAiW2RhdGEtY29tcG9zZXItaW5wdXRdIjsKCQkJdmFyIENPTlRST0xfU0VMRUNUT1IgPSAiYnV0dG9uLCBbcm9sZT1cImJ1dHRvblwiXSwgW3JvbGU9XCJvcHRpb25cIl0sIFtyb2xlPVwibWVudWl0ZW1cIl0sIFtyb2xlPVwiY29tYm9ib3hcIl0sIFthcmlhLWhhc3BvcHVwXSwgc2VsZWN0LCBhW2hyZWZdLCBsYWJlbCwgaW5wdXQiOwoJCQl2YXIgU0hBRE9XX1dJTkRPV19NUyA9IDUwMDsKCQkJdmFyIHNoYWRvd1RpbWVyID0gMDsKCgkJCWZ1bmN0aW9uIHJlc3RvcmUoKSB7CgkJCQlpZiAoc2hhZG93VGltZXIpIHsgd2luZG93LmNsZWFyVGltZW91dChzaGFkb3dUaW1lcik7IHNoYWRvd1RpbWVyID0gMDsgfQoJCQl9CgkJCWZ1bmN0aW9uIG9uUG9pbnRlckRvd24oZXZlbnQpIHsKCQkJCXZhciB0YXJnZXQgPSBldmVudC50YXJnZXQ7CgkJCQlpZiAoIXRhcmdldCB8fCAhdGFyZ2V0LmNsb3Nlc3QpIHJldHVybjsKCQkJCXZhciBjYXJkID0gdGFyZ2V0LmNsb3Nlc3QoQ0FSRF9TRUxFQ1RPUik7CgkJCQlpZiAoIWNhcmQpIHJldHVybjsKCQkJCWlmICh0YXJnZXQuY2xvc2VzdChJTlBVVF9TRUxFQ1RPUikpIHsgcmVzdG9yZSgpOyByZXR1cm47IH0gLy8gdHlwaW5nIHBhdGgKCQkJCWlmICghdGFyZ2V0LmNsb3Nlc3QoQ09OVFJPTF9TRUxFQ1RPUikpIHsgcmVzdG9yZSgpOyByZXR1cm47IH0gLy8gYmxhbmsgYXJlYQoJCQkJcmVzdG9yZSgpOwoJCQkJc2hhZG93VGltZXIgPSB3aW5kb3cuc2V0VGltZW91dChyZXN0b3JlLCBTSEFET1dfV0lORE9XX01TKTsKCQkJCWV2ZW50LnByZXZlbnREZWZhdWx0KCk7CgkJCX0KCQkJZnVuY3Rpb24gb25Gb2N1c0luKGV2ZW50KSB7CgkJCQlpZiAoc2hhZG93VGltZXIgPT09IDApIHJldHVybjsKCQkJCXZhciB0YXJnZXQgPSBldmVudC50YXJnZXQ7CgkJCQlpZiAoIXRhcmdldCB8fCAhdGFyZ2V0LmNsb3Nlc3QpIHJldHVybjsKCQkJCWlmICghdGFyZ2V0LmNsb3Nlc3QoSU5QVVRfU0VMRUNUT1IpKSByZXR1cm47CgkJCQkvLyBEZWZlciB0aGUgYmx1ciBwYXN0IHRoZSBmb2N1cyBldmVudCdzIG93biBwcm9wYWdhdGlvbiBzbyBMZXhpY2FsCgkJCQkvLyBsaXN0ZW5lcnMgY2FuIHJ1biBmaXJzdCAodGhlIG1lbnUgbmVlZHMgdGhlIGVkaXRvcidzIGZvY3VzIGNoYWluKTsKCQkJCS8vIHRoZW4gY2xvc2UgdGhlIElNRS4KCQkJCXdpbmRvdy5zZXRUaW1lb3V0KGZ1bmN0aW9uICgpIHsKCQkJCQlpZiAoc2hhZG93VGltZXIgPT09IDApIHJldHVybjsKCQkJCQl0cnkgeyB0YXJnZXQuYmx1cigpOyB9IGNhdGNoIChlKSB7fQoJCQkJfSwgMCk7CgkJCX0KCQkJZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigibW91c2Vkb3duIiwgb25Qb2ludGVyRG93biwgdHJ1ZSk7CgkJCWRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoInRvdWNoc3RhcnQiLCBvblBvaW50ZXJEb3duLCB0cnVlKTsKCQkJZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigiZm9jdXNpbiIsIG9uRm9jdXNJbiwgdHJ1ZSk7CgkJfQoKCQkvLyA0LiBGaWxlIHNoYXJlIChXZWIgU2hhcmUgQVBJICsgZG93bmxvYWQgZmFsbGJhY2spCgkJLy8gNS4gU2lkZWJhciBzd2lwZSAoc3dpcGUgZnJvbSBhbnl3aGVyZTogcmlnaHQgPSBvcGVuLCBsZWZ0ID0gY2xvc2UpCg==
+		function initComposerKeyboardLift() {
+			var ua = navigator.userAgent;
+			var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+			if (!isIOS || !window.visualViewport) return;
+			var cleanup = null;
+			function findComposer() {
+				return document.querySelector('[data-slot="conversation-input"]')
+					|| document.querySelector('[class*="composer"] [contenteditable="true"]')?.closest('[class*="composer"]')
+					|| document.querySelector('[contenteditable="true"]')?.closest('form, [class*="input"], [class*="composer"]');
+			}
+			function onFocusIn() {
+				if (cleanup) return;
+				var composer = findComposer();
+				if (!composer) return;
+				var appliedLift = 0;
+				var el = composer;
+				function sync() {
+					requestAnimationFrame(function () {
+						var vv = window.visualViewport;
+						var rect = el.getBoundingClientRect();
+						var visibleBottom = vv.height + vv.offsetTop;
+						var overlap = rect.bottom - visibleBottom;
+						var lift = Math.max(0, overlap);
+						if (Math.abs(lift - appliedLift) > 2) {
+							appliedLift = lift;
+							el.style.transform = lift > 0 ? "translateY(-" + lift + "px)" : "";
+							el.style.transition = "transform 0.12s ease-out";
+							el.style.zIndex = lift > 0 ? "100" : "";
+						}
+					});
+				}
+				window.visualViewport.addEventListener("resize", sync);
+				window.visualViewport.addEventListener("scroll", sync);
+				sync();
+				cleanup = function () {
+					window.visualViewport.removeEventListener("resize", sync);
+					window.visualViewport.removeEventListener("scroll", sync);
+					el.style.transform = "";
+					el.style.transition = "";
+					el.style.zIndex = "";
+					cleanup = null;
+				};
+			}
+			function onFocusOut(e) {
+				var composer = findComposer();
+				if (composer && !composer.contains(e.relatedTarget) && cleanup) cleanup();
+			}
+			document.addEventListener("focusin", onFocusIn, true);
+			document.addEventListener("focusout", onFocusOut, true);
+		}
+
+		// 2. Viewport meta preservation + stable vh
+		function initViewportMeta() {
+			var VIEWPORT_CONTENT = "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover";
+			function ensureMeta() {
+				var meta = document.querySelector('meta[name="viewport"]');
+				if (!meta) {
+					meta = document.createElement("meta");
+					meta.name = "viewport";
+					document.head.prepend(meta);
+				}
+				if (meta.content !== VIEWPORT_CONTENT) meta.content = VIEWPORT_CONTENT;
+			}
+			ensureMeta();
+			var obs = new MutationObserver(function () {
+				var meta = document.querySelector('meta[name="viewport"]');
+				if (meta && meta.content !== VIEWPORT_CONTENT) meta.content = VIEWPORT_CONTENT;
+			});
+			obs.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ["content"] });
+			// Stable viewport height CSS variable
+			var raf1 = 0, raf2 = 0;
+			function syncVh() {
+				cancelAnimationFrame(raf1);
+				raf1 = requestAnimationFrame(function () {
+					raf2 = requestAnimationFrame(function () {
+						var vv = window.visualViewport;
+						var h = vv ? vv.height : window.innerHeight;
+						document.documentElement.style.setProperty("--dshyes-vh", h + "px");
+					});
+				});
+			}
+			syncVh();
+			window.addEventListener("resize", syncVh);
+			if (window.visualViewport) window.visualViewport.addEventListener("resize", syncVh);
+		}
+
+		// 3. Composer Enter = newline (mobile: avoid accidental send)
+		function initComposerEnterNewline() {
+			// Enter-mode pref (General settings switch): true = Enter sends (default,
+			// native Lexical behavior), false = Enter inserts a newline. Loaded from
+			// /dshyes/api/general; the keydown handler reads window.__dshyesEnterSends
+			// live so toggling applies without reload.
+			if (window.__dshyesEnterSends === void 0) window.__dshyesEnterSends = true;
+			request("/general").then((v) => {
+				window.__dshyesEnterSends = v.enterSends !== false;
+			}, () => void 0);
+			// Web mode: no handler at all — DSH handles Enter natively (send).
+			if ((navigator.maxTouchPoints || 0) <= 1) return;
+			// Mobile: DSH registers a capture-phase keydown on a PARENT element that
+			// intercepts Enter and sends. We must fire BEFORE it → document capture
+			// phase + stopPropagation to block DSH's handler.
+			document.addEventListener("keydown", function (e) {
+				if (e.key !== "Enter" || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+				if (e.isComposing || e.keyCode === 229) return;
+				if (!e.isTrusted) return;
+				if (window.__dshyesEnterSends !== false) return;
+				// Only intercept when typing in the composer
+				var t = e.target;
+				if (!t || !t.closest || !t.closest('[contenteditable="true"]')) return;
+				e.preventDefault();
+				e.stopPropagation();
+				document.execCommand("insertText", false, "\n");
+			}, true);
+		}
+
+
+		// ── dshyes: composer keyboard guard (mobile-only) ──────────────────
+		// Tapping a composer control (+ button, mic, …) must not focus the
+		// editing surface — the explicit focus() call in the button flow
+		// would otherwise pop the IME. Approach (i): let focus() fire for real
+		// (so the + toggle chain stays intact — menu opens in one click), but
+		// blur the editing surface within a short window after a control tap,
+		// so the IME does not stay open. Typing path and blank areas pass
+		// through untouched.
+		function initComposerKeyboardGuard() {
+			var coarse = false;
+			try { coarse = matchMedia("(pointer: coarse)").matches; } catch (e) {}
+			var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+			if (!(coarse || isIOS)) return;
+			var CARD_SELECTOR = "[data-composer-card]";
+			var INPUT_SELECTOR = "[data-composer-input]";
+			var CONTROL_SELECTOR = "button, [role=\"button\"], [role=\"option\"], [role=\"menuitem\"], [role=\"combobox\"], [aria-haspopup], select, a[href], label, input";
+			var SHADOW_WINDOW_MS = 500;
+			var shadowTimer = 0;
+
+			function restore() {
+				if (shadowTimer) { window.clearTimeout(shadowTimer); shadowTimer = 0; }
+			}
+			function onPointerDown(event) {
+				var target = event.target;
+				if (!target || !target.closest) return;
+				var card = target.closest(CARD_SELECTOR);
+				if (!card) return;
+				if (target.closest(INPUT_SELECTOR)) { restore(); return; } // typing path
+				if (!target.closest(CONTROL_SELECTOR)) { restore(); return; } // blank area
+				restore();
+				shadowTimer = window.setTimeout(restore, SHADOW_WINDOW_MS);
+				event.preventDefault();
+			}
+			function onFocusIn(event) {
+				if (shadowTimer === 0) return;
+				var target = event.target;
+				if (!target || !target.closest) return;
+				if (!target.closest(INPUT_SELECTOR)) return;
+				// Defer the blur past the focus event's own propagation so Lexical
+				// listeners can run first (the menu needs the editor's focus chain);
+				// then close the IME.
+				window.setTimeout(function () {
+					if (shadowTimer === 0) return;
+					try { target.blur(); } catch (e) {}
+				}, 0);
+			}
+			document.addEventListener("mousedown", onPointerDown, true);
+			document.addEventListener("touchstart", onPointerDown, true);
+			document.addEventListener("focusin", onFocusIn, true);
+		}
+
+		// 4. File share (Web Share API + download fallback)
+		// 5. Sidebar swipe (swipe from anywhere: right = open, left = close)
