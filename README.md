@@ -1,4 +1,4 @@
-# dshyes
+# DshYes
 
 DSH Web 常驻多设备服务管理器——**一个 npm 包，全部功能自包含，不依赖任何其它插件**。
 
@@ -107,11 +107,11 @@ UI 体验与移动端适配（统一放在 `client/ui-optimization/`）。
 ## 安装
 
 ```sh
-npm install https://github.com/wjwalpha/dshyes/releases/download/v0.1.0/dshyes-0.1.0.tgz
+npm install https://github.com/wjwalpha/DshYes/releases/download/v0.1.0/dshyes-0.1.0.tgz
 ```
 
 - 或从 Release 页下载 tarball 后本地 `npm install ./dshyes-0.1.0.tgz`
-- 最新版本请见 <https://github.com/wjwalpha/dshyes/releases>
+- 最新版本请见 <https://github.com/wjwalpha/DshYes/releases>
 
 ---
 
