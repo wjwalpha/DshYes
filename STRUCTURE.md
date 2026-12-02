@@ -63,6 +63,7 @@ dshyes/
 | `remote/host.js` | **vendored 远程入口**（登录页、scrypt 认证、防爆破、转发），不动 | 1347 |
 | `remote/client.js` | Web UI SDK bundle（构建产物，**不要手改**） | 3228 |
 | `archive/` | vendored 归档管理器（源自 `@michengai/dsh-archive-manager`，17 文件，**不要重读/不要拆分**） | — |
+| `tui/` | **本地 TUI**（HTTP-based，独立 CLI 客户端）：`client.mjs`（token 读取 / cookie 获取 / 调 /api/*） + `index.mjs`（终端 UI 主循环：会话选择 / 对话 / 切换模型 / 斜杠命令） | 173+265 |
 | `vendor/qrcode.js` | vendored QR encoder（MIT） | 2297 |
 
 ### 端点清单

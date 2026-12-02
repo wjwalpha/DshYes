@@ -121,9 +121,21 @@ npm install https://github.com/wjwalpha/DshYes/releases/download/v0.1.0/dshyes-0
 dshyes install [--port <n>] [--bind <ip>] [--force]
 dshyes start | stop | restart | status
 dshyes uninstall
+dshyes tui [--session <id>]   # 终端 UI：对话、切换模型、斜杠命令
 ```
 
 - `dshyes uninstall` 会先交互式询问是否同时卸载 dshyes 插件；答「y」时执行 `dsh plugin --profile web remove dshyes`，答「n」则保留插件。非交互终端下插件移除默认跳过。
+
+### `dshyes tui` — 终端 UI
+
+`dshyes tui` 启动一个本地终端 UI，作为 ~/.npm-global/bin/dsh 进程的**客户端**，复用 systemd 上跑的 web 服务：
+
+- 读取 `.dshyes/web.log` 中最近的 `dsh web: <url>?token=<token>` 行拿 token
+- 通过 `GET /connect?token=...&interactions=none` 拿 signed API cookie
+- 通过 `POST /api/session/list` / `session/prompt` / `session/events` / `session/selectModel` 等驱动对话
+
+支持：会话列表（`/sessions`）、对话（自由文本输入，排队模式）、模型切换（`/model`）、重命名会话（`/title`）、查看帮助（`/help`）等。
+不启动自己的 host / profile——纯本地客户端。
 
 - `--port <n>`　远程入口端口（默认 3080）；本地 host 自动用 `<n>+1`
 - `--bind <ip>`　远程入口绑定地址（默认 `127.0.0.1` 仅本机；`0.0.0.0` 全部；或具体 IP）
@@ -153,6 +165,7 @@ dshyes 服务会在 `~/.dsh/` 下创建 `.dshyes/` 目录，所有 dshyes 相关
 - `.dshyes/voice-asr.json` — 云端 ASR 配置（url / model / language）
 - `.dshyes/dshyes-general.json` — 跨设备通用设置（如 Enter 键模式、Home Assistant 配置：`haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`）
 - `.dshyes/dshyes.log` — 服务日志
+- `.dshyes/web.log` — dsh web 启动日志：含 `dsh web: <url>?token=<token>` 行（每次 dsh web 启动追加），dshyes tui 据此拿 session token
 
 `~/.dsh/` 根目录中不再放置任何 dshyes 相关文件。
 

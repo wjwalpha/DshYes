@@ -13,6 +13,7 @@
  *   dshyes install [--port 3080] [--force]
  *   dshyes start | stop | restart | status
  *   dshyes uninstall   (prompts whether to also remove the dshyes plugin)
+ *   dshyes tui [--session <id>]   (interactive terminal UI on top of localhost web)
  */
 
 import { execSync, spawnSync } from "node:child_process";
@@ -77,6 +78,7 @@ function parseArgs(argv) {
     else if (a === "--bind") opts.bind = argv[++i];
     else if (a === "--force") opts.force = true;
     else if (a === "--unit-only") opts.unitOnly = true;
+    else if (a === "--session") opts.session = argv[++i];
     else opts._.push(a);
   }
   return opts;
@@ -180,6 +182,10 @@ function removeSelfPlugin() {
 function buildUnit(hostPort) {
   const user = process.env.SUDO_USER || homedir().split("/").pop();
   const home = process.env.DSHYES_HOME || homedir();
+  // Web log lives next to dshyes.json. home() inside the sudo re-exec
+  // resolves to /root, but home here already came from DSHYES_HOME — the
+  // original user's home (e.g. /home/wjw) — so the log path is right.
+  const webLogFile = join(home, ".dsh", ".dshyes", "web.log");
   // DSH host binds loopback on hostPort; the dshyes remote listener
   // (state file) owns the external port.
   const content = `[Unit]
@@ -194,8 +200,8 @@ function buildUnit(hostPort) {
  ExecStart=${DSH_BIN} web --no-open --port ${hostPort}
  Restart=on-failure
  RestartSec=5
- StandardOutput=journal
- StandardError=journal
+ StandardOutput=append:${webLogFile}
+ StandardError=append:${webLogFile}
 
  [Install]
  WantedBy=multi-user.target
@@ -343,7 +349,7 @@ async function cmdUninstall() {
   if (existsSync(SERVICE_FILE)) rmSync(SERVICE_FILE);
   shOk(`systemctl daemon-reload`);
   console.log(`✓ 已卸载 ${SERVICE_NAME}.service`);
-  console.log(`ℹ 未移除 dshyes 插件：请以非 root 方式运行 dshyes uninstall 并回答“是”。`);
+  console.log(`ℹ dshyes 插件状态由上方用户态提示决定（可保留或移除，请看 sudo 前的输出）。`);
 }
 
 function cmdSimple(action) {
@@ -393,6 +399,16 @@ switch (cmd) {
   case "uninstall":
     await cmdUninstall();
     break;
+  case "tui": {
+    if (opts.legacy) {
+      const { runTui } = await import("../lib/tui/index.mjs");
+      await runTui({ session: opts.session });
+    } else {
+      const { runApp } = await import("../lib/tui/App.mjs");
+      await runApp({ sessionId: opts.session });
+    }
+    break;
+  }
   case "start":
   case "stop":
   case "restart":
@@ -412,6 +428,9 @@ Usage:
   dshyes start | stop | restart | status
   dshyes uninstall
       — 交互式提问是否同时卸载 dshyes 插件（dsh plugin --profile web remove dshyes）
+  dshyes tui [--session <id>]
+      — 启动终端 UI（TUI）：连接到 localhost 上的 web 服务，支持对话、切换模型、斜杠命令
+      — 不启动自己的 host/profile；复用 systemd 服务上的 web 进程
 
 功能（全部在本包内，无需其它插件）:
   • systemd 服务: 终端关闭不掉 / 崩溃自动拉起 / 开机自启
