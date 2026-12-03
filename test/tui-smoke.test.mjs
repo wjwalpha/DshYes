@@ -5,14 +5,18 @@ import { renderMarkdown, renderInline } from "../lib/tui/markdown.mjs";
 
 test("markdown renderer produces unique-key blocks", () => {
   const nodes = renderMarkdown("# H\n\n**bold** line\n\n- a\n- b\n\n```js\nconst x = 1;\n```\n\n> quote\n\n1. one\n2. two\n");
-  assert.equal(nodes.length, 6);
+  // 6 blocks (heading, paragraph, bullets, code, quote, numbered) + 5 spacer rows
+  const blocks = nodes.filter((n) => !(n?.key ?? "").startsWith("blank-"));
+  const spacers = nodes.filter((n) => (n?.key ?? "").startsWith("blank-"));
+  assert.equal(blocks.length, 6, "expected 6 blocks");
+  assert.equal(spacers.length, 5, "each blank between blocks yields one spacer row");
   const keys = new Set();
   for (const n of nodes) {
-    assert.ok(n && n.key, "every block carries a key");
-    assert.ok(n.props && n.type, "every block has a component type and props");
+    assert.ok(n && n.key, "every node carries a key");
+    assert.ok(n.props && n.type, "every node has a component type and props");
     keys.add(n.key);
   }
-  assert.equal(keys.size, 6, "block keys are unique");
+  assert.equal(keys.size, nodes.length, "node keys are unique");
 });
 
 test("inline renderer produces unique-key text nodes", () => {

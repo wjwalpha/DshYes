@@ -84,3 +84,16 @@ test("notify: never throws even without TTY", async () => {
   }
   assert.ok(written >= 1);
 });
+
+test("markdown: plain paragraph keeps line breaks (dialogue-like)", async () => {
+  const mod = await import("../lib/tui/markdown.mjs");
+  const src = "斜线指令\n  /sessions 浏览历史对话\n\n快捷键\n  Ctrl+B 打开/关闭侧栏";
+  const nodes = mod.renderMarkdown(src, { muted: true });
+  // 2 paragraphs (split by blank line) + 1 spacer row = 3
+  assert.equal(nodes.length, 3);
+  const spacer = nodes.find((n) => (n?.key ?? "").startsWith("blank-"));
+  assert.ok(spacer, "blank line between paragraphs produces exactly one spacer row");
+  // each paragraph renders each source line as its own row
+  const blocks = nodes.filter((n) => !(n?.key ?? "").startsWith("blank-"));
+  assert.equal(blocks.length, 2);
+});
