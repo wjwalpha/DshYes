@@ -223,13 +223,8 @@ test("sessions: web-visible filter drops empty-title + side-thread sessions", as
   assert.deepEqual(visible.map(s => s.sessionId), ["a", "e"]);
 });
 
-test("sessions: hiddenSessionCount reflects the filtered-out set", async () => {
+test("sessions: sessionTitle returns the trimmed title", async () => {
   const m = await import("../lib/tui/sessions.mjs");
-  const sessions = [
-    { sessionId: "a", projections: { values: { title: "dshyes进化" } } },
-    { sessionId: "b", projections: { values: { title: null } } },
-    { sessionId: "c", origin: "subagent", projections: { values: { title: "Side: New thread" } } },
-  ];
-  assert.equal(m.hiddenSessionCount(sessions), 2);
-  assert.equal(m.sessionTitle(sessions[0]), "dshyes进化");
+  assert.equal(m.sessionTitle({ sessionId: "x", projections: { values: { title: "  dshyes进化  " } } }), "dshyes进化");
+  assert.equal(m.sessionTitle({ sessionId: "x", projections: { values: { title: "" } } }), "x");
 });
