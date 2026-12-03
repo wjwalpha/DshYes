@@ -291,3 +291,34 @@ test("whale: resting pose == standard frame (frozen path is static)", async () =
   const standard = frameRows(STANDARD_FRAME_INDEX).join("\n");
   assert.equal(resting, standard, "resting pose composes to the standard frame");
 });
+
+test("tool card: running/ok/error render states with icon and detail", async () => {
+  const { renderToString } = await import("ink");
+  const React = (await import("react")).default;
+  const ml = await import("../lib/tui/components/MessagesList.mjs");
+  const tool = (status, resultText) => ({ role: "tool", text: "🔧 bash", detail: "ls -la", callId: "c1", status, resultText });
+  for (const [status, icon] of [["running", "⟳"], ["ok", "✓"], ["error", "✗"]]) {
+    const out = renderToString(React.createElement(ml.MessagesList, { messages: [tool(status)], maxLines: 40 }));
+    assert.ok(out.includes(icon), `expected ${icon} in ${out}`);
+    assert.ok(out.includes("bash"), "should show the tool name");
+    assert.ok(out.includes("ls -la"), "should show the args detail");
+  }
+  const okOut = renderToString(React.createElement(ml.MessagesList, { messages: [tool("ok", "file contents…")], maxLines: 40 }));
+  assert.ok(okOut.includes("file contents…"), "should show the result text");
+});
+
+test("tool card: multi-message list renders without joining name and detail", async () => {
+  const { renderToString } = await import("ink");
+  const React = (await import("react")).default;
+  const ml = await import("../lib/tui/components/MessagesList.mjs");
+  const msgs = [
+    { role: "tool", text: "🔧 bash", detail: "ls -la", callId: "c1", status: "running" },
+    { role: "tool", text: "🔧 edit", detail: "x", callId: "c2", status: "ok", resultText: "done" },
+  ];
+  const out = renderToString(React.createElement(ml.MessagesList, { messages: msgs, maxLines: 40 }));
+  const lines = out.split("\n").map(l => l.trimEnd());
+  const joined = lines.find(l => l.includes("bash"));
+  assert.ok(!joined.includes("ls -la"), `detail should be on its own line: ${joined}`);
+  const edited = lines.find(l => l.includes("edit"));
+  assert.ok(!edited.includes("done"), `result should be on its own line: ${edited}`);
+});
