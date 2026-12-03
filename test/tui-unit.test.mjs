@@ -169,3 +169,43 @@ test("prompt input: suggestionStartIndex keeps selection visible", async () => {
     assert.ok(sel >= start && sel < start + 8, `sel ${sel} visible in window [${start}, ${start + 8})`);
   }
 });
+
+test("history: maps user/assistant events and skips tool/job events", async () => {
+  const { historyFromRecords } = await import("../lib/tui/history.mjs");
+  const records = [
+    { event: { type: "user/message", data: { content: [{ type: "text", text: "你好" }] } } },
+    { event: { type: "tool/call", data: { name: "bash" } } },
+    { event: { type: "assistant/message", data: { message: { content: [{ type: "text", text: "你好，世界" }] } } } },
+    { event: { type: "tool/result", data: {} } },
+    { event: { type: "user/message", data: { content: [{ type: "text", text: "再见" }] } } },
+  ];
+  const out = historyFromRecords(records);
+  assert.equal(out.length, 3);
+  assert.deepEqual(out[0], { role: "user", text: "你好" });
+  assert.equal(out[1].role, "assistant");
+  assert.equal(out[1].text, "你好，世界");
+  assert.equal(out[2].text, "再见");
+});
+
+test("history: dedupes consecutive identical assistant messages", async () => {
+  const { historyFromRecords } = await import("../lib/tui/history.mjs");
+  const records = [
+    { event: { type: "assistant/message", data: { message: { content: [{ type: "text", text: "相同回答" }] } } } },
+    { event: { type: "assistant/message", data: { message: { content: [{ type: "text", text: "相同回答" }] } } } },
+    { event: { type: "assistant/message", data: { message: { content: [{ type: "text", text: "不同回答" }] } } } },
+  ];
+  const out = historyFromRecords(records);
+  assert.equal(out.length, 2);
+  assert.equal(out[0].text, "相同回答");
+  assert.equal(out[1].text, "不同回答");
+});
+
+test("history: skips events without text content", async () => {
+  const { historyFromRecords } = await import("../lib/tui/history.mjs");
+  const out = historyFromRecords([
+    { event: { type: "user/message", data: { content: [{ type: "tool-call", name: "bash" }] } } },
+    { event: { type: "assistant/message", data: { message: { content: [] } } } },
+    { event: { type: "session/end-seed", data: {} } },
+  ]);
+  assert.deepEqual(out, []);
+});
