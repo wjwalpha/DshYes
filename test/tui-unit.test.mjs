@@ -228,3 +228,66 @@ test("sessions: sessionTitle returns the trimmed title", async () => {
   assert.equal(m.sessionTitle({ sessionId: "x", projections: { values: { title: "  dshyes进化  " } } }), "dshyes进化");
   assert.equal(m.sessionTitle({ sessionId: "x", projections: { values: { title: "" } } }), "x");
 });
+
+test("whale: frame + layered rows render at standard widths", async () => {
+  const { frameRows, layeredWhaleRows, STANDARD_FRAME_INDEX, RESTING_POSE } = await import("../lib/tui/whaleRender.mjs");
+  const std = frameRows(STANDARD_FRAME_INDEX);
+  assert.equal(std.length, 13);
+  for (const row of std) {
+    assert.ok(row.length > 0);
+  }
+  const pose = { tail: 0, fin: 0, spout: 0, heart: 0, sleep: 0, blink: true };
+  const layered = layeredWhaleRows(pose);
+  assert.equal(layered.length, 13);
+  const resting = layeredWhaleRows(RESTING_POSE);
+  assert.equal(resting.length, 13);
+});
+
+test("whale: intro sequences are well-formed and total the expected cadence", async () => {
+  const { OPENING_SEQUENCES, pickOpeningSequence } = await import("../lib/tui/whaleFrames.mjs");
+  for (const id of ["classic", "heart", "sleep"]) {
+    const seq = OPENING_SEQUENCES[id];
+    assert.ok(seq.length >= 7, `${id} has at least 7 steps`);
+    for (const step of seq) {
+      assert.ok(typeof step.frame === "number", "each step has a frame index");
+      assert.ok(step.ms > 0, "each step has a positive duration");
+    }
+  }
+  // Classic intro = blink → spout → tail wag (the whole sequence beats ~2.5s)
+  assert.ok(OPENING_SEQUENCES.classic.reduce((s, e) => s + e.ms, 0) > 3000);
+  // Deterministic seam: fixed random pick
+  const a = pickOpeningSequence(() => 0.0);
+  const b = pickOpeningSequence(() => 0.99);
+  assert.notEqual(a.id, undefined);
+  assert.notEqual(b.id, undefined);
+});
+
+test("whale: idle planner advances tails/fins and eventually sleeps", async () => {
+  const { initialWhaleIdleState, nextWhaleIdleStep } = await import("../lib/tui/whaleIdle.mjs");
+  let st = initialWhaleIdleState(0);
+  let now = 0;
+  let sawTail = false, sawFin = false, sawSleep = false, sawBlink = false;
+  for (let i = 0; i < 400 && now < 30_000; i++) {
+    const r = nextWhaleIdleStep(st, { working: false, heart: false }, now);
+    st = r.state;
+    if (r.pose.tail > 0) sawTail = true;
+    if (r.pose.fin > 0) sawFin = true;
+    if (r.pose.sleep > 0) sawSleep = true;
+    if (r.pose.blink) sawBlink = true;
+    now += r.delayMs;
+  }
+  assert.ok(sawTail, "tail wags in idle");
+  assert.ok(sawFin, "fins flutter in idle");
+  assert.ok(sawBlink, "blinks in idle");
+  assert.ok(sawSleep, "sleeps after 10s idle");
+});
+
+test("whale: resting pose == standard frame (frozen path is static)", async () => {
+  // When frozen (first agent turn) or not animated, the component renders the
+  // standard frame. The idle planner's resting pose composes to the identical
+  // pixels (resting pose is the resting baseline) — same rows, static output.
+  const { RESTING_POSE, STANDARD_FRAME_INDEX, layeredWhaleRows, frameRows } = await import("../lib/tui/whaleRender.mjs");
+  const resting = layeredWhaleRows(RESTING_POSE).join("\n");
+  const standard = frameRows(STANDARD_FRAME_INDEX).join("\n");
+  assert.equal(resting, standard, "resting pose composes to the standard frame");
+});
