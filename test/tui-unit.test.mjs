@@ -209,3 +209,27 @@ test("history: skips events without text content", async () => {
   ]);
   assert.deepEqual(out, []);
 });
+
+test("sessions: web-visible filter drops empty-title + side-thread sessions", async () => {
+  const m = await import("../lib/tui/sessions.mjs");
+  const sessions = [
+    { sessionId: "a", projections: { values: { title: "dshyes进化" } } },
+    { sessionId: "b", projections: { values: { title: null } } },
+    { sessionId: "c", origin: "subagent", projections: { values: { title: "Side: New thread" } } },
+    { sessionId: "d", projections: { values: { title: "  " } } },
+    { sessionId: "e", origin: "subagent", projections: { values: { title: "normal subagent" } } },
+  ];
+  const visible = m.webVisibleSessions(sessions);
+  assert.deepEqual(visible.map(s => s.sessionId), ["a", "e"]);
+});
+
+test("sessions: hiddenSessionCount reflects the filtered-out set", async () => {
+  const m = await import("../lib/tui/sessions.mjs");
+  const sessions = [
+    { sessionId: "a", projections: { values: { title: "dshyes进化" } } },
+    { sessionId: "b", projections: { values: { title: null } } },
+    { sessionId: "c", origin: "subagent", projections: { values: { title: "Side: New thread" } } },
+  ];
+  assert.equal(m.hiddenSessionCount(sessions), 2);
+  assert.equal(m.sessionTitle(sessions[0]), "dshyes进化");
+});
