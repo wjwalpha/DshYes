@@ -94,10 +94,11 @@
 			request("/general").then((v) => {
 				window.__dshyesEnterSends = v.enterSends !== false;
 			}, () => void 0);
-			// All devices: DSH registers a capture-phase keydown / Lexical handler
-			// that intercepts Enter and sends. When the pref is off we must fire
-			// BEFORE it → document capture phase + stopPropagation/preventDefault
-			// to block the native send and insert a newline instead.
+			// Web mode: no handler at all — DSH handles Enter natively (send).
+			if ((navigator.maxTouchPoints || 0) <= 1) return;
+			// Mobile: DSH registers a capture-phase keydown on a PARENT element that
+			// intercepts Enter and sends. We must fire BEFORE it → document capture
+			// phase + stopPropagation to block DSH's handler.
 			document.addEventListener("keydown", function (e) {
 				if (e.key !== "Enter" || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
 				if (e.isComposing || e.keyCode === 229) return;
