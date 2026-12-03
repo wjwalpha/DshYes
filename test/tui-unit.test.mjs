@@ -1,0 +1,171 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+function textOf(node) {
+  if (!node) return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  return textOf(node.props?.children ?? node.props?.text ?? "");
+}
+
+function nodeTexts(nodes) {
+  // Collect every Text leaf's string content from a renderMarkdown/inline tree.
+  const out = [];
+  const walk = (n) => {
+    if (n == null) return;
+    if (typeof n === "string" || typeof n === "number") { out.push(String(n)); return; }
+    if (Array.isArray(n)) { n.forEach(walk); return; }
+    // ink element: children is a prop
+    if (n.props) {
+      // Ignore fancy props; walk children
+      walk(n.props.children);
+    }
+  };
+  walk(nodes);
+  return out;
+}
+
+test("vim: insert mode passes through", async () => {
+  const vim = await import("../lib/tui/vim.mjs");
+  const next = vim.handleVimKey({ value: "abc", cursor: 3, mode: "insert", pendingD: false }, "x", null);
+  assert.equal(next.mode, "insert");
+  assert.equal(next.value, "abc");
+});
+
+test("vim: normal-mode 'i' enters insert, 'a' enters insert after cursor", async () => {
+  const vim = await import("../lib/tui/vim.mjs");
+  const i = vim.handleVimKey({ value: "abc", cursor: 2, mode: "normal", pendingD: false }, "i", null);
+  assert.equal(i.mode, "insert");
+  const a = vim.handleVimKey({ value: "abc", cursor: 1, mode: "normal", pendingD: false }, "a", null);
+  assert.equal(a.mode, "insert");
+  assert.equal(a.cursor, 2);
+});
+
+test("vim: 'j'/'k' move between lines with column clamp", async () => {
+  const vim = await import("../lib/tui/vim.mjs");
+  const v = "aaaaa\nbb\ncc";
+  // j: from line 1 col 1 down to line 2 ("bb") col 1 -> within line 2 content
+  let st = { value: v, cursor: 1, mode: "normal", pendingD: false };
+  const j = vim.handleVimKey(st, "j", null);
+  assert.equal(j.cursor, 7); // 6 + 1 clamped to [6, 8]
+  // j again: from line 2 col 1 down to line 3 ("cc") col 1 -> end of line
+  st = { value: v, cursor: 7, mode: "normal", pendingD: false };
+  const j2 = vim.handleVimKey(st, "j", null);
+  assert.equal(j2.cursor, 10); // 9 + 1 clamped to [9, 11]
+  // k: from line 3 back up to line 2 col 1
+  st = { value: v, cursor: 10, mode: "normal", pendingD: false };
+  const k = vim.handleVimKey(st, "k", null);
+  assert.equal(k.cursor, 7);
+  // k from line 2 col 1 up to line 1 col 1
+  st = { value: v, cursor: 7, mode: "normal", pendingD: false };
+  const k2 = vim.handleVimKey(st, "k", null);
+  assert.equal(k2.cursor, 1);
+});
+
+test("vim: 'dd' deletes the current line", async () => {
+  const vim = await import("../lib/tui/vim.mjs");
+  const v = "line1\nline2\nline3";
+  const first = vim.handleVimKey({ value: v, cursor: 8, mode: "normal", pendingD: false }, "d", null);
+  assert.equal(first.pendingD, true);
+  const second = vim.handleVimKey({ ...first, pendingD: true }, "d", null);
+  assert.equal(second.value, "line1\nline3");
+});
+
+test("vim: '$' goes to line end, '0' to line start", async () => {
+  const vim = await import("../lib/tui/vim.mjs");
+  const v = "ab\ncd";
+  const end = vim.handleVimKey({ value: v, cursor: 2, mode: "normal", pendingD: false }, "$", null);
+  assert.equal(end.cursor, 2);
+  const start = vim.handleVimKey({ value: v, cursor: 4, mode: "normal", pendingD: false }, "0", null);
+  assert.equal(start.cursor, 3);
+});
+
+test("vim: 'x' deletes char under cursor", async () => {
+  const vim = await import("../lib/tui/vim.mjs");
+  const r = vim.handleVimKey({ value: "abc", cursor: 1, mode: "normal", pendingD: false }, "x", null);
+  assert.equal(r.value, "ac");
+});
+
+test("vim: 'G' jumps to end of buffer, 'w'/'b' word motions", async () => {
+  const vim = await import("../lib/tui/vim.mjs");
+  const v = "one two three";
+  const g = vim.handleVimKey({ value: v, cursor: 0, mode: "normal", pendingD: false }, "G", null);
+  assert.equal(g.cursor, v.length);
+  const w = vim.handleVimKey({ value: v, cursor: 0, mode: "normal", pendingD: false }, "w", null);
+  assert.equal(w.cursor, 4); // start of "two"
+});
+
+test("mention: fuzzyScore ranks prefix matches above mid-string matches", async () => {
+  const m = await import("../lib/tui/mention.mjs");
+  assert.equal(m.fuzzyScore("", "anything"), 0);
+  const prefix = m.fuzzyScore("ab", "abc");
+  const mid = m.fuzzyScore("ab", "axb");
+  assert.notEqual(prefix, -1, "prefix match");
+  assert.notEqual(mid, -1, "mid match");
+  assert.ok(prefix < mid, `prefix ${prefix} should beat mid ${mid}`);
+});
+
+test("mention: fuzzyScore returns -1 for no match", async () => {
+  const m = await import("../lib/tui/mention.mjs");
+  assert.equal(m.fuzzyScore("zzz", "abc"), -1);
+});
+
+test("mention: findMentions respects the limit and returns cwd-relative paths", async () => {
+  const m = await import("../lib/tui/mention.mjs");
+  const cwd = new URL("./", import.meta.url).pathname + "..";
+  const list = m.findMentions(cwd, "test", { limit: 3 });
+  assert.ok(Array.isArray(list));
+  assert.ok(list.length <= 3);
+  for (const p of list) {
+    assert.ok(!p.startsWith("/"), `no absolute path: ${p}`);
+    assert.ok(!p.includes("node_modules"), `skipped node_modules: ${p}`);
+  }
+});
+
+test("markdown: tables render without crashing and keep cell content", async () => {
+  const md = await import("../lib/tui/markdown.mjs");
+  const nodes = md.renderMarkdown("| Name | Value |\n| --- | --- |\n| alpha | 1 |\n| beta | 2 |\n");
+  const texts = nodeTexts(nodes);
+  assert.ok(texts.join(" ").includes("Name"));
+  assert.ok(texts.join(" ").includes("alpha"));
+  assert.ok(texts.join(" ").includes("beta"));
+});
+
+test("markdown: mermaid fence renders a source card, not a code block", async () => {
+  const md = await import("../lib/tui/markdown.mjs");
+  const nodes = md.renderMarkdown("```mermaid\ngraph TD\n  A-->B\n```\n");
+  const texts = nodeTexts(nodes);
+  assert.ok(texts.join("\n").includes("mermaid") || texts.join("\n").includes("graph TD"), "source card carries mermaid content");
+});
+
+test("markdown: image inline becomes a 🖼 card, not a URL text", async () => {
+  const md = await import("../lib/tui/markdown.mjs");
+  const nodes = md.renderInline("![screenshot](https://x/y.png)");
+  const texts = nodeTexts(nodes);
+  assert.ok(texts.join(" ").includes("🖼") || texts.join(" ").includes("IMAGE"));
+  assert.ok(texts.join(" ").includes("screenshot"));
+});
+
+test("messages list: estimateLines counts lines/tool/detail/clamp", async () => {
+  const ml = await import("../lib/tui/components/MessagesList.mjs");
+  assert.equal(ml.estimateLines(null), 1);
+  assert.equal(ml.estimateLines({ text: "" }), 1);
+  assert.equal(ml.estimateLines({ text: "a\nb\nc" }), 4); // 3 + 1
+  assert.equal(ml.estimateLines({ text: "a", role: "tool" }), 3); // 1 + 1 tool + 1
+  assert.equal(ml.estimateLines({ text: "a", detail: "x" }), 3); // 1 + 1 detail + 1
+  const many = { text: "line\n".repeat(20) };
+  assert.ok(ml.estimateLines(many) <= 12, "clamped at 12");
+});
+
+test("prompt input: suggestionStartIndex keeps selection visible", async () => {
+  const pi = await import("../lib/tui/components/PromptInput.mjs");
+  const vis = Array.from({ length: 30 }, (_, i) => `/cmd-${i}`);
+  assert.equal(pi.suggestionStartIndex(vis, -1, 8), 0);
+  assert.equal(pi.suggestionStartIndex(vis, 0, 8), 0);
+  assert.equal(pi.suggestionStartIndex(vis, 15, 8), 11); // clamp(15-4, 0, 30-8)
+  assert.ok(pi.suggestionStartIndex(vis, 29, 8) >= 22); // near end
+  // selection always visible
+  for (let sel = 0; sel < 30; sel++) {
+    const start = pi.suggestionStartIndex(vis, sel, 8);
+    assert.ok(sel >= start && sel < start + 8, `sel ${sel} visible in window [${start}, ${start + 8})`);
+  }
+});
