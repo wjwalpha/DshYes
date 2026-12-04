@@ -541,3 +541,13 @@ test("status line: renders ctx% + cost + queue count", async () => {
   assert.ok(unknown.includes("ctx —"), "unknown → ctx —");
   assert.ok(!unknown.includes("队列"), "no queue → no marker");
 });
+
+test("tool-args: parses JSON-string arguments, keeps objects and bad strings", async () => {
+  const { parseToolArguments } = await import("../lib/tui/tool-args.mjs");
+  const parsed = parseToolArguments('{"questions":[{"id":"q1","question":"x"}]}');
+  assert.equal(parsed.questions[0].id, "q1");
+  const obj = { a: 1 };
+  assert.equal(parseToolArguments(obj), obj);
+  assert.equal(parseToolArguments("not json"), "not json");
+  assert.equal(parseToolArguments(undefined), undefined);
+});
