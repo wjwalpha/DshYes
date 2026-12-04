@@ -4,7 +4,7 @@
 // Run: node test/cancel-live.mjs
 import { readToken, getCookie, sessionList, sessionFollow, sessionPrompt, sessionCancel } from "../lib/tui/client.mjs";
 
-const cookie = await getCookie(readToken());
+const cookie = await getCookie();
 const list = await sessionList({ cookie });
 const sid = list[0]?.sessionId;
 if (!sid) { console.log("no session"); process.exit(1); }
