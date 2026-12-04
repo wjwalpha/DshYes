@@ -410,3 +410,58 @@ test("tool card: multi-message list renders without joining name and detail", as
   const edited = lines.find(l => l.includes("edit"));
   assert.ok(!edited.includes("done"), `result should be on its own line: ${edited}`);
 });
+
+test("project docs: findProjectDocs lists present CLAUDE.md/AGENTS.md", async () => {
+  const os = await import("node:os");
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { findProjectDocs } = await import("../lib/tui/project-files.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dshyes-docs-"));
+  fs.writeFileSync(path.join(dir, "CLAUDE.md"), "# rules");
+  fs.writeFileSync(path.join(dir, "AGENTS.md"), "# agents");
+  const docs = findProjectDocs(dir);
+  const names = docs.map(d => d.name).sort();
+  assert.deepEqual(names, ["AGENTS.md", "CLAUDE.md"]);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("project docs: empty dir yields no docs", async () => {
+  const os = await import("node:os");
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { findProjectDocs } = await import("../lib/tui/project-files.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dshyes-docs-empty-"));
+  assert.deepEqual(findProjectDocs(dir), []);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("custom command: expandCustomCommand reads .claude/commands and substitutes args", async () => {
+  const os = await import("node:os");
+  const fs = await import("node:fs");
+  const path = await import("node:path");
+  const { expandCustomCommand } = await import("../lib/tui/project-files.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "dshyes-cmd-"));
+  fs.mkdirSync(path.join(dir, ".claude", "commands"), { recursive: true });
+  fs.writeFileSync(path.join(dir, ".claude", "commands", "review.md"), "Please review $1 with focus on $ARGUMENTS.");
+  const r = expandCustomCommand(dir, "review", "auth module");
+  assert.ok(r, "command file should be found");
+  assert.equal(r.text, "Please review auth with focus on auth module.");
+  assert.ok(r.path.endsWith("review.md"));
+  // unknown command → null
+  assert.equal(expandCustomCommand(dir, "nope", "x"), null);
+  // path traversal blocked
+  assert.equal(expandCustomCommand(dir, "../etc", "x"), null);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("status line: renders project docs label when docs present", async () => {
+  const { renderToString } = await import("ink");
+  const React = (await import("react")).default;
+  const sl = await import("../lib/tui/components/StatusLine.mjs");
+  const out = renderToString(React.createElement(sl.StatusLine, {
+    busy: false, inTok: 10, outTok: 5, cwd: "/proj", docs: [{ name: "CLAUDE.md" }],
+  }));
+  assert.ok(out.includes("CLAUDE.md"), `docs label should show: ${out}`);
+  const noDocs = renderToString(React.createElement(sl.StatusLine, { busy: false, cwd: "/proj", docs: [] }));
+  assert.ok(!noDocs.includes("📖"), "no docs → no 📖 marker");
+});
