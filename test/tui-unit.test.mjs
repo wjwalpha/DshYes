@@ -307,6 +307,18 @@ test("tool card: running/ok/error render states with icon and detail", async () 
   assert.ok(okOut.includes("file contents…"), "should show the result text");
 });
 
+test("tool card: duration label renders when done, absent while running", async () => {
+  const { renderToString } = await import("ink");
+  const React = (await import("react")).default;
+  const ml = await import("../lib/tui/components/MessagesList.mjs");
+  const done = { role: "tool", text: "🔧 bash", detail: "ls", callId: "c1", status: "ok", durationMs: 1234 };
+  const doneOut = renderToString(React.createElement(ml.MessagesList, { messages: [done], maxLines: 40 }));
+  assert.ok(doneOut.includes("1.2s"), `expected 1.2s duration in ${doneOut}`);
+  const running = { role: "tool", text: "🔧 bash", detail: "ls", callId: "c2", status: "running" };
+  const runningOut = renderToString(React.createElement(ml.MessagesList, { messages: [running], maxLines: 40 }));
+  assert.ok(!runningOut.includes("s "), "running card should not show a duration");
+});
+
 test("stream→durable: chunked streaming finalizes in place, no duplicates, multi-step safe", async () => {
   // Replicates the exact message-array transformations used by App.mjs
   // (replaceLastReasoning / replaceLastAssistant / applyDurable) to lock in:
