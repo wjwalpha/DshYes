@@ -1,70 +1,95 @@
-# STRUCTURE — DshYes 项目结构
+# STRUCTURE — DshYes 架构
 
-本文件面向**维护者 / 贡献者**，描述源码的目录组织、每个模块的职责、构建流程和加新功能的规范。
+面向**维护者 / 贡献者**：目录组织、模块职责、构建验证、新功能规范。
+用户向功能介绍见 [README.md](README.md)；开发中遇到的问题与解法见 [NOTICE.md](NOTICE.md)。
 
-用户向文档见 [`README.md`](README.md)（功能介绍）。
+## 总体拓扑
+
+```
+外网 ──→ 穿透(<port>) ──→ 0.0.0.0:<port> (dshyes 远程入口)
+                              │
+                              ├── 网络层 ── 密码门 (scrypt + 登录页 + 防爆破)
+                              │             首次连接 → 设置页 (两次输入验证)
+                              │             服务生命周期 (systemd, RestartSec=5)
+                              ▼
+                         127.0.0.1:<port>+1 (DSH host, 仅 loopback)
+                              │
+                              ├── 功能层 ── Home Assistant 工具 (14 ha_* + 审批门 + 仪表盘卡片)
+                              │             语音输入 (云端 ASR) / 模型编辑器 / 归档管理器
+                              │             会话管理 API / 通用设置 / 生图 / LAN 面板
+                              │
+                              └── 页面优化层 ── pinch-guard / swipe / keyboard / lightbox
+                                                session-menu / LAN 面板 / polyfill
+
+dshyes tui ──(HTTP + WebSocket)──→ 同一个 DSH host
+    token：读 web.log 最新一条 `dsh web: <url>?token=` 行
+    身份：/connect?token=…&interactions=answer → 共享 cookie（单 peer，见下）
+```
+
+- **DSH host**：stock loopback 绑定，不暴露到网络
+- **dshyes**：独立上行监听器，密码门反向代理到 loopback
+- **TUI**：纯 HTTP/WebSocket 客户端，不启动自己的 host / profile
 
 ## 顶层目录
 
 ```
-dshyes/
-├── bin/dshyes.mjs          CLI 入口（systemd 服务管理）
-├── client/                 Web UI SDK 源码（按功能拆分，14 个目录）
-├── lib/                    服务端源码（按功能拆分，11 个模块 + archive vendored + homeassistant）
+dshyes/                       # git 仓库（main 分支）
+├── bin/dshyes.mjs            CLI 入口：服务管理 + tui 子命令（--port/--bind/--force/--unit-only/--session）
+├── client/                   Web UI SDK 源码（14 个 feature 目录，构建时拼接为单文件 bundle）
+├── lib/                      服务端 + TUI 源码（见下）
 ├── scripts/build-client.mjs  客户端构建脚本（client/ → lib/remote/client.js）
-├── node_modules/           安装产物（gitignored）
-├── cordis.patch.yml        profile patch（本包的注入 marker 条目）
-├── package.json            npm 清单 + DSH peerDeps（唯一入口声明）
-└── README.md / STRUCTURE.md / LICENSE
+├── test/                     tui-unit / tui-extra / tui-smoke 单测；cancel-live / stream-live 真网关 E2E
+├── cordis.patch.yml          profile patch（本包的注入 marker 条目）
+├── package.json              npm 清单 + DSH peerDeps（唯一入口声明）
+├── README.md / STRUCTURE.md / NOTICE.md / LICENSE
+└── node_modules/             （gitignored）
 ```
-
-**不是 git repo** —— 删除/移动前先复制到 `/tmp` 或自己设好备份。
 
 ## 客户端：`client/`（14 个 feature 目录）
 
-浏览器侧代码。**不构建到独立产物，而是拼接成单文件** `lib/remote/client.js`，由 DSH Web 壳通过 `window.__ModuleLoader__.load({id:"dshyes", factory})` 加载。
+浏览器侧代码。**不构建为独立产物，而是拼接成单文件** `lib/remote/client.js`，由 DSH Web 壳通过 `window.__ModuleLoader__.load({id:"dshyes", factory})` 加载。
 
-| 目录 | 内容 | 约 13 行 → 581 行 |
-|---|---|---|---|
-| `shell/` | ModuleLoader 包装器 + css registry（ORDER/PKG）+ 工具函数（readJson/messageOf/browseer/qrDataUri/copyText/CopyIcon） | 182 |
-| `settings-access/` | `RemoteAccessSection`（远程入口设置页，期望优先级 80） | 538 |
-| `voice/section/` | `VoiceSection`（语音设置页，含 createApi） + `VoiceNavIcon` | 253 |
-| `voice/mic/` | `VoiceMicButton`（input activity 录音按钮） | 188 |
-| `remote-nav/` | `RemoteAccessNavIcon`（设置左栏入口图标） | 187 |
-| `archive/` | **vendored 压缩 factory（minified，不要拆分 / 不要重读）** | 56 |
-| `ui-optimization/pinch-guard/` | 双指缩放禁用 | 31 |
-| `ui-optimization/model-editor/` | 模型配置编辑器（sglang 兼容、PUT partial-merge） | 274 |
-| `ui-optimization/keyboard/` | 键盘 guard：Enter 发送/换行模式、IME guard、composer 提升 | 169 |
-| `ui-optimization/swipe/` | 侧栏手势（右滑打开 / 左滑关闭） | 581 |
-| `ui-optimization/lightbox/` | 图片 lightbox | 87 |
-| `ui-optimization/session-menu/` | 会话长按菜单（export / delete / rename） | 163 |
-| `homeassistant/` | 家庭智能仪表盘聊天节点（`haDashboardView` + `haDashboardDefinition` + `initHaDashboard`） | 215 |
-| `apply/` | `apply(ctx)` 主入口 + exports（`{apply, inject}`）+ 关闭 wrapper | 81 |
+| 目录 | 内容 |
+|---|---|
+| `shell/` | ModuleLoader 包装器 + css registry（ORDER/PKG）+ 工具函数（readJson / messageOf / browseer / qrDataUri / copyText / CopyIcon） |
+| `settings-access/` | `RemoteAccessSection`（远程入口设置页，期望优先级 80） |
+| `voice/section/` | `VoiceSection`（语音设置页，含 createApi）+ `VoiceNavIcon` |
+| `voice/mic/` | `VoiceMicButton`（input activity 录音按钮） |
+| `remote-nav/` | `RemoteAccessNavIcon`（设置左栏入口图标） |
+| `archive/` | **vendored 压缩 factory（minified，不要拆分 / 不要重读）** |
+| `ui-optimization/pinch-guard/` | 双指缩放禁用 |
+| `ui-optimization/model-editor/` | 模型配置编辑器（sglang 兼容、PUT partial-merge） |
+| `ui-optimization/keyboard/` | 键盘 guard：Enter 发送/换行模式、IME guard、composer 提升 |
+| `ui-optimization/swipe/` | 侧栏手势（右滑打开 / 左滑关闭） |
+| `ui-optimization/lightbox/` | 图片 lightbox |
+| `ui-optimization/session-menu/` | 会话长按菜单（export / delete / rename） |
+| `homeassistant/` | 家庭智能仪表盘聊天节点（`haDashboardView` + `haDashboardDefinition` + `initHaDashboard`） |
+| `apply/` | `apply(ctx)` 主入口 + exports（`{apply, inject}`）+ 关闭 wrapper |
 
 **约束**
 
-- 顺序敏感：`scripts/build-client.mjs` 的 `PARTS` 列表就是唯一的真相源，**沿用原 `client.js` 的字节序**。
-- `shell/` 和 `apply/` 负责 wrapper；其它目录只输出 feature 代码（顶层 `const` / `function` / `register`）。
+- 顺序敏感：`scripts/build-client.mjs` 的 `PARTS` 列表是唯一真相源，**沿用原 `client.js` 的字节序**。
+- `shell/` 和 `apply/` 负责 wrapper；其它目录只输出 feature 代码（顶层 `const` / `function` / `register`，**不要 `module.exports`**）。
 - **不要编辑 `lib/remote/client.js`** —— 下次构建会被静默覆盖。改 `client/` 里的对应目录。
 
-## 服务端：`lib/`（按功能拆分）
+## 服务端：`lib/`
 
-| 路径 | 职责 | 约 8–464 行 |
-|---|---|---|
-| `host.js` | **薄编排器**（原 1462 行，208 行 incl. 头注释）。导出 `name="dshyes"` + `inject` 数组；装配 `ctx.effect`（prefix 注册）和 `ctx.inject`（exact 注册） | 208 |
-| `lan/` | LAN 面板：`MARKER` / `lanAddresses` / `panelTarget` / `buildInjectedBlock` / `injectBlock` / `remotePortFromState` / `createProxyHandler` | 153 |
-| `settings/` | 通用配置 API（`/dshyes/api/general`）：GET/PUT，`Object.assign` merge | 45 |
-| `provider-editor/` | 模型配置 YML 解析/写回 + settings/probe-model handler（authored partial-merge PUT + `supportsDeveloperRole` 同步） | 464 |
-| `voice/` | ASR 配置（`voice-asr.json`）：GET/PUT/探测 models + POST `/asr` 转录 | 165 |
-| `imggen/` | ComfyUI 生图（t2i/i2i）：buildT2iGraph / buildI2iGraph / pollForImages / uploadReferenceImage / N `/img-gen` | 280 |
-| `sessions/` | 会话 file-content / rename / export / delete（file-system-walk by `.dsh/sessions/<group>/<session>`） | 136 |
-| `homeassistant/` | 家庭智能集成：`homeassistant.js`（HomeAssistantClient + HomeAssistantWsClient） + `dashboard.js`（DASHBOARD_META_KIND + DashboardSnapshot） + `config.js`（readHaSettings 合并默认值） + `tools.js`（14 个 ha_* 工具） + `index.js`（applyHa：配置读取 + client/ws + ctx.effect + 注册 14 工具 + tools/pre-execute 审批门） | 12 |
-| `api/read-body.js` | `readBody(req)` 共用小工具 | 8 |
-| `remote/host.js` | **vendored 远程入口**（登录页、scrypt 认证、防爆破、转发），不动 | 1347 |
-| `remote/client.js` | Web UI SDK bundle（构建产物，**不要手改**） | 3228 |
-| `archive/` | vendored 归档管理器（源自 `@michengai/dsh-archive-manager`，17 文件，**不要重读/不要拆分**） | — |
-| `tui/` | **本地 TUI**（HTTP-based，独立 CLI 客户端）：`client.mjs`（token 读取 / cookie 获取 / 调 /api/*） + `index.mjs`（终端 UI 主循环：会话选择 / 对话 / 切换模型 / 斜杠命令） | 173+265 |
-| `vendor/qrcode.js` | vendored QR encoder（MIT） | 2297 |
+| 路径 | 职责 |
+|---|---|
+| `host.js` | **薄编排器**：导出 `name="dshyes"` + `inject` 数组；装配 `ctx.effect`（prefix 注册）和 `ctx.inject`（exact 注册） |
+| `lan/` | LAN 面板：`MARKER` / `lanAddresses` / `panelTarget` / `buildInjectedBlock` / `injectBlock` / `remotePortFromState` / `createProxyHandler` |
+| `settings/` | 通用配置 API（`/dshyes/api/general`）：GET/PUT，`Object.assign` merge |
+| `provider-editor/` | 模型配置 YML 解析/写回 + settings/probe-model handler（authored partial-merge PUT + `supportsDeveloperRole` 同步） |
+| `voice/` | ASR 配置（`voice-asr.json`）：GET/PUT/探测 models + POST `/asr` 转录 |
+| `imggen/` | ComfyUI 生图（t2i/i2i）：buildT2iGraph / buildI2iGraph / pollForImages / uploadReferenceImage |
+| `sessions/` | 会话 file-content / rename / export / delete（walk `.dsh/sessions/<group>/<session>`） |
+| `homeassistant/` | 家庭智能集成：`homeassistant.js`（HTTP+WS client）+ `dashboard.js`（快照卡片）+ `config.js`（readHaSettings）+ `tools.js`（14 个 ha_* 工具）+ `index.js`（applyHa：装配 + tools/pre-execute 审批门） |
+| `api/read-body.js` | `readBody(req)` 共用小工具 |
+| `remote/host.js` | **vendored 远程入口**（登录页、scrypt 认证、防爆破、转发），不动 |
+| `remote/client.js` | Web UI SDK bundle（构建产物，**不要手改**） |
+| `archive/` | vendored 归档管理器（源自 `@michengai/dsh-archive-manager`，**不要重读 / 不要拆分**） |
+| `vendor/qrcode.js` | vendored QR encoder（MIT） |
+| `tui/` | **终端 TUI**（独立 CLI 客户端，见下节） |
 
 ### 端点清单
 
@@ -72,7 +97,7 @@ dshyes/
 
 | 端点 | handler |
 |---|---|
-| `/dshyes/api/settings` | `createSettingsHandler`（GET 404/parse→200；PUT partial-merge PUT） |
+| `/dshyes/api/settings` | `createSettingsHandler`（GET 404/parse→200；PUT partial-merge） |
 | `/dshyes/api/probe-model` | `createProbeModelHandler`（GET） |
 | `/dshyes/api/asr-settings` | `createAsrSettingsHandler`（GET/PUT/clear） |
 | `/dshyes/api/asr-models` | `createAsrModelsHandler`（GET 地址探测） |
@@ -96,33 +121,66 @@ dshyes/
 |---|---|
 | `/dshyes/api`（prefix） | `createProxyHandler`（转发到远端入口端口） |
 
-所有 prefix 端点由 `ctx.webServer.register({kind:"prefix", path:"/dshyes/api/<name>", ...})` 注册，exact 端点由 `ctx.inject` 注册。
+所有 prefix 端点由 `ctx.webServer.register({kind:"prefix", …})` 注册，exact 端点由 `ctx.inject` 注册。
 
-**Home Assistant 没有 HTTP 端点** —— 14 个 `ha_*` 工具通过 `ctx.tools.register(defineTool({...}))` 注册，审批门通过 `ctx.on("tools/pre-execute", ...)` 挂载；设置写入通用配置文件（`~/.dsh/.dshyes/dshyes-general.json`）的 `haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`。
+**Home Assistant 没有 HTTP 端点** —— 14 个 `ha_*` 工具通过 `ctx.tools.register(defineTool({...}))` 注册，审批门通过 `ctx.on("tools/pre-execute", ...)` 挂载；设置写入 `~/.dsh/.dshyes/dshyes-general.json` 的 `haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`。
+
+## 终端 TUI：`lib/tui/`
+
+纯 HTTP/WebSocket 客户端（ink 7 + React 19），复用 systemd 上跑的 web 服务，**不启动自己的 host / profile**。
+
+入口链：`bin/dshyes.mjs tui [--session <id>]` → `index.mjs`（token 读取 / 参数解析）→ `App.mjs`（主应用组件树）。
+
+### 连接与身份（核心架构，勿破坏）
+
+网关每次 `/connect` 新建一个 owner peer，`$events/result` 校验 HTTP peer === 持有 $events WS 的 peer。因此：
+
+- `client.mjs` 的 `getSharedCookie()` —— **全进程共享一个 peer**（memoized Promise，失败不缓存）：$events 流与所有 `/api/*` HTTP 调用用同一份 cookie。
+- `resetSharedCookie()` —— WS 断开后服务端回收旧 peer，重连前必须 reset 换新。
+- follow WS（per-token 流式）用**独立的新 peer**（裸 `getCookie()`）——网关一个 peer 只允许一条 WS，共享必 409。
+
+### 通道
+
+| 通道 | 用途 |
+|---|---|
+| `GET /connect?token=…&interactions=answer` | 拿签名 cookie（answer peer） |
+| `$events` WebSocket（`/api/remote.mux`） | open 问题的 waterfall 帧 → `answerRemoteEvent`（`$events/result`）应答 |
+| `session/follow` WebSocket | per-token 真流式（增量消息，turn/end 检测） |
+| `/api/session/*` 等 HTTP RPC | list / prompt / selectModel / cancel / fork / delete / export / state / answerQuestion（continued 兜底） |
+
+### 模块
+
+- **组件**（`components/`）：`Launchpad`（会话列表 overlay，Esc/ctrl+c 关闭）/ `SessionsList` / `MessagesList` / `AgentView` / `PromptInput`（含 `locked`：提问卡显示期间 ↑↓ 不进输入历史）/ `QuestionCard` / `StatusLine` / `Header` / `SidePanel` / `HistorySearch` / `SetupWizard` / `Whale`（像素鲸鱼）
+- **支撑库**：`client.mjs`（网关客户端）/ `debug.mjs`（`DSHYES_TUI_DEBUG=1` → `/tmp/tui-debug.log` 全链路日志）/ `sessions.mjs` / `history.mjs` / `settings.mjs` / `editor.mjs` / `mention.mjs`（@file）/ `project-files.mjs`（自定义命令）/ `markdown.mjs` / `model-meta.mjs`（token/cost）/ `tool-args.mjs`（JSON-string 工具参数解析）/ `notify.mjs` / `i18n.mjs` / `themes.mjs` / `styles.mjs` / `vim.mjs` / `whale*.mjs`
+
+### 约束（历史决策，勿违反）
+
+- ink 7 + React 19（ink 4 的 fs/reconciler 与 ink 5+ 不兼容）
+- 不新建 profile；不读 `~/.dsh/.dshyes/dshyes.json`（那是外部 LAN 凭证文件）
+- 每次启动重新读 `web.log` 拿 token（dsh web 重启后 token 会变）
+- 审批（y/n）有意留在 web 端——`$events` 通道没有转发的审批事件（见 NOTICE）
 
 ## 构建 / 验证
 
 ```sh
-# 改 client/ 里的源码后：
+# 改 client/ 里的源码后（必须，否则黑框白屏）：
 node scripts/build-client.mjs          # 重新生成 lib/remote/client.js（byte-order 保证）
 
-# 改 lib/ 后（语法 + 导出检查）：
-node --check lib/host.js lib/lan/index.js lib/settings/index.js \
-  lib/provider-editor/index.js lib/voice/index.js lib/imggen/index.js \
-  lib/sessions/index.js lib/api/read-body.js \
-  lib/homeassistant/homeassistant.js lib/homeassistant/dashboard.js \
-  lib/homeassistant/config.js lib/homeassistant/tools.js lib/homeassistant/index.js
+# 改 lib/ 后（语法检查）：
+find lib bin -name '*.mjs' -exec node --check {} \;
 
-# 端到端 smoke test（见 README 安全章节；需 DSH host 运行）：
-# DSH_HOME=~/.dsh node lib/host.js  # 不由本仓库直接运行，由 DSH 注入
+# 单测（无需网关）：
+node --test test/tui-unit.test.mjs test/tui-extra.test.mjs test/tui-smoke.test.mjs
+
+# 真网关 E2E（需 dsh web 在跑 + 一个测试会话）：
+node --test test/cancel-live.mjs test/stream-live.mjs
 ```
 
 **重要不变量**
 
-- `lib/remote/client.js` 是构建产物 —— 直接编辑会在下次构建时被覆盖。
-- `lib/archive/` 和 `lib/vendor/qrcode.js` vendored —— 不要重写、不要拆。
-- `lib/remote/host.js` vendored 远程入口 —— 不要重写。
-- **JSX 构建必须用 Babel 模式 `jsxs("tag", {style: ..., children: [...]})`**，不能用旧式 variadic 调用 `jsxs("tag", {style: ...}, child1, child2)`。React 18.3.1 的 jsx-runtime 签名是 `jsxs(type, config, key, source, self)` — 第三个位置参数会被当作 `key` 而不是子元素，导致 outer div 渲染为空。`client/homeassistant/index.js` 曾因 `lib/remote/client.js` 过时未重建而复现此问题（2026-11-26）。修改 client/ 后必须 `node scripts/build-client.mjs` 重建，否则黑框白屏。
+- `lib/remote/client.js` 是构建产物——直接编辑会在下次构建时被覆盖。
+- `lib/archive/`、`lib/vendor/qrcode.js`、`lib/remote/host.js` 是 vendored——不要重写、不要拆。
+- **JSX 必须用 Babel 模式 `jsxs("tag", {children:[…]})`**，不能用旧式 variadic 调用（原因见 NOTICE §3）。
 
 ## 如何加一个新功能
 
@@ -137,37 +195,22 @@ lib/                           # 服务端（host 侧）
     └── index.js               # handler/逻辑模块（不要顶层 API route）
 ```
 
-**客户端侧步骤**
+**客户端侧**
 
-1. 建 `client/<feature>/index.js`，写 feature 代码（顶层 `const`/`function`/`register`，**不要 `module.exports`** —— 拼接到 bundle 里）。
-2. 编辑 `scripts/build-client.mjs` 的 `PARTS` 数组，插入 `<feature>/index.js` 路径（按依赖顺序放置）。
+1. 建 `client/<feature>/index.js`，写 feature 代码（顶层 `const`/`function`/`register`，**不要 `module.exports`**——会拼进 bundle）。
+2. 编辑 `scripts/build-client.mjs` 的 `PARTS` 数组，按依赖顺序插入路径。
 3. 跑 `node scripts/build-client.mjs` —— 检查生成的 `lib/remote/client.js` 行数和 byte diff。
 
-**服务端侧步骤**
+**服务端侧**
 
 1. 建 `lib/<feature>/index.js`，导出独立的 handler 工厂（`createXxxHandler(deps)` 模式）。
 2. 在 `lib/host.js` 顶部加 import + 装配调用（`ctx.effect` for prefix / `ctx.inject` for exact）。
-3. 在 `STRUCTURE.md` 和 `README.md` 更新模块表 + 端点清单。
+3. 同步更新 README.md（功能）与本文件（模块表 + 端点清单）。
 
-**主入口注册顺序（不要交叉）**
-
-```
-client/shell/                  # 0. 包装 + css + helpers（最先拼接）
-...client/<feature>/           # N. 按实际依赖序
-client/apply/                  # M. 主入口 apply() + exports（最后拼接）
-```
+**主入口注册顺序（不要交叉）**：`client/shell/`（最先拼接）→ `client/<feature>/`（按依赖序）→ `client/apply/`（最后拼接）。
 
 ## 排除项（确认不进包）
 
 - `node_modules/`（依赖目录）
-- `bin/dshyes.mjs` 本身**不在** `files` 数组中（`files=["lib","bin","cordis.patch.yml"]`，CLI 通过 npm bin 链接）
-- vendored 的 `lib/remote/host.js` / `lib/archive/` / `lib/vendor/qrcode.js` 不进任何 build。
-
-## 当前状态（0.1.0）
-
-- ✅ client 14-folder split（byte-identical 前 13 parts，新增 homeassistant，14 parts）
-- ✅ lib split（薄编排器 + 10 模块 + vendored）
-- ✅ 归档管理器（vendored）
-- ✅ 通用配置 / ASR / provider-editor / img-gen / sessions（都有 handler）
-- ✅ Home Assistant 集成（14 个 ha_* 工具 + tools/pre-execute 审批门 + 仪表盘聊天节点 + 通用配置切换）
-- ⚠️ 2026-11-26：发现 `lib/remote/client.js` 过时未重建 → JSX 用旧式 variadic 模式 → outer div 渲染为空黑框。源码 `client/homeassistant/index.js` 本已是正确 Babel 模式（`children: [...]`），仅需 `node scripts/build-client.mjs` 即可恢复。**修改 client/ 必须重建**。
+- `bin/dshyes.mjs` 不在 `files` 数组本体（`files=["lib","bin","cordis.patch.yml"]`，CLI 通过 npm bin 链接）
+- vendored 的 `lib/remote/host.js` / `lib/archive/` / `lib/vendor/qrcode.js` 不进任何 build

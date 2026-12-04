@@ -1,0 +1,60 @@
+# NOTICE — DshYes 开发问题录
+
+记录开发中实际遇到的问题、根因与解法。按主题组织，时间线以 `git log` 为准。
+遇到诡异故障时先查这里——大部分坑都踩过一次并留了解法。
+
+## 1. 提问卡显示「0 个问题」（commit f4de383）
+
+- **现象**：agent 调用 `ask_user_question` 后，TUI 渲染出「❓ 0 个问题」的空卡片。
+- **根因**：durable `tool/call` 事件里的 `arguments` 是 **JSON 字符串**，不是对象；TUI 直接取 `args?.questions` 得到 undefined。
+- **解法**：新增 `lib/tui/tool-args.mjs` 的 `parseToolArguments(raw)`——字符串则 `JSON.parse`（失败返回原值不抛错），对象直接透传。
+- **教训**：wire 格式字段以真实事件样本为准，不要凭 schema 猜；工具参数在不同通道（HTTP RPC / durable 事件）里编码不同。
+
+## 2. TUI 确认无效、必须 web 确认（commit 07fe0ae）——最大的坑
+
+- **现象**：TUI 提问卡上按确认没反应（⚠️），同一个问题在 web GUI 一点就答。
+- **根因**（三层叠加）：
+  1. **应答通道错**：open 状态的问题只能经 `$events` 事件流应答（waterfall 帧 → `$events/result`）；RPC `userQuestions/answer` 只接受 continued 问题，对 open 一律返回 false。dshyes 此前没有 $events 客户端。
+  2. **peer 身份错**：网关每次 `/connect` 新建一个 owner peer，`$events/result` 校验「发 HTTP 的 peer === 持 $events WS 的 peer」。dshyes 多处各自 `getCookie()` 轮换 cookieRef → 应答走了别的 peer → `Remote event result belongs to another Peer` → 只剩 RPC 兜底 → false。
+  3. **一 peer 一 WS**：follow WS 与 $events 流共享同一 cookie → 网关 409 → 实时卡片渲染也挂了。
+- **解法**：
+  - `client.mjs`：`getSharedCookie()` memoized 单一 peer 全进程共享（失败不缓存）+ `resetSharedCookie()`；所有 HTTP 站点改用共享 cookie。
+  - `App.mjs`：events effect 独占写 cookieRef；重连先 reset 换新 peer（WS 断开后服务端回收旧 peer）；重试耗尽（10 次）清空 cookie 防 401；follow WS 用独立新 peer。
+- **连带修复**：
+  - Enter 提交时 stale closure 发出空选择 → 显式传新算出的 answers；
+  - waterfall 帧先于工具卡片到达的竞态 → `pendingQuestionRef` 同步镜像 + 帧缓冲（≤10）；
+  - 提交后不验证就显示 ✅ 会假成功 → settle 验证：轮询 `sessionState` 直到 `pendingInput` 里的问题消失；失败自动退回 RPC 兜底。
+- **教训**：
+  - 官方 web 客户端是单连接、单身份架构，天然满足网关校验；纯 HTTP 多调用客户端必须自己管理 peer 身份。
+  - RPC 方法名是 `userQuestions/answer`（曾误写 `userQuestionsAnswer` → 404）。
+  - 排查这类问题用 `DSHYES_TUI_DEBUG=1` 跑一遍，`/tmp/tui-debug.log` 里有全链路时间线。
+
+## 3. client.js 构建过时 → 黑框白屏（2026-11-26）
+
+- **现象**：改了 `client/homeassistant/` 后，Web GUI 里出现空的黑色边框。
+- **根因**：改完源码忘了重建，`lib/remote/client.js` 还是旧产物；旧 JSX 用了 variadic 形式 `jsxs("tag", {…}, child1, child2)`——React 18.3 jsx-runtime 的签名是 `jsxs(type, config, key, source, self)`，第三个位置参数被当作 `key`，children 整个丢失。
+- **解法**：JSX 一律用 Babel 模式 `jsxs("tag", {style:…, children:[…]})`；改 `client/` 后必须跑 `node scripts/build-client.mjs` 重建。
+- **教训**：构建产物不手改、改源码必重建、重建后核对行数/byte diff。
+
+## 4. pty 自动化测试的坑（测试方法论）
+
+对 TUI 做端到端测试时踩过的坑，驱动脚本统一放 `/tmp/*.sh`：
+
+- **自杀问题**：`pkill -f "bin/dshyes.mjs tui"` 会匹配驱动脚本自身（`bash -c` 的 argv 里含同样字符串）→ 把自己杀了，表现为 SIGTERM 循环。驱动逻辑必须写成独立 `.sh` 文件再执行。
+- **FIFO 阻塞**：`exec 3>/tmp/tui-keys` 只写打开、无读者时会永久阻塞；要 `exec 3<>/tmp/tui-keys`（读写同开）。
+- **grep 假阳性**：横幅文案「问题卡片未显示」含「问题」二字，grep "个问题" 会命中；等卡片要 grep 未答标记「❓」。
+- **TUI 空闲时对外部事件全盲**：follow 流只在 `submitPrompt` 内打开，用 HTTP `sessionPrompt` 发消息不会触发 TUI 渲染任何东西。prompt 必须通过 FIFO 敲进 TUI 本体才走真实路径。
+- **别在当前会话上测**：HTTP prompt 会排进自己这个 agent 的 inbox，自问自答污染上下文。建独立测试会话。
+- **日志分析**：pty 日志含全量历史（自污染）且每键全屏重绘，用 grep 定位、别 tail 整段。
+
+## 5. 设计取舍（有意不做，不是漏做）
+
+- **审批（y/n）留在 web 端**：dshyes 走 HTTP 网关，而 `$events` 通道没有转发的审批事件；进程内 dsh-tui 直调 `conv.answerApproval()` 的做法无法照搬，双 owner 抢答还会互相干扰。
+- **Shift+Enter 换行搁置**：终端无法区分单独的 Shift+Enter 与普通 Enter，做了也是坏体验。Enter 行为由通用设置（`dshyes-general.json`）里的模式开关决定。
+
+## 6. 会话恢复 / EasyRewrite 孤儿会话（运维侧）
+
+- **现象**：从 EasyRewrite 快照库恢复的历史会话（`~/.dsh/dsh-easyrewrite/…/v2.zstd` 复制回 `~/.dsh/sessions/`）在 `/sessions` 列表里没有标题、找不到。
+- **根因**：快照文件恢复了，但投影缓存（projection cache）没建，title 为空。
+- **解法**：对该会话调一次 `sessionState` / `sessionFollow` 触发投影重建，标题即出现。
+- **注意**：超长历史会话（input ≥ 256000 tokens）恢复后只能翻看、不能续聊（网关直接报 CONTEXT_WINDOW_EXCEEDED）。
