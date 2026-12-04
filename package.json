@@ -1,6 +1,6 @@
 {
   "name": "dshyes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "DSH Web as a resident multi-device server: systemd service management, LAN QR-access panel, remote-UI polyfill, and a password-protected remote entry (login page, scrypt auth, anti-bruteforce, in-UI settings page). One package, no other plugins.",

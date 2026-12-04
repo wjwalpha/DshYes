@@ -52,7 +52,7 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 ## 安装
 
 ```sh
-npm install https://github.com/wjwalpha/DshYes/releases/download/v0.1.0/dshyes-0.1.0.tgz
+npm install https://github.com/wjwalpha/DshYes/releases/download/v0.2.0/dshyes-0.2.0.tgz
 ```
 
 最新版本见 <https://github.com/wjwalpha/DshYes/releases>。
