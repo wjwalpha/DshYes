@@ -307,6 +307,82 @@ test("tool card: running/ok/error render states with icon and detail", async () 
   assert.ok(okOut.includes("file contents…"), "should show the result text");
 });
 
+test("stream→durable: chunked streaming finalizes in place, no duplicates, multi-step safe", async () => {
+  // Replicates the exact message-array transformations used by App.mjs
+  // (replaceLastReasoning / replaceLastAssistant / applyDurable) to lock in:
+  //   1. streaming chunks create a single non-finalized message
+  //   2. the durable assistant/message finalizes it in place (no duplicate)
+  //   3. a second step creates a fresh message, not an overwrite
+  const MAX = 200;
+  let msgs = [];
+  const set = (m) => { msgs = m.slice(-MAX); };
+
+  const replaceLast = (role, text, finalized = false) => {
+    const cur = msgs;
+    const idx = [...cur].reverse().findIndex(m => m.role === role && !m.finalized);
+    if (idx === -1 && finalized) return; // no-op safety net
+    const next = [...cur];
+    if (idx === -1) set([...cur, { role, text, finalized }]);
+    else { const ri = cur.length - 1 - idx; next[ri] = { role, text, finalized }; set(next); }
+  };
+  const applyDurable = (role, text) => {
+    if (!text) return;
+    const cur = msgs;
+    const openIdx = [...cur].reverse().findIndex(m => m.role === role && !m.finalized);
+    if (openIdx !== -1) {
+      const next = [...cur];
+      const ri = cur.length - 1 - openIdx;
+      next[ri] = { ...next[ri], text, finalized: true };
+      set(next);
+      return;
+    }
+    let lastIdx = -1;
+    for (let i = cur.length - 1; i >= 0; i--) if (cur[i].role === role) { lastIdx = i; break; }
+    if (lastIdx !== -1 && cur[lastIdx].text === text) return; // already applied
+    set([...cur, { role, text, finalized: true }]);
+  };
+
+  // Start with a finalized history assistant.
+  set([{ role: "assistant", text: "history", finalized: true }]);
+
+  // Step 1: stream reasoning + text chunks.
+  replaceLast("reasoning", "think", false);
+  replaceLast("reasoning", "thinking…", false);
+  replaceLast("assistant", "par", false);
+  replaceLast("assistant", "partial text", false);
+  let r1 = msgs.filter(m => m.role === "reasoning");
+  let a1 = msgs.filter(m => m.role === "assistant");
+  assert.equal(r1.length, 1, "one streaming reasoning");
+  assert.equal(a1.length, 2, "history + one streaming assistant");
+  assert.equal(a1[1].finalized, false, "streaming assistant not yet finalized");
+
+  // Durable assistant/message for step 1 → finalize in place.
+  applyDurable("reasoning", "thinking…");
+  applyDurable("assistant", "full text");
+  r1 = msgs.filter(m => m.role === "reasoning");
+  a1 = msgs.filter(m => m.role === "assistant");
+  assert.equal(r1.length, 1, "no duplicate reasoning");
+  assert.equal(a1.length, 2, "no duplicate assistant");
+  assert.equal(r1[0].finalized, true, "reasoning finalized");
+  assert.equal(a1[1].finalized, true, "assistant finalized");
+  assert.equal(a1[1].text, "full text", "reconciled to durable text");
+
+  // Reconcile poll re-delivers the same durable event → must stay idempotent.
+  applyDurable("reasoning", "thinking…");
+  applyDurable("assistant", "full text");
+  assert.equal(msgs.filter(m => m.role === "reasoning").length, 1, "reconcile: no dup reasoning");
+  assert.equal(msgs.filter(m => m.role === "assistant").length, 2, "reconcile: no dup assistant");
+
+  // Step 2: text-only streaming → fresh assistant, not an overwrite of step 1.
+  replaceLast("assistant", "step2", false);
+  applyDurable("assistant", "step2 full");
+  a1 = msgs.filter(m => m.role === "assistant");
+  assert.equal(a1.length, 3, "history + step1 + step2 assistants");
+  assert.equal(a1[1].text, "full text", "step1 assistant preserved");
+  assert.equal(a1[2].text, "step2 full", "step2 assistant created fresh");
+  assert.equal(a1[2].finalized, true, "step2 assistant finalized");
+});
+
 test("tool card: multi-message list renders without joining name and detail", async () => {
   const { renderToString } = await import("ink");
   const React = (await import("react")).default;
