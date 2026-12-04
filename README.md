@@ -33,10 +33,14 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 - **turn 控制**：Esc / Ctrl+C 取消运行中的 turn；双击 Ctrl+C 退出
 - **会话管理**：Launchpad 会话列表（过滤 / 搜索 / 置顶）、`--session <id>` 直连、切会话加载微信式历史、fork / export / delete / rename
 - **模型切换**：`/model`、`/use`
-- **斜杠命令**：`/sessions` `/launchpad` `/new` `/resume` `/clear` `/export` `/delete` `/fork` `/pin` `/title` `/status` `/cost` `/theme` `/lang` `/vim` `/agentview` `/settings` `/setup` `/about` `/help` 等
+- **斜杠命令**：`/sessions` `/launchpad` `/new` `/resume` `/clear` `/export` `/delete` `/fork` `/pin` `/title` `/status` `/cost` `/theme` `/lang` `/vim` `/agentview` `/compact` `/details` `/settings` `/setup` `/about` `/help` 等
 - **shell 模式**：`! <命令>` 在对话里直接跑 shell 命令
 - **自定义命令**：项目文档（project files）展开
 - **输入体验**：QueueDock 排队输入、工具 diff 预览、ctx% / cost HUD、@file mentions、历史搜索、vim 模式、像素鲸鱼（dsh-tui parity）
+- **计划面板**：`todo/write` 事件渲染 📋 计划条（✓ 完成 / ● 进行中 / ○ 待办），turn 开始自动重置，切会话从历史回填（dsh-tui parity）
+- **转录细节**：`/details` 面板或 Ctrl+O 三档循环切换工具卡片（折叠预览 / 展开全文 / 隐藏）+ 推理内容显隐（dsh-tui parity）
+- **会话引用**：`@` 候选包含其他会话（sessionReferenceResolver），选中后注入该会话近期消息摘要进 prompt（dsh-tui parity）
+- **上下文压缩**：`/compact` 调网关 commands/execute（未挂载压缩服务时明确提示），compaction 事件实时显示
 
 ### 页面优化层 · 移动 / LAN 适配
 

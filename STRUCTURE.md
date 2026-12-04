@@ -150,8 +150,8 @@ dshyes/                       # git 仓库（main 分支）
 
 ### 模块
 
-- **组件**（`components/`）：`Launchpad`（会话列表 overlay，Esc/ctrl+c 关闭）/ `SessionsList` / `MessagesList` / `AgentView` / `PromptInput`（含 `locked`：提问卡显示期间 ↑↓ 不进输入历史）/ `QuestionCard` / `StatusLine` / `Header` / `SidePanel` / `HistorySearch` / `SetupWizard` / `Whale`（像素鲸鱼）
-- **支撑库**：`client.mjs`（网关客户端）/ `debug.mjs`（`DSHYES_TUI_DEBUG=1` → `/tmp/tui-debug.log` 全链路日志）/ `sessions.mjs` / `history.mjs` / `settings.mjs` / `editor.mjs` / `mention.mjs`（@file）/ `project-files.mjs`（自定义命令）/ `markdown.mjs` / `model-meta.mjs`（token/cost）/ `tool-args.mjs`（JSON-string 工具参数解析）/ `notify.mjs` / `i18n.mjs` / `themes.mjs` / `styles.mjs` / `vim.mjs` / `whale*.mjs`
+- **组件**（`components/`）：`Launchpad`（会话列表 overlay，Esc/ctrl+c 关闭）/ `SessionsList` / `MessagesList`（`toolVisibility`/`showReasoning` 渲染期过滤 + 工具卡三档）/ `AgentView` / `PromptInput`（含 `locked`：提问卡显示期间 ↑↓ 不进输入历史；@ 候选合并 session mentions）/ `QuestionCard` / `TodoPanel`（📋 计划条）/ `DetailsOverlay`（转录细节面板，↑↓/Tab/Esc）/ `StatusLine` / `Header` / `SidePanel` / `HistorySearch` / `SetupWizard` / `Whale`（像素鲸鱼）
+- **支撑库**：`client.mjs`（网关客户端；含 `commandsExecute` / `commandsList` / `sessionReferenceCandidates`）/ `sessionref.mjs`（dsh-session: 引用 URI 编解码 + mention 解析，对齐 @deepseek-ai/dsh-session-reference wire format）/ `debug.mjs`（`DSHYES_TUI_DEBUG=1` → `/tmp/tui-debug.log` 全链路日志）/ `sessions.mjs` / `history.mjs` / `settings.mjs` / `editor.mjs` / `mention.mjs`（@file）/ `project-files.mjs`（自定义命令）/ `markdown.mjs` / `model-meta.mjs`（token/cost）/ `tool-args.mjs`（JSON-string 工具参数解析）/ `notify.mjs` / `i18n.mjs` / `themes.mjs` / `styles.mjs` / `vim.mjs` / `whale*.mjs`
 
 ### 约束（历史决策，勿违反）
 
