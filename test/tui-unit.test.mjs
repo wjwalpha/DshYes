@@ -465,3 +465,79 @@ test("status line: renders project docs label when docs present", async () => {
   const noDocs = renderToString(React.createElement(sl.StatusLine, { busy: false, cwd: "/proj", docs: [] }));
   assert.ok(!noDocs.includes("📖"), "no docs → no 📖 marker");
 });
+
+// ── Tool diff preview ─────────────────────────────────────────────────────────
+
+test("diff: parseDiff detects unified diff and classifies lines", async () => {
+  const ml = await import("../lib/tui/components/MessagesList.mjs");
+  const diff = "diff --git a/foo.py b/foo.py\n@@ -1,3 +1,4 @@\n line1\n-old\n+new\n+extra\n context";
+  const parsed = ml.parseDiff(diff);
+  assert.ok(Array.isArray(parsed), "diff-like text → array");
+  const kinds = parsed.map((d) => d.kind);
+  assert.ok(kinds.includes("hunk"), "has hunk (@@)");
+  assert.ok(kinds.includes("add"), "has add (+)");
+  assert.ok(kinds.includes("del"), "has del (-)");
+  assert.ok(kinds.includes("ctx"), "has ctx");
+});
+
+test("diff: parseDiff returns null for non-diff text", async () => {
+  const ml = await import("../lib/tui/components/MessagesList.mjs");
+  assert.equal(ml.parseDiff("just some plain output text"), null);
+  assert.equal(ml.parseDiff(null), null);
+  assert.equal(ml.parseDiff(""), null);
+  // Only one + line → not diff-like
+  assert.equal(ml.parseDiff("a\nb\n+only one add"), null);
+});
+
+test("diff: tool card renders colored diff lines when result is a diff", async () => {
+  const { renderToString } = await import("ink");
+  const React = (await import("react")).default;
+  const ml = await import("../lib/tui/components/MessagesList.mjs");
+  const diffResult = "@@ -1 +1 @@\n-old value\n+new value";
+  const out = renderToString(React.createElement(ml.MessagesList, {
+    messages: [{ role: "tool", text: "🔧 edit", status: "ok", resultText: diffResult }],
+    maxLines: 40,
+  }));
+  assert.ok(out.includes("old value") && out.includes("new value"), `diff lines shown: ${out}`);
+});
+
+// ── Context % / cost HUD ──────────────────────────────────────────────────────
+
+test("model-meta: computeUsage returns ctx% + cost for known model", async () => {
+  const mm = await import("../lib/tui/model-meta.mjs");
+  const r = mm.computeUsage({ inTok: 64_000, outTok: 1_000 }, "deepseek-chat");
+  assert.ok(r.ctxPct != null, "ctxPct present");
+  assert.equal(r.ctxPct, 50, "64k of 128k = 50%");
+  assert.ok(r.cost > 0, "cost > 0");
+});
+
+test("model-meta: computeUsage returns nulls for unknown model", async () => {
+  const mm = await import("../lib/tui/model-meta.mjs");
+  const r = mm.computeUsage({ inTok: 1000, outTok: 100 }, "totally-unknown-model-xyz");
+  assert.equal(r.ctxPct, null);
+  assert.equal(r.cost, null);
+});
+
+test("model-meta: fmtCost formats dollars sensibly", async () => {
+  const mm = await import("../lib/tui/model-meta.mjs");
+  assert.equal(mm.fmtCost(0), "$0");
+  assert.equal(mm.fmtCost(null), null);
+  assert.ok(mm.fmtCost(0.0042).startsWith("$0.004"), "sub-cent → 4 decimals");
+  assert.ok(mm.fmtCost(12.345).startsWith("$12.3"), "dollars → 2 decimals");
+});
+
+test("status line: renders ctx% + cost + queue count", async () => {
+  const { renderToString } = await import("ink");
+  const React = (await import("react")).default;
+  const sl = await import("../lib/tui/components/StatusLine.mjs");
+  const out = renderToString(React.createElement(sl.StatusLine, {
+    busy: false, inTok: 100, outTok: 10, ctxPct: 42, cost: 0.0125, queueCount: 3,
+  }));
+  assert.ok(out.includes("ctx 42%"), `ctx% shown: ${out}`);
+  assert.ok(out.includes("队列 3"), `queue count shown: ${out}`);
+  assert.ok(out.includes("≈$"), `cost shown: ${out}`);
+  // Unknown model → ctx —, no queue
+  const unknown = renderToString(React.createElement(sl.StatusLine, { busy: false, ctxPct: null, queueCount: 0 }));
+  assert.ok(unknown.includes("ctx —"), "unknown → ctx —");
+  assert.ok(!unknown.includes("队列"), "no queue → no marker");
+});
