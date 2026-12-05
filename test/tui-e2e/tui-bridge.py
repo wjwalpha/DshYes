@@ -13,9 +13,15 @@ Phases (one pty session, run in order; 3rd arg selects, default "SXP"):
                   must inject it via session/prompt mode:"steer" (dump shows
                   "↪ 已转向" — or "已改为排队" if the turn ended first) and the
                   turn must still finish ("本轮耗时").
-  X  xml tree   — "!cat /tmp/dshyes-xml-sample.xml" makes the agent run a shell
-                  command whose stdout is pure XML; the tool result must render
-                  as a tree (dump contains the label form `item (id="1"`).
+  X  xml tree   — pure-XML tool results must render as a tree (label form
+                  `item (id="1" type="note")`). Two samples exercise the fold
+                  budget live: 20 top-level child blocks → block-count fold
+                  "… +8 行"; one 30-line child block → per-block fold
+                  "… +19 行". Ctrl+O between the two turns expands the first
+                  card (full 21 lines, marker gone). Samples are written to
+                  /tmp .sh scripts (cat heredoc) the model runs via bash —
+                  read would wrap results in a non-XML shell, and transcribing
+                  long inline echoes is lossy.
   P  plan mode  — "/plan" (forwarded to the gateway command registry), then a
                   task prompt; the model should eventually call the plan-exit
                   tool, whose review question arrives as a host waterfall frame
@@ -109,13 +115,37 @@ try:
         dump("s-done")
         print(f"[S] turn finished: {done}")
 
-    # --- Phase X: XML tool tree ---
+    # --- Phase X: XML tool tree (render + fold budget + Ctrl+O expand) ---
     if "X" in PHASES:
-        # 强制 bash + echo：read 工具会给结果包 JSON/行号壳（非纯 XML），bash 成功时 stdout 是裸输出。
-        sendline("用 bash 工具执行这条命令，不要用 read 工具：echo '<result status=\"ok\"><items><item id=\"1\" type=\"note\">alpha</item><item id=\"2\" type=\"note\">beta</item></items><count>2</count></result>'")
-        done = wait_for("本轮耗时", 120)
-        drain(3); dump("x-tool")
-        print(f"[X] turn finished: {done}")
+        # 纯 XML 工具结果必须走 bash：read 工具会给结果包 JSON 参数行 + <path>/<type>/
+        # <content> 壳 + 行号（以 { 开头），树门控（以 < 开头）不触发；bash 成功时 stdout 是裸输出。
+        # 大样例写成 .sh（cat heredoc）让模型执行——模型只跑不转写，长 inline echo 易被截断改写。
+        xml1 = '<result status="ok">\n' + "".join(
+            f'  <item id="{i}" type="note">note{i}</item>\n' for i in range(1, 21)
+        ) + "</result>\n"
+        xml2 = "<report>\n<body>\n" + "".join(f"line{i}\n" for i in range(30)) + "</body>\n</report>\n"
+        for path, body in (("/tmp/dshyes-xml-x1.sh", xml1), ("/tmp/dshyes-xml-x2.sh", xml2)):
+            with open(path, "w") as f:
+                f.write("#!/usr/bin/env bash\ncat <<'EOF'\n" + body + "EOF\n")
+        # X1：20 个顶级子块 > 12 → 块数折叠 head6 + "… +8 行" + tail6（与 xmltree 单测同算术）。
+        # 完成信号同 X2：用 X1 独有的折叠标记，避免命中前序轮次重绘出的陈旧"本轮耗时"。
+        sendline("用 bash 工具执行 bash /tmp/dshyes-xml-x1.sh，不要用 read 工具，执行后只回复：好")
+        got = wait_for("… +8 行", 150)
+        drain(5); dump("x-tool")
+        print(f"[X] tree rendered: {got}")
+        # Ctrl+O → expanded（完整 21 行、折叠标记消失）；再按两次（expanded→hidden→collapsed）
+        # 让 X2 的卡片回到折叠态渲染。
+        send(b"\x0f"); drain(2); dump("x-expanded")
+        print("[X] expanded dumped")
+        send(b"\x0f"); drain(1)
+        send(b"\x0f"); drain(2); dump("x-cycle")   # back to collapsed; dump also clears the buffer
+        # X2：单个子块 31 行 > 12 → 块内折叠 head6 + "… +19 行" + tail6。
+        # 完成信号用折叠标记本身：上一轮的"本轮耗时"会随每次全屏重绘留在视口里，
+        # wait_for 会立刻命中陈旧标记（首轮 X1 无此问题——之前没有任何完成行）。
+        sendline("用 bash 工具执行 bash /tmp/dshyes-xml-x2.sh，不要用 read 工具，执行后只回复：好")
+        got = wait_for("… +19 行", 150)
+        drain(5); dump("x2-tool")
+        print(f"[X] block-fold rendered: {got}")
 
     # --- Phase P: plan-mode review ---
     if "P" in PHASES:
