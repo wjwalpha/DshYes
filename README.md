@@ -32,15 +32,17 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 - **提问卡**：`ask_user_question` 在 TUI 内渲染交互卡片——数字键 / 方向键选择、Enter 提交、✅ / ⚠️ 状态（与 web 端同一 $events 通道，实时应答）
 - **turn 控制**：Esc / Ctrl+C 取消运行中的 turn；双击 Ctrl+C 退出
 - **会话管理**：Launchpad 会话列表（过滤 / 搜索 / 置顶）、`--session <id>` 直连、切会话加载微信式历史、fork / export / delete / rename
-- **模型切换**：`/model`、`/use`
-- **斜杠命令**：`/sessions` `/launchpad` `/new` `/resume` `/clear` `/export` `/delete` `/fork` `/pin` `/title` `/status` `/cost` `/theme` `/lang` `/vim` `/agentview` `/compact` `/details` `/settings` `/setup` `/about` `/help` 等
+- **模型切换**：`/model` 键盘选择器（↑↓ 选模型 → Enter → 推理强度二级 → Enter 确认，Esc 逐级返回；与当前相同提示"已是当前模型"）、`/model <provider/model>` 直切、`/use`（dsh-tui parity）
+- **斜杠命令**：`/sessions` `/launchpad` `/new` `/resume` `/clear` `/export` `/delete` `/fork` `/pin` `/title` `/status` `/cost` `/theme` `/lang` `/vim` `/agentview` `/compact` `/details` `/settings` `/setup` `/about` `/skill:<名称>` `/help` 等
 - **shell 模式**：`! <命令>` 在对话里直接跑 shell 命令
 - **自定义命令**：项目文档（project files）展开
 - **输入体验**：QueueDock 排队输入、工具 diff 预览、ctx% / cost HUD、@file mentions、历史搜索、vim 模式、像素鲸鱼（dsh-tui parity）
 - **计划面板**：`todo/write` 事件渲染 📋 计划条（✓ 完成 / ● 进行中 / ○ 待办），turn 开始自动重置，切会话从历史回填（dsh-tui parity）
 - **转录细节**：`/details` 面板或 Ctrl+O 三档循环切换工具卡片（折叠预览 / 展开全文 / 隐藏）+ 推理内容显隐（dsh-tui parity）
-- **会话引用**：`@` 候选包含其他会话（sessionReferenceResolver），↑↓ 选择 / Enter·Tab 确认 / 数字键直选，插入后提交时自动注入该会话近期消息摘要（dsh-tui parity）
+- **会话引用**：`@` 候选包含其他会话（sessionReferenceResolver），↑↓ 选择 / Enter·Tab 确认 / 数字键直选，插入后提交时自动注入该会话近期消息摘要，消息流中渲染为 🔗 引用卡（dsh-tui parity）
 - **上下文压缩**：`/compact` 调网关 commands/execute（未挂载压缩服务时明确提示），compaction 事件实时显示
+- **技能调用**：`/skill:<名称> [说明]` 手动载入技能——`/skill:` 列出可用技能，读取正文以 `<skill>` 块注入对话（对齐 dsh-tui skill-invocation；未提供正文路径的技能按原文发送，由模型自行载入）
+- **XML 工具输出**：工具结果为纯 XML 时渲染为树状结构（标签层级 + 属性值，超 12 行子节点折叠为 `… +N 行`，Ctrl+O 展开全文；对齐 dsh-tui xml-tool-output）
 
 ### 页面优化层 · 移动 / LAN 适配
 

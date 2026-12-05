@@ -38,7 +38,7 @@ dshyes/                       # git 仓库（main 分支）
 ├── client/                   Web UI SDK 源码（14 个 feature 目录，构建时拼接为单文件 bundle）
 ├── lib/                      服务端 + TUI 源码（见下）
 ├── scripts/build-client.mjs  客户端构建脚本（client/ → lib/remote/client.js）
-├── test/                     tui-unit / tui-extra / tui-smoke 单测；cancel-live / stream-live 真网关 E2E
+├── test/                     tui-unit / tui-extra / tui-smoke / sessionref / skillcmd / xmltree 单测；cancel-live / stream-live 真网关 E2E
 ├── cordis.patch.yml          profile patch（本包的注入 marker 条目）
 ├── package.json              npm 清单 + DSH peerDeps（唯一入口声明）
 ├── README.md / STRUCTURE.md / NOTICE.md / LICENSE
@@ -150,8 +150,8 @@ dshyes/                       # git 仓库（main 分支）
 
 ### 模块
 
-- **组件**（`components/`）：`Launchpad`（会话列表 overlay，Esc/ctrl+c 关闭）/ `SessionsList` / `MessagesList`（`toolVisibility`/`showReasoning` 渲染期过滤 + 工具卡三档）/ `AgentView` / `PromptInput`（含 `locked`：提问卡显示期间 ↑↓ 不进输入历史；@ 候选合并 session mentions；候选列表打开时 ↑↓ 选择（环绕）、Enter/Tab 确认、1-9 数字直选）/ `QuestionCard` / `TodoPanel`（📋 计划条）/ `DetailsOverlay`（转录细节面板，↑↓/Tab/Esc）/ `StatusLine` / `Header` / `SidePanel` / `HistorySearch` / `SetupWizard` / `Whale`（像素鲸鱼）
-- **支撑库**：`client.mjs`（网关客户端；含 `commandsExecute` / `commandsList` / `sessionReferenceCandidates`）/ `sessionref.mjs`（dsh-session: 引用 URI 编解码 + mention 解析，对齐 @deepseek-ai/dsh-session-reference wire format）/ `debug.mjs`（`DSHYES_TUI_DEBUG=1` → `/tmp/tui-debug.log` 全链路日志）/ `sessions.mjs` / `history.mjs` / `settings.mjs` / `editor.mjs` / `mention.mjs`（@file）/ `project-files.mjs`（自定义命令）/ `markdown.mjs` / `model-meta.mjs`（token/cost）/ `tool-args.mjs`（JSON-string 工具参数解析）/ `notify.mjs` / `i18n.mjs` / `themes.mjs` / `styles.mjs` / `vim.mjs` / `whale*.mjs`
+- **组件**（`components/`）：`Launchpad`（会话列表 overlay，Esc/ctrl+c 关闭）/ `SessionsList` / `MessagesList`（`toolVisibility`/`showReasoning` 渲染期过滤 + 工具卡三档；UserMessage 把 @session 引用/摘要头渲染为 🔗 引用卡、`<skill>` 块渲染为技能卡；ToolMessage 纯 XML 结果走 `xmltree` 树渲染）/ `AgentView` / `PromptInput`（含 `locked`：提问卡显示期间 ↑↓ 不进输入历史；@ 候选合并 session mentions；候选列表打开时 ↑↓ 选择（环绕）、Enter/Tab 确认、1-9 数字直选）/ `QuestionCard` / `TodoPanel`（📋 计划条）/ `DetailsOverlay`（转录细节面板，↑↓/Tab/Esc）/ `ModelOverlay`（模型/推理强度两级选择器，Enter 确认 · Esc 逐级返回，`exitOnCtrlC:false` 下 Ctrl+C 语义归 App）/ `StatusLine` / `Header` / `SidePanel` / `HistorySearch` / `SetupWizard` / `Whale`（像素鲸鱼）
+- **支撑库**：`client.mjs`（网关客户端；含 `commandsExecute` / `commandsList` / `sessionReferenceCandidates` / `modelCatalog` / `skillsList`）/ `sessionref.mjs`（dsh-session: 引用 URI 编解码 + mention 解析，对齐 @deepseek-ai/dsh-session-reference wire format）/ `skillcmd.mjs`（`/skill:` 解析 + `<skill>` 块渲染，对齐 dsh-tui skill-invocation）/ `xmltree.mjs`（零依赖 XML 树渲染 + 折叠预算，对齐 dsh-tui xml-tool-output）/ `debug.mjs`（`DSHYES_TUI_DEBUG=1` → `/tmp/tui-debug.log` 全链路日志）/ `sessions.mjs` / `history.mjs` / `settings.mjs` / `editor.mjs` / `mention.mjs`（@file）/ `project-files.mjs`（自定义命令）/ `markdown.mjs` / `model-meta.mjs`（token/cost）/ `tool-args.mjs`（JSON-string 工具参数解析）/ `notify.mjs` / `i18n.mjs` / `themes.mjs` / `styles.mjs` / `vim.mjs` / `whale*.mjs`
 
 ### 约束（历史决策，勿违反）
 
