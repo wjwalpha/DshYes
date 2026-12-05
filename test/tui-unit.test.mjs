@@ -170,6 +170,29 @@ test("prompt input: suggestionStartIndex keeps selection visible", async () => {
   }
 });
 
+test("prompt input: moveSelection wraps within list bounds", async () => {
+  const pi = await import("../lib/tui/components/PromptInput.mjs");
+  assert.equal(pi.moveSelection(1, -1, 3), 0);   // down from nothing → first
+  assert.equal(pi.moveSelection(1, 0, 3), 1);
+  assert.equal(pi.moveSelection(1, 2, 3), 0);    // wrap
+  assert.equal(pi.moveSelection(-1, -1, 3), 2);  // up from nothing → last
+  assert.equal(pi.moveSelection(-1, 0, 3), 2);   // wrap
+  assert.equal(pi.moveSelection(-1, 2, 3), 1);
+  assert.equal(pi.moveSelection(1, 99, 3), 0);   // stale selection → first
+  assert.equal(pi.moveSelection(1, 0, 0), -1);   // empty list
+});
+
+test("prompt input: quickPick maps digits 1-9, rejects others", async () => {
+  const pi = await import("../lib/tui/components/PromptInput.mjs");
+  assert.equal(pi.quickPick("1", 5), 0);
+  assert.equal(pi.quickPick("3", 5), 2);
+  assert.equal(pi.quickPick("9", 5), -1);  // indexes nothing → fall through
+  assert.equal(pi.quickPick("0", 5), -1);
+  assert.equal(pi.quickPick("a", 5), -1);
+  assert.equal(pi.quickPick("", 5), -1);
+  assert.equal(pi.quickPick("12", 5), -1);
+});
+
 test("history: maps user/assistant events and skips tool/job events", async () => {
   const { historyFromRecords } = await import("../lib/tui/history.mjs");
   const records = [

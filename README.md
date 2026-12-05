@@ -39,7 +39,7 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 - **输入体验**：QueueDock 排队输入、工具 diff 预览、ctx% / cost HUD、@file mentions、历史搜索、vim 模式、像素鲸鱼（dsh-tui parity）
 - **计划面板**：`todo/write` 事件渲染 📋 计划条（✓ 完成 / ● 进行中 / ○ 待办），turn 开始自动重置，切会话从历史回填（dsh-tui parity）
 - **转录细节**：`/details` 面板或 Ctrl+O 三档循环切换工具卡片（折叠预览 / 展开全文 / 隐藏）+ 推理内容显隐（dsh-tui parity）
-- **会话引用**：`@` 候选包含其他会话（sessionReferenceResolver），选中后注入该会话近期消息摘要进 prompt（dsh-tui parity）
+- **会话引用**：`@` 候选包含其他会话（sessionReferenceResolver），↑↓ 选择 / Enter·Tab 确认 / 数字键直选，插入后提交时自动注入该会话近期消息摘要（dsh-tui parity）
 - **上下文压缩**：`/compact` 调网关 commands/execute（未挂载压缩服务时明确提示），compaction 事件实时显示
 
 ### 页面优化层 · 移动 / LAN 适配
