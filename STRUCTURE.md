@@ -38,7 +38,7 @@ dshyes/                       # git 仓库（main 分支）
 ├── client/                   Web UI SDK 源码（14 个 feature 目录，构建时拼接为单文件 bundle）
 ├── lib/                      服务端 + TUI 源码（见下）
 ├── scripts/build-client.mjs  客户端构建脚本（client/ → lib/remote/client.js）
-├── test/                     tui-unit / tui-extra / tui-smoke / sessionref / skillcmd / xmltree 单测；cancel-live / stream-live 真网关 E2E
+├── test/                     tui-unit / tui-extra / tui-smoke / sessionref / skillcmd / xmltree 单测；cancel-live / stream-live 真网关 E2E；tui-e2e/ pty 真 TUI E2E（/model、/skill:、Ctrl+C）
 ├── cordis.patch.yml          profile patch（本包的注入 marker 条目）
 ├── package.json              npm 清单 + DSH peerDeps（唯一入口声明）
 ├── README.md / STRUCTURE.md / NOTICE.md / LICENSE
@@ -170,10 +170,16 @@ node scripts/build-client.mjs          # 重新生成 lib/remote/client.js（byt
 find lib bin -name '*.mjs' -exec node --check {} \;
 
 # 单测（无需网关）：
-node --test test/tui-unit.test.mjs test/tui-extra.test.mjs test/tui-smoke.test.mjs
+node --test test/*.test.mjs
 
 # 真网关 E2E（需 dsh web 在跑 + 一个测试会话）：
 node --test test/cancel-live.mjs test/stream-live.mjs
+
+# pty 真 TUI E2E（fork 专用会话驱动整条键盘链路；见 test/tui-e2e/README.md）：
+node test/tui-e2e/fork-session.mjs fork <参照会话id>
+python3 test/tui-e2e/tui-parity.py <fork-id> /tmp/tui-e2e-out
+python3 test/tui-e2e/tui-ctrlc.py <fork-id> /tmp/tui-e2e-out
+node test/tui-e2e/fork-session.mjs delete <fork-id>
 ```
 
 **重要不变量**

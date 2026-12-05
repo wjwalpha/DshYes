@@ -4,3 +4,4 @@ node_modules/
 .dshyes/
 dist/
 *.tgz
+__pycache__/
