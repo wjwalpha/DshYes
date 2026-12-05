@@ -29,11 +29,11 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 纯本地客户端（ink + React），复用 systemd 上跑的 web 服务，不启动自己的 host / profile。
 
 - **对话**：per-token 真流式（`session/follow` WebSocket）；推理与文本分卡片；工具调用状态卡（running → ✓ / error）；工具与 turn 耗时标签
-- **提问卡**：`ask_user_question` 在 TUI 内渲染交互卡片——数字键 / 方向键选择、Enter 提交、✅ / ⚠️ 状态（与 web 端同一 $events 通道，实时应答）
+- **提问卡**：`ask_user_question` 在 TUI 内渲染交互卡片——数字键 / 方向键选择、Enter 提交、✅ / ⚠️ 状态（与 web 端同一 $events 通道，实时应答）；宿主 waterfall frame（计划评审等不走 tool/call 的提问）同样经此卡片应答
 - **turn 控制**：Esc / Ctrl+C 取消运行中的 turn；双击 Ctrl+C 退出
 - **会话管理**：Launchpad 会话列表（过滤 / 搜索 / 置顶）、`--session <id>` 直连、切会话加载微信式历史、fork / export / delete / rename
 - **模型切换**：`/model` 键盘选择器（↑↓ 选模型 → Enter → 推理强度二级 → Enter 确认，Esc 逐级返回；与当前相同提示"已是当前模型"）、`/model <provider/model>` 直切、`/use`（dsh-tui parity）
-- **斜杠命令**：`/sessions` `/launchpad` `/new` `/resume` `/clear` `/export` `/delete` `/fork` `/pin` `/title` `/status` `/cost` `/theme` `/lang` `/vim` `/agentview` `/compact` `/details` `/settings` `/setup` `/about` `/skill:<名称>` `/help` 等
+- **斜杠命令**：`/sessions` `/launchpad` `/new` `/resume` `/clear` `/export` `/delete` `/fork` `/pin` `/title` `/status` `/cost` `/theme` `/lang` `/vim` `/agentview` `/compact` `/details` `/settings` `/setup` `/about` `/skill:<名称>` `/plan` `/help` 等；未识别的斜杠命令转发网关命令注册表执行（如 `/plan` 由网关 plan-mode 注册）
 - **shell 模式**：`! <命令>` 在对话里直接跑 shell 命令
 - **自定义命令**：项目文档（project files）展开
 - **输入体验**：QueueDock 排队输入、工具 diff 预览、ctx% / cost HUD、@file mentions、历史搜索、vim 模式、像素鲸鱼（dsh-tui parity）
@@ -43,6 +43,8 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 - **上下文压缩**：`/compact` 调网关 commands/execute（未挂载压缩服务时明确提示），compaction 事件实时显示
 - **技能调用**：`/skill:<名称> [说明]` 手动载入技能——`/skill:` 列出可用技能，读取正文以 `<skill>` 块注入对话（对齐 dsh-tui skill-invocation；未提供正文路径的技能按原文发送，由模型自行载入）
 - **XML 工具输出**：工具结果为纯 XML 时渲染为树状结构（标签层级 + 属性值，超 12 行子节点折叠为 `… +N 行`，Ctrl+O 展开全文；对齐 dsh-tui xml-tool-output）
+- **转向（steering）**：忙时（turn 运行中）发新消息不再静默丢弃，而是经 `session/prompt mode:"steer"` 注入当前步骤（↪ 转向卡显示；网关不支持转向时自动退回排队；对齐 dsh-tui steering）
+- **计划评审**：`/plan` 进入计划模式后，模型提交计划时宿主 frame 渲染 📋 计划评审卡——计划全文灰框、批准项绿色高亮，Enter 即经 $events 通道应答放行（对齐 dsh-plan-mode）
 
 ### 页面优化层 · 移动 / LAN 适配
 
