@@ -129,7 +129,7 @@ dshyes/                       # git 仓库（main 分支）
 
 纯 HTTP/WebSocket 客户端（ink 7 + React 19），复用 systemd 上跑的 web 服务，**不启动自己的 host / profile**。
 
-入口链：`bin/dshyes.mjs tui [--session <id>]` → `index.mjs`（token 读取 / 参数解析）→ `App.mjs`（主应用组件树）。
+入口链：`bin/dshyes.mjs tui [--session <id>]`（参数解析）→ `App.mjs`（主应用组件树；token / cookie 经 `client.mjs` 的 `readToken` / `getSharedCookie`）。
 
 ### 连接与身份（核心架构，勿破坏）
 

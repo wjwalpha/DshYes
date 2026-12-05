@@ -400,13 +400,8 @@ switch (cmd) {
     await cmdUninstall();
     break;
   case "tui": {
-    if (opts.legacy) {
-      const { runTui } = await import("../lib/tui/index.mjs");
-      await runTui({ session: opts.session });
-    } else {
-      const { runApp } = await import("../lib/tui/App.mjs");
-      await runApp({ sessionId: opts.session });
-    }
+    const { runApp } = await import("../lib/tui/App.mjs");
+    await runApp({ sessionId: opts.session });
     break;
   }
   case "start":
