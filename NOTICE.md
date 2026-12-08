@@ -52,9 +52,10 @@
 - **审批（y/n）留在 web 端**：dshyes 走 HTTP 网关，而 `$events` 通道没有转发的审批事件；进程内 dsh-tui 直调 `conv.answerApproval()` 的做法无法照搬，双 owner 抢答还会互相干扰。
 - **Shift+Enter 换行搁置**：终端无法区分单独的 Shift+Enter 与普通 Enter，做了也是坏体验。Enter 行为由通用设置（`dshyes-general.json`）里的模式开关决定。
 
-## 6. 会话恢复 / EasyRewrite 孤儿会话（运维侧）
+## 6. 地图插件开发遇到的问题（2026-12-08，fb8b6e4 → 5063f91 → 7d9a84a → a6d03f3）
 
-- **现象**：从 EasyRewrite 快照库恢复的历史会话（`~/.dsh/dsh-easyrewrite/…/v2.zstd` 复制回 `~/.dsh/sessions/`）在 `/sessions` 列表里没有标题、找不到。
-- **根因**：快照文件恢复了，但投影缓存（projection cache）没建，title 为空。
-- **解法**：对该会话调一次 `sessionState` / `sessionFollow` 触发投影重建，标题即出现。
-- **注意**：超长历史会话（input ≥ 256000 tokens）恢复后只能翻看、不能续聊（网关直接报 CONTEXT_WINDOW_EXCEEDED）。
+- **define-tool 布尔 additionalProperties 连坐（5063f91）**：`define-tool.js` 的 outputSchema 把 `additionalProperties:false` 误当 `{type:"json"}` 标记路径转成 `{}`，DSH `assertSupportedJsonSchema` 要求布尔 → registerRouteTools 抛 JsonSchemaError → 插件 apply 在 host.js:202 中断，map 路由与 archive 被**连坐跳过**（重启后 /dshyes/api/map/* 401 的根因）。解法：布尔直通 + `registerAll` 逐族 try/catch 隔离——注册失败只降级 map 工具，路由照常、apply 不中断。教训：一个工具 schema 错误能带崩整个插件 apply，族级隔离必须有；「重启后路由 401」先查 apply 是否中途抛错。
+- **路线卡破图裸奔（7d9a84a）**：TurnRouteCard 只把 `imageFailed`/`onImageError` 接在第一条路线上，同卡第二条起静态地图加载失败时没有兜底回调。解法：按条目记录失败下标，哪张失败只哪张退自绘示意图。教训：多条目卡片必须逐条接兜底，不能只接第一条。
+- **远程入口 404（a6d03f3）**：`ctx.webServer` 的 prefix/exact 路由表只挂本地监听器（127.0.0.1:8999）；远程访问入口（8998，/__remote 认证）不走它 → `/dshyes/api/map/*` 远程全 404，卡片破图。解法：同一套 handler 再挂一份到 exact Connection Fetch 路由（`/api/dshyes.map.config`、`/api/dshyes.map.staticmap`）——本地 /api 桥与远程入口都经共享 Fetch handler 分发它（非 owner 403，卡片退自绘示意图）。教训：**排查 HTTP 问题必须按用户实际使用的入口测**——当时只测 8999 全 200，用户浏览器走的是 8998。
+- **key 不出服务端**：高德 key 只落 `~/.dsh/.dshyes/dshyes-general.json`；浏览器只加载 `/api/dshyes.map.staticmap` 的本地图片，由宿主代理去取高德；没配 key / 配额超限 / 路由未加载 → 图片加载失败 → 卡片自动退自绘示意图，不裸破图。
+- **未解小毛病**：驾车路线卡渲染两遍（疑似槽位注册两次，`client/maptools/index.js` 的 registerTurnRouteCard :1092/:1103/:1130），不影响功能，待碍事再修。
