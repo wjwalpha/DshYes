@@ -4,9 +4,11 @@
 		// ported code:
 		//   /home/wjw/.dsh/profiles/web/node_modules/dsh-map-tools/client/client.js
 		// Adaptations (deliberate, everything else is byte-faithful):
-		//   · config fetches go through the bundle's `request()` helper
-		//     (→ /dshyes/api/map/config) instead of a bare fetch to
-		//     /dsh-map-tools/config; the server summary uses dshyes flat keys
+		//   · config fetches go through the exact Connection Fetch route
+		//     /api/dshyes.map.config (reachable from local AND remote entries)
+		//     instead of the bundle's `request()` helper (→ /dshyes/api/map/config,
+		//     webServer prefix table = local listener only, 401 on remote);
+		//     the server summary uses dshyes flat keys
 		//     (mapProvider / hasMapAmapKey / mapTimeoutMs / configPath).
 		//   · the bundle/legacy settings-card seats (registerCard/registerOne) are
 		//     dropped — dshyes registers its own `settings.section` instead.
@@ -91,10 +93,27 @@
 				var message = error !== null && error !== undefined && error.message !== undefined ? error.message : error
 				return String(message)
 			}
+			/** 设置卡数据通道：exact Connection Fetch 路由（/api/dshyes.map.config），
+			 *  本地与远程访问入口都经共享 Fetch handler 分发。旧 request() 走
+			 *  /dshyes/api 前缀表（只挂本地监听器），远程入口 401 → 「无法读取地图配置」。 */
+			function mapRequest(init) {
+				return fetch('/api/dshyes.map.config', {
+					cache: 'no-store',
+					credentials: 'same-origin',
+					...init,
+				}).then(async function (response) {
+					var body = await response.json().catch(function () { return null })
+					if (!response.ok) {
+						var err = body !== null && typeof body === 'object' && 'error' in body ? body.error : null
+						throw new Error(typeof err === 'string' && err.length > 0 ? err : 'HTTP ' + response.status)
+					}
+					return body
+				})
+			}
 			var mapApi = {
-				mapLoad: async function () { return await request('/map/config'); },
+				mapLoad: async function () { return await mapRequest(); },
 				mapSave: async function (patch) {
-					return await request('/map/config', {
+					return await mapRequest({
 						method: 'POST',
 						headers: { 'content-type': 'application/json' },
 						body: JSON.stringify(patch),
