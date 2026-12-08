@@ -186,7 +186,7 @@ test("client staticMapUrl + decimateLine", () => {
   assert.deepEqual(thin[0], many[0]);
   assert.deepEqual(thin[2], many[9]);
   const url = P.staticMapUrl([[116.4, 39.9], [116.6, 40.05]], { requestW: 1024, requestH: 512 });
-  assert.ok(url.startsWith("/dshyes/api/map/staticmap?w=1024&h=512&v=2&line="));
+  assert.ok(url.startsWith("/api/dshyes.map.staticmap?w=1024&h=512&v=2&line="));
   assert.ok(url.includes(encodeURIComponent("116.4,39.9;116.6,40.05")));
 });
 

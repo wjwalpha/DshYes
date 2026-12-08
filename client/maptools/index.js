@@ -15,7 +15,8 @@
 		//   · credit line names dshyes / github.com/wjwalpha/DshYes.
 		//   · turn-tail registration id is 'dshyes-turn-routes' so it cannot
 		//     collide with the old plugin's id while both bundles are loaded.
-		//   · static-map image URL points at /dshyes/api/map/staticmap.
+		//   · static-map image URL points at /api/dshyes.map.staticmap (exact
+		//     Connection Fetch route: reachable from local AND remote entries).
 		// Everything lives inside one IIFE so the bundle's shared factory scope
 		// keeps zero new top-level names; only `__maptools` is exported to apply.
 		var __maptools = (function () {
@@ -501,10 +502,12 @@
 			 * 向宿主路由要静态地图的 URL。真地图（含高德绘制的路线与起终点标注）
 			 * 由**宿主**去取——key 不出服务端，浏览器只加载一张本地图片。宿主没配
 			 * key、配额超限、或路由未加载时，图片加载失败 → 卡片自动退回自绘示意图。
+			 * 走 /api 精确 Fetch 路由（非 webServer 前缀表）：本地与远程访问入口
+			 * 都经共享 Fetch handler 分发这一通道。
 			 */
 			function staticMapUrl(line, frame) {
 				var compact = decimateLine(line, 120).map(function (p) { return p[0] + ',' + p[1] }).join(';')
-				return '/dshyes/api/map/staticmap?w=' + frame.requestW + '&h=' + frame.requestH
+				return '/api/dshyes.map.staticmap?w=' + frame.requestW + '&h=' + frame.requestH
 					+ '&v=' + MAP_URL_VERSION
 					+ '&line=' + encodeURIComponent(compact)
 			}
