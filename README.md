@@ -19,6 +19,7 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 
 - **Home Assistant 集成**：14 个 `ha_*` 工具（实体 / 状态 / 历史 / 服务调用 / 区域 / 设备 / 模板 / 场景 / 仪表盘 / 等待状态 / 通知 / 天气…），`ha_call_service` 按服务域白名单拦截 + 敏感工具逐次审批，`ha_dashboard` 对话内渲染仪表盘卡片
 - **语音输入**：云端 ASR（OpenAI 兼容接口），input 区录音按钮 + 设置页
+- **地图工具**：高德 / OSM 双源地图与路线规划——驾车·公交·步行·骑行路线卡（静态地图图片 + 高德深链 + 分段指引）、地理编码 / 反地理编码 / POI 搜索；设置页一键配置，Key 只存服务端、浏览器只见"已配置"状态
 - **模型配置编辑器**：Web UI 内编辑模型配置（partial-merge 保存、sglang `supportsDeveloperRole` 兼容、服务端探测）
 - **归档管理器**：设置页 + 侧栏双入口；归档与恢复（单条 / 整工作区 / 跨项目批量）、全文检索与预览、收藏与闲置整理、孤儿子代理清理；8 国内置语言
 - **会话管理**：重命名 / 导出（NDJSON）/ 删除
@@ -92,7 +93,7 @@ dshyes tui [--session <id>]
 
 - `dshyes.json` — 远程入口状态（hosts / port / sessionDays / publicUrl / auth）
 - `voice-asr.json` — 云端 ASR 配置（url / model / language）
-- `dshyes-general.json` — 跨设备通用设置（Enter 键模式、Home Assistant：`haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`）
+- `dshyes-general.json` — 跨设备通用设置（Enter 键模式、Home Assistant：`haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`、地图：`mapProvider` / `mapAmapKey` / `mapTimeoutMs`）
 - `dshyes.log` / `web.log` — 服务日志；`web.log` 含 `dsh web: <url>?token=<token>` 行（每次 dsh web 启动追加），`dshyes tui` 据此拿 token
 
 ## 安全
@@ -108,6 +109,7 @@ dshyes tui [--session <id>]
 
 - **[dsh-tui](https://github.com/dsh-tui/dsh-tui)**（MIT）—— `dshyes tui` 的功能与交互参照对象。像素鲸鱼头部的渲染路径（LogoV2）、per-token 流式行为、段落/换行的排版约定、`!` shell 模式、`.claude/commands` 自定义命令、主题设计语言、双击 Ctrl+C 退出等均参照或移植自该项目。范围说明：只对齐社区版 dsh-tui 插件的功能与 UI，不实现官方 dsh-tui-plugin，也不做 DSH core 的全面集成。
 - **[dsh-ui-whale](https://github.com/lhh010/dsh-ui-whale)** by @lhh010（BSD-3-Clause）—— 像素鲸鱼的美术素材来源。动画帧（25×40 字符网格）由其手绘 Excel  artwork 转换而来；分层 sprite 合成语义（摆尾 / 拍鳍 / 爱心 / 睡眠 Z / 眨眼可独立并行）移植自其 `src/client/sprite.ts`；`scripts/verify-whale-idle.mjs` 保证与原插件逐像素一致。原始版权说明保留在 `lib/tui/whaleFrames.mjs` / `lib/tui/whaleLayers.mjs` 文件头。
+- **[dsh-map-tools](https://github.com/HorusJiang/dsh-map-tools)** by @HorusJiang（MIT）—— 地图工具的功能与实现参照对象。路线 / 地理编码 / POI 工具、高德与 OSM/OSRM 双源客户端、静态地图与路线卡片渲染（含回合尾部折叠）移植自其 v0.7.4；dshyes 侧改动：配置改存 `dshyes-general.json` 并走 `/dshyes/api/map/config`、去掉回环围栏与 `?open=true`、设置卡改用 dshyes 字典与样式约定。
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)**（`@deepseek-ai/dsh`）—— dshyes 所扩展的宿主平台：Web GUI、会话 / 模型 / 审批 RPC、`$events` 提问卡通道均来自 DSH 本身；提问卡的应答语义参照其官方 web 客户端实现。
 
 ## 许可

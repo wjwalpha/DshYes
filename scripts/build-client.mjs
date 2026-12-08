@@ -18,6 +18,7 @@
 //   ui-optimization/        UI optimization features: pinch-guard, model-editor, keyboard, swipe, lightbox, session-menu
 //   apply/                  apply(), exports, closing wrapper
 //   homeassistant/          Home Assistant integration (server tools + client dashboard)
+//   maptools/               Amap/OSM map tools (ported from dsh-map-tools v0.7.4)
 //
 // The build overwrites the bundle unconditionally. If you edit lib/remote/client.js
 // directly it will be silently replaced on the next build — make the change in
@@ -45,6 +46,7 @@ const PARTS = [
   "ui-optimization/lightbox/index.js",
   "ui-optimization/session-menu/index.js",
   "homeassistant/index.js",
+  "maptools/index.js",
   "apply/index.js",
 ];
 

@@ -35,7 +35,7 @@ dshyes tui ──(HTTP + WebSocket)──→ 同一个 DSH host
 ```
 dshyes/                       # git 仓库（main 分支）
 ├── bin/dshyes.mjs            CLI 入口：服务管理 + tui 子命令（--port/--bind/--force/--unit-only/--session）
-├── client/                   Web UI SDK 源码（14 个 feature 目录，构建时拼接为单文件 bundle）
+├── client/                   Web UI SDK 源码（15 个 feature 目录，构建时拼接为单文件 bundle）
 ├── lib/                      服务端 + TUI 源码（见下）
 ├── scripts/build-client.mjs  客户端构建脚本（client/ → lib/remote/client.js）
 ├── test/                     tui-unit / tui-extra / tui-smoke / sessionref / skillcmd / xmltree / qdetail 单测；cancel-live / stream-live 真网关 E2E；tui-e2e/ pty 真 TUI E2E（/model、/skill:、Ctrl+C、steering、XML 树、plan 评审）
@@ -45,7 +45,7 @@ dshyes/                       # git 仓库（main 分支）
 └── node_modules/             （gitignored）
 ```
 
-## 客户端：`client/`（14 个 feature 目录）
+## 客户端：`client/`（15 个 feature 目录）
 
 浏览器侧代码。**不构建为独立产物，而是拼接成单文件** `lib/remote/client.js`，由 DSH Web 壳通过 `window.__ModuleLoader__.load({id:"dshyes", factory})` 加载。
 
@@ -64,6 +64,7 @@ dshyes/                       # git 仓库（main 分支）
 | `ui-optimization/lightbox/` | 图片 lightbox |
 | `ui-optimization/session-menu/` | 会话长按菜单（export / delete / rename） |
 | `homeassistant/` | 家庭智能仪表盘聊天节点（`haDashboardView` + `haDashboardDefinition` + `initHaDashboard`） |
+| `maptools/` | 地图工具客户端（移植自 dsh-map-tools v0.7.4，MIT）：`__maptools` IIFE——设置卡 `MapSection` + 导航图标 + 路线工具卡 + 回合尾部静态地图（含 `__pure` 纯函数出口，供 `test/maptools.test.mjs` 直测发布分片） |
 | `apply/` | `apply(ctx)` 主入口 + exports（`{apply, inject}`）+ 关闭 wrapper |
 
 **约束**
@@ -84,6 +85,7 @@ dshyes/                       # git 仓库（main 分支）
 | `imggen/` | ComfyUI 生图（t2i/i2i）：buildT2iGraph / buildI2iGraph / pollForImages / uploadReferenceImage |
 | `sessions/` | 会话 file-content / rename / export / delete（walk `.dsh/sessions/<group>/<session>`） |
 | `homeassistant/` | 家庭智能集成：`homeassistant.js`（HTTP+WS client）+ `dashboard.js`（快照卡片）+ `config.js`（readHaSettings）+ `tools.js`（14 个 ha_* 工具）+ `index.js`（applyHa：装配 + tools/pre-execute 审批门） |
+| `maptools/` | 地图工具（移植自 dsh-map-tools v0.7.4，MIT）：`clients/`（amap / osrm / nominatim / photon）+ `tools/`（routes / geocode / poi）+ `config.js`（readMapSettings / mapConfigSummary / applyMapConfigPatch，key 只落 `dshyes-general.json`）+ `config-route.js` / `staticmap-route.js` + `types.js` / `geo.js`；`index.js` 导出 `applyMapTools(ctx)`（工具注册 + webServer exact 路由 + 保存后 live 重建） |
 | `api/read-body.js` | `readBody(req)` 共用小工具 |
 | `remote/host.js` | **vendored 远程入口**（登录页、scrypt 认证、防爆破、转发），不动 |
 | `remote/client.js` | Web UI SDK bundle（构建产物，**不要手改**） |
@@ -114,6 +116,8 @@ dshyes/                       # git 仓库（main 分支）
 | `/dshyes/api/session/rename` | `createSessionRenameHandler`（POST） |
 | `/dshyes/api/session/export` | `createSessionExportHandler`（GET） |
 | `/dshyes/api/session/delete` | `createSessionDeleteHandler`（POST） |
+| `/dshyes/api/map/config` | `createMapConfigHandler`（GET 摘要不回显 key / POST 白名单补丁 + live 重建工具） |
+| `/dshyes/api/map/staticmap` | `createStaticMapHandler`（GET 路线静态地图图片，key 留在服务端） |
 
 **末尾 prefix（最后注册，兜底转发）**
 
@@ -124,6 +128,8 @@ dshyes/                       # git 仓库（main 分支）
 所有 prefix 端点由 `ctx.webServer.register({kind:"prefix", …})` 注册，exact 端点由 `ctx.inject` 注册。
 
 **Home Assistant 没有 HTTP 端点** —— 14 个 `ha_*` 工具通过 `ctx.tools.register(defineTool({...}))` 注册，审批门通过 `ctx.on("tools/pre-execute", ...)` 挂载；设置写入 `~/.dsh/.dshyes/dshyes-general.json` 的 `haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`。
+
+**地图工具没有专属设置文件** —— 路线/地理编码/POI 工具同样经 `ctx.tools.register` 注册（`applyMapTools`，`lib/host.js` 装配）；provider / key / 超时写入 `dshyes-general.json` 的 `mapProvider` / `mapAmapKey` / `mapTimeoutMs`，`/dshyes/api/general` 的 GET 会剥掉 `mapAmapKey`（key 只经 `/dshyes/api/map/config` 暴露 `hasMapAmapKey` 布尔）。
 
 ## 终端 TUI：`lib/tui/`
 
@@ -150,7 +156,7 @@ dshyes/                       # git 仓库（main 分支）
 
 ### 模块
 
-- **组件**（`components/`）：`Launchpad`（会话列表 overlay，Esc/ctrl+c 关闭）/ `SessionsList` / `MessagesList`（`toolVisibility`/`showReasoning` 渲染期过滤 + 工具卡三档；UserMessage 把 @session 引用/摘要头渲染为 🔗 引用卡、`<skill>` 块渲染为技能卡、转向消息渲染为 ↪ 转向卡；ToolMessage 纯 XML 结果走 `xmltree` 树渲染）/ `AgentView` / `PromptInput`（含 `locked`：提问卡显示期间 ↑↓ 不进输入历史；@ 候选合并 session mentions；候选列表打开时 ↑↓ 选择（环绕）、Enter/Tab 确认、1-9 数字直选）/ `QuestionCard`（也承接宿主 waterfall frame 建卡——plan 评审不走 tool/call；📋 计划评审：q.detail 灰框全文、intent.approve 绿色高亮）/ `TodoPanel`（📋 计划条）/ `DetailsOverlay`（转录细节面板，↑↓/Tab/Esc）/ `ModelOverlay`（模型/推理强度两级选择器，Enter 确认 · Esc 逐级返回，`exitOnCtrlC:false` 下 Ctrl+C 语义归 App）/ `StatusLine` / `Header` / `SidePanel` / `HistorySearch` / `SetupWizard` / `Whale`（像素鲸鱼）
+- **组件**（`components/`）：`Launchpad`（会话列表 overlay，Esc/ctrl+c 关闭）/ `SessionsList` / `MessagesList`（`toolVisibility`/`showReasoning` 渲染期过滤 + 工具卡三档；UserMessage 把 @session 引用/摘要头渲染为 🔗 引用卡、`<skill>` 块渲染为技能卡、转向消息渲染为 ↪ 转向卡；ToolMessage 纯 XML 结果走 `xmltree` 树渲染）/ `AgentView` / `PromptInput`（含 `locked`：提问卡显示期间 ↑↓ 不进输入历史；@ 候选合并 session mentions；候选列表打开时 ↑↓ 选择（环绕）、Enter/Tab 确认、1-9 数字直选）/ `QuestionCard`（也承接宿主 waterfall frame 建卡——plan 评审不走 tool/call；📋 计划评审：q.detail 灰框全文、intent.approve 绿色高亮）/ `TodoPanel`（📋 计划条）/ `DetailsOverlay`（转录细节面板，↑↓/Tab/Esc）/ `ModelOverlay`（模型/推理强度两级选择器，Enter 确认 · Esc 逐级返回，`exitOnCtrlC:false` 下 Ctrl+C 语义归 App）/ `StatusLine` / `SidePanel` / `HistorySearch` / `SetupWizard` / `Whale`（像素鲸鱼）
 - **支撑库**：`client.mjs`（网关客户端；含 `commandsExecute` / `commandsList` / `sessionReferenceCandidates` / `modelCatalog` / `skillsList`）/ `sessionref.mjs`（dsh-session: 引用 URI 编解码 + mention 解析，对齐 @deepseek-ai/dsh-session-reference wire format）/ `skillcmd.mjs`（`/skill:` 解析 + `<skill>` 块渲染，对齐 dsh-tui skill-invocation）/ `xmltree.mjs`（零依赖 XML 树渲染 + 折叠预算，对齐 dsh-tui xml-tool-output）/ `qdetail.mjs`（问题卡 q.detail 本地化 zh→en 优先 + 80 行截断 + plan-review 判定）/ `debug.mjs`（`DSHYES_TUI_DEBUG=1` → `/tmp/tui-debug.log` 全链路日志）/ `sessions.mjs` / `history.mjs` / `settings.mjs` / `editor.mjs` / `mention.mjs`（@file）/ `project-files.mjs`（自定义命令）/ `markdown.mjs` / `model-meta.mjs`（token/cost）/ `tool-args.mjs`（JSON-string 工具参数解析）/ `notify.mjs` / `i18n.mjs` / `themes.mjs` / `styles.mjs` / `vim.mjs` / `whale*.mjs`
 
 ### 约束（历史决策，勿违反）
