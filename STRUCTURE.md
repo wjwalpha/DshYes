@@ -37,6 +37,7 @@ dshyes/                       # git 仓库（main 分支）
 ├── bin/dshyes.mjs            CLI 入口：服务管理 + tui 子命令（--port/--bind/--force/--unit-only/--session）
 ├── client/                   Web UI SDK 源码（15 个 feature 目录，构建时拼接为单文件 bundle）
 ├── lib/                      服务端 + TUI 源码（见下）
+├── daemon/watchdog.mjs       看门狗（源码）：dsh web HTTP 健康监视 + 假死 kill（重启由 dshyes.service 负责）；部署到 ~/.dsh/.dshyes/watchdog.js，见 README「看门狗」
 ├── scripts/build-client.mjs  客户端构建脚本（client/ → lib/remote/client.js）
 ├── test/                     tui-unit / tui-extra / tui-smoke / sessionref / skillcmd / xmltree / qdetail 单测；cancel-live / stream-live 真网关 E2E；tui-e2e/ pty 真 TUI E2E（/model、/skill:、Ctrl+C、steering、XML 树、plan 评审）
 ├── cordis.patch.yml          profile patch（本包的注入 marker 条目）

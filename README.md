@@ -89,12 +89,21 @@ dshyes tui [--session <id>]
 1. **用户权限阶段**：写 / 校验 `~/.dsh/.dshyes/dshyes.json`（0600，仅属主可读）
 2. **sudo 无头阶段**：校验端口未被占用 → 写 systemd unit（`/etc/systemd/system/dshyes.service`）→ daemon-reload → 开机自启
 
+### 看门狗（用户级 `dsh-watchdog.service`）
+
+系统级 `dshyes.service` 负责跑 `dsh web` 并在**进程退出**时重启（`Restart=on-failure`）；用户级 watchdog 补上 systemd 做不到的 **HTTP 级健康检查**：每 30s 探测本地端口（8999）与远程入口（dshyes.json 的 port），进程活着但连续 5 次探测不应答（约 2.5 分钟）且 dshyes.service 处于 active 时，SIGTERM（15s 不退则 SIGKILL），随后由 dshyes.service 自动拉起。仅远程入口不应答只告警不 kill（远程入口可在设置里关闭）。启动后 3 分钟宽限期内不做任何动作。
+
+- 源码：仓库 `daemon/watchdog.mjs`；部署：`cp daemon/watchdog.mjs ~/.dsh/.dshyes/watchdog.js && systemctl --user daemon-reload && systemctl --user restart dsh-watchdog`
+- 日志：`~/.dsh/.dshyes/watchdog.log`（超 256KB 自动截断保留尾部）
+- 注意：kill dsh web 会断开所有活跃会话，阈值因此刻意保守；进程已退出时 watchdog 不动手（那是 systemd 的职责）。
+
 ### 配置文件位置（`~/.dsh/.dshyes/`）
 
 - `dshyes.json` — 远程入口状态（hosts / port / sessionDays / publicUrl / auth）
 - `voice-asr.json` — 云端 ASR 配置（url / model / language）
 - `dshyes-general.json` — 跨设备通用设置（Enter 键模式、Home Assistant：`haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`、地图：`mapProvider` / `mapAmapKey` / `mapTimeoutMs`）
 - `dshyes.log` / `web.log` — 服务日志；`web.log` 含 `dsh web: <url>?token=<token>` 行（每次 dsh web 启动追加），`dshyes tui` 据此拿 token
+- `watchdog.js` / `watchdog.log` — 看门狗脚本（由仓库 `daemon/watchdog.mjs` 部署而来）及其日志（见上「看门狗」）
 
 ## 安全
 
