@@ -25,52 +25,33 @@
 			}), "dshyes: dictionaries");
 			const t = ctx.locale.bind(LOCALE_NS);
 			const api = createApi();
-			ctx.slots.inject("settings.section", () => ctx.slots.register({
-				name: "settings.section",
-				id: "dshyes",
-				order: 80,
-				label: () => t("nav"),
-				inject: () => ({
-					t,
-					...api
-				})
-			}, RemoteAccessSection));
-			ctx.slots.inject("settings.section.icon", () => ctx.slots.register({
-				name: "settings.section.icon",
-				id: "dshyes"
-			}, RemoteAccessNavIcon));
-		// dshyes voice-input settings — registered above the remote-access row
-		// (order 79 < 80) so it sits just above "dshyes远程配置" in the sidebar.
+		// One combined dshyes settings page: 通用/远程 + 语音 + 地图 stacked on a
+		// single "dshyes配置" sidebar entry (previously three separate rows:
+		// dshyes-map / dshyes-voice / dshyes). Each section keeps its own card
+		// title; order within the page: general/remote first, then voice, then map.
+		function DshYesSettingsPage(props) {
+			return react_jsx_runtime.jsxs(react_jsx_runtime.Fragment, {
+				children: [
+					react_jsx_runtime.jsx(RemoteAccessSection, props),
+					react_jsx_runtime.jsx(VoiceSection, props),
+					react_jsx_runtime.jsx(__maptools.Section, props)
+				]
+			});
+		}
 		ctx.slots.inject("settings.section", () => ctx.slots.register({
 			name: "settings.section",
-			id: "dshyes-voice",
-			order: 79,
-			label: () => t("voiceNav"),
+			id: "dshyes",
+			order: 80,
+			label: () => t("nav"),
 			inject: () => ({
 				t,
 				...api
 			})
-		}, VoiceSection));
+		}, DshYesSettingsPage));
 		ctx.slots.inject("settings.section.icon", () => ctx.slots.register({
 			name: "settings.section.icon",
-			id: "dshyes-voice"
-		}, VoiceNavIcon));
-		// dshyes map tools — 地图配置卡（provider/amapKey/超时）与导航图标。
-		// order 78：排在 dshyes 语音（79）与远程配置（80）之上。
-		ctx.slots.inject("settings.section", () => ctx.slots.register({
-			name: "settings.section",
-			id: "dshyes-map",
-			order: 78,
-			label: () => t("mapNav"),
-			inject: () => ({
-				t,
-				...api
-			})
-		}, __maptools.Section));
-		ctx.slots.inject("settings.section.icon", () => ctx.slots.register({
-			name: "settings.section.icon",
-			id: "dshyes-map"
-		}, __maptools.NavIcon));
+			id: "dshyes"
+		}, RemoteAccessNavIcon));
 		// Mic button: registered via conversation.input.activity slot.
 		// The slot system handles mount/unmount, session switching, and positioning.
 		function initMicMount(ctx) {
