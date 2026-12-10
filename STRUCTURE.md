@@ -65,7 +65,7 @@ dshyes/                       # git 仓库（main 分支）
 | `ui-optimization/session-menu/` | 会话长按菜单（export / delete / rename） |
 | `homeassistant/` | 家庭智能仪表盘聊天节点（`haDashboardView` + `haDashboardDefinition` + `initHaDashboard`） |
 | `maptools/` | 地图工具客户端（移植自 dsh-map-tools v0.7.4，MIT）：`__maptools` IIFE——设置卡 `MapSection` + 导航图标 + 路线工具卡 + 回合尾部静态地图（含 `__pure` 纯函数出口，供 `test/maptools.test.mjs` 直测发布分片） |
-| `apply/` | `apply(ctx)` 主入口 + exports（`{apply, inject}`）+ 关闭 wrapper |
+| `apply/` | `apply(ctx)` 主入口 + exports（`{apply, inject}`）+ 关闭 wrapper；`DshYesSettingsPage` 把通用/远程（`RemoteAccessSection`）、语音（`VoiceSection`）、地图（`__maptools.Section`）堆叠成**单个**「dshyes配置」设置条目（不再是三个独立侧栏项） |
 
 **约束**
 
