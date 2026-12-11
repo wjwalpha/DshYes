@@ -23,6 +23,7 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 - **模型配置编辑器**：Web UI 内编辑模型配置（partial-merge 保存、sglang `supportsDeveloperRole` 兼容、服务端探测）
 - **归档管理器**：设置页 + 侧栏双入口；归档与恢复（单条 / 整工作区 / 跨项目批量）、全文检索与预览、收藏与闲置整理、孤儿子代理清理；8 国内置语言
 - **会话管理**：重命名 / 导出（NDJSON）/ 删除
+- **重启服务**：账号菜单（登录旁）「重启服务」项——等效终端 `dshyes restart` 但免密码：进程自己就是 `dshyes.service` 主进程且单元 `Restart=on-failure` 时直接退出由 systemd 拉起（RestartSec=5 后自动恢复），否则回退免密 sudo；点击后遮罩提示 + 轮询，服务回来自动刷新页面；本地 8999 与远程入口（手机）都可用
 - **生图**：`POST /dshyes/api/img-gen`（t2i / i2i，ComfyUI 后端，agent 调用，无 UI）
 
 ### 终端 TUI · `dshyes tui`

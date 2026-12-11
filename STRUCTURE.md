@@ -87,8 +87,9 @@ dshyes/                       # git 仓库（main 分支）
 | `sessions/` | 会话 file-content / rename / export / delete（walk `.dsh/sessions/<group>/<session>`） |
 | `homeassistant/` | 家庭智能集成：`homeassistant.js`（HTTP+WS client）+ `dashboard.js`（快照卡片）+ `config.js`（readHaSettings）+ `tools.js`（14 个 ha_* 工具）+ `index.js`（applyHa：装配 + tools/pre-execute 审批门） |
 | `maptools/` | 地图工具（移植自 dsh-map-tools v0.7.4，MIT）：`clients/`（amap / osrm / nominatim / photon）+ `tools/`（routes / geocode / poi）+ `config.js`（readMapSettings / mapConfigSummary / applyMapConfigPatch，key 只落 `dshyes-general.json`）+ `config-route.js` / `staticmap-route.js` + `types.js` / `geo.js`；`index.js` 导出 `applyMapTools(ctx)`（工具注册 + webServer exact 路由 + 保存后 live 重建） |
+| `restart/` | GUI「重启服务」：`index.js`（`createRestartHandler`：MainPID 自退出主路径 + `sudo -n systemctl` 回退 + 503 setup 提示；`injectRestartScript` 幂等注入 `<head>`）+ `menu-inject.js`（账号菜单插「重启服务」项 + 遮罩轮询 reload；客户端脚本，**不走 client/ 构建**，由 host 内联） |
 | `api/read-body.js` | `readBody(req)` 共用小工具 |
-| `remote/host.js` | **vendored 远程入口**（登录页、scrypt 认证、防爆破、转发），不动 |
+| `remote/host.js` | **vendored 远程入口**（登录页、scrypt 认证、防爆破、转发），不重构；API 放行名单与代理头只做过外科式增补（如 `/restart` 放行 + `x-dshyes-restart` 头转发） |
 | `remote/client.js` | Web UI SDK bundle（构建产物，**不要手改**） |
 | `archive/` | vendored 归档管理器（源自 `@michengai/dsh-archive-manager`，**不要重读 / 不要拆分**） |
 | `vendor/qrcode.js` | vendored QR encoder（MIT） |
@@ -119,6 +120,7 @@ dshyes/                       # git 仓库（main 分支）
 | `/dshyes/api/session/delete` | `createSessionDeleteHandler`（POST） |
 | `/dshyes/api/map/config` | `createMapConfigHandler`（GET 摘要不回显 key / POST 白名单补丁 + live 重建工具） |
 | `/dshyes/api/map/staticmap` | `createStaticMapHandler`（GET 路线静态地图图片，key 留在服务端） |
+| `/dshyes/api/restart` | `createRestartHandler`（POST + `x-dshyes-restart: 1` 头；MainPID 自退出 / sudo 回退 / 503 setup；远程入口放行名单已含 `/restart` 并转发该头） |
 
 **末尾 prefix（最后注册，兜底转发）**
 
