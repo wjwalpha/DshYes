@@ -19,8 +19,12 @@
 //
 // 环境变量：
 //   WATCHDOG_INTERVAL         探测间隔秒数（默认 30；测试可调小）
-//   DSH_LOCAL_PORT            dsh web 本地端口（默认 8999，与 dshyes.service 一致）
+//   DSH_LOCAL_PORT            dsh web 本地端口（默认读 dshyes.json 的 port+1，回退 8999）
 //   DSH_WEB_PORT              远程入口端口（默认读 dshyes.json 的 port，回退 8998）
+//
+// 端口约定（与 dshyes install --port 语义一致）：dshyes.json 的 port = 远程入口端口，
+// 本地 dsh web = port + 1。两者都从配置推导，且每个探测周期重读配置——
+// install --port 或设置页改端口后无需重启 watchdog，自动跟随。
 //   DSHYES_HOME               dshyes 配置目录（默认 $HOME/.dsh/.dshyes）
 //   WATCHDOG_LOG              日志文件（默认 $DSHYES_HOME/watchdog.log）
 //   WATCHDOG_FAIL_THRESHOLD   连续失败多少次后 kill（默认 5）
@@ -34,7 +38,16 @@ import { request } from "node:http";
 const HOME = process.env.HOME || "/root";
 const DSHYES_HOME = process.env.DSHYES_HOME || join(HOME, ".dsh", ".dshyes");
 const LOG_FILE = process.env.WATCHDOG_LOG || join(DSHYES_HOME, "watchdog.log");
-const LOCAL_PORT = Number(process.env.DSH_LOCAL_PORT || 8999);
+// 端口每轮从配置现读（readDshyesJson 是函数声明，提升可用）。env 覆盖仍最优先（测试/特殊部署）。
+function resolvePorts() {
+	const cfg = readDshyesJson();
+	const cfgPort = Number.isInteger(cfg.port) && cfg.port > 0 ? cfg.port : 0;
+	return {
+		localPort: Number(process.env.DSH_LOCAL_PORT || (cfgPort > 0 ? cfgPort + 1 : 8999)),
+		remotePort: Number(process.env.DSH_WEB_PORT || (cfgPort > 0 ? cfgPort : 8998)),
+		remoteEnabled: cfg.enabled !== false,
+	};
+}
 const INTERVAL_MS = Math.max(5, Number(process.env.WATCHDOG_INTERVAL || 30)) * 1000;
 const FAIL_THRESHOLD = Math.max(2, Number(process.env.WATCHDOG_FAIL_THRESHOLD || 5));
 const GRACE_MS = Number(process.env.WATCHDOG_GRACE_MS || 180000);
@@ -111,13 +124,14 @@ function dshyesMainPid() {
 let consecutiveFailures = 0;
 let lastHealthy = null; // null=未知 true=健康 false=不健康（状态翻转时记日志）
 
-async function checkOnce(remotePort, remoteEnabled) {
-	const localOk = await probePort(LOCAL_PORT);
+async function checkOnce(ports) {
+	const { localPort, remotePort, remoteEnabled } = ports;
+	const localOk = await probePort(localPort);
 	const remoteOk = remoteEnabled ? await probePort(remotePort) : null;
 
 	if (localOk) {
 		if (lastHealthy !== true) {
-			log(`healthy: local ${LOCAL_PORT} responding` + (remoteEnabled ? `, remote ${remotePort} ${remoteOk ? "responding" : "NOT responding"}` : ""));
+			log(`healthy: local ${localPort} responding` + (remoteEnabled ? `, remote ${remotePort} ${remoteOk ? "responding" : "NOT responding"}` : ""));
 		}
 		if (remoteEnabled && !remoteOk) {
 			log(`warn: dsh web 本地端口正常但远程入口 ${remotePort} 不应答（插件问题？仅告警，不触发 kill）`);
@@ -129,7 +143,7 @@ async function checkOnce(remotePort, remoteEnabled) {
 
 	consecutiveFailures += 1;
 	if (lastHealthy !== false) {
-		log(`unhealthy: local ${LOCAL_PORT} 无应答（连续第 ${consecutiveFailures}/${FAIL_THRESHOLD} 次）` + (remoteEnabled ? `, remote ${remotePort} ${remoteOk ? "仍在应答——异常组合" : "也无应答"}）` : ""));
+		log(`unhealthy: local ${localPort} 无应答（连续第 ${consecutiveFailures}/${FAIL_THRESHOLD} 次）` + (remoteEnabled ? `, remote ${remotePort} ${remoteOk ? "仍在应答——异常组合" : "也无应答"}）` : ""));
 	}
 	lastHealthy = false;
 
@@ -164,24 +178,22 @@ async function checkOnce(remotePort, remoteEnabled) {
 	lastHealthy = null;
 }
 
-const cfg = readDshyesJson();
-const remoteEnabled = cfg.enabled !== false;
-const remotePort = Number(process.env.DSH_WEB_PORT || cfg.port || 8998);
-
-log(`watchdog started: pid=${process.pid} local=${LOCAL_PORT} remote=${remotePort}(enabled=${remoteEnabled}) interval=${INTERVAL_MS / 1000}s threshold=${FAIL_THRESHOLD} grace=${GRACE_MS / 1000}s`);
+const bootPorts = resolvePorts();
+log(`watchdog started: pid=${process.pid} local=${bootPorts.localPort} remote=${bootPorts.remotePort}(enabled=${bootPorts.remoteEnabled}) interval=${INTERVAL_MS / 1000}s threshold=${FAIL_THRESHOLD} grace=${GRACE_MS / 1000}s`);
 
 const startedAt = Date.now();
 for (;;) {
 	await sleep(INTERVAL_MS);
 	try {
+		const ports = resolvePorts(); // 每轮现读配置：install --port / 设置页改端口后自动跟随，无需重启
 		if (Date.now() - startedAt < GRACE_MS) {
 			// 宽限期内只探测记录，不采取任何动作（避免误杀正在启动的服务器）。
-			const ok = await probePort(LOCAL_PORT);
-			if (!ok && lastHealthy !== false) { log(`grace: local ${LOCAL_PORT} 暂未应答（宽限期内不动作）`); lastHealthy = false; }
+			const ok = await probePort(ports.localPort);
+			if (!ok && lastHealthy !== false) { log(`grace: local ${ports.localPort} 暂未应答（宽限期内不动作）`); lastHealthy = false; }
 			else if (ok && lastHealthy !== true) { lastHealthy = true; consecutiveFailures = 0; }
 			continue;
 		}
-		await checkOnce(remotePort, remoteEnabled);
+		await checkOnce(ports);
 	} catch (e) {
 		log(`check-error: ${e && e.message ? e.message : String(e)}`);
 	}

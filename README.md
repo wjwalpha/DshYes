@@ -23,7 +23,7 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 - **模型配置编辑器**：Web UI 内编辑模型配置（partial-merge 保存、sglang `supportsDeveloperRole` 兼容、服务端探测）
 - **归档管理器**：设置页 + 侧栏双入口；归档与恢复（单条 / 整工作区 / 跨项目批量）、全文检索与预览、收藏与闲置整理、孤儿子代理清理；8 国内置语言
 - **会话管理**：重命名 / 导出（NDJSON）/ 删除
-- **重启服务**：账号菜单（登录旁）「重启服务」项——等效终端 `dshyes restart` 但免密码：进程自己就是 `dshyes.service` 主进程且单元 `Restart=on-failure` 时直接退出由 systemd 拉起（RestartSec=5 后自动恢复），否则回退免密 sudo；点击后遮罩提示 + 轮询，服务回来自动刷新页面；本地 8999 与远程入口（手机）都可用
+- **重启服务**：账号菜单（登录旁）「重启服务」项——等效终端 `dshyes restart` 但免密码：进程自己就是 `dshyes.service` 主进程且单元 `Restart=on-failure` 时直接退出由 systemd 拉起（RestartSec=5 后自动恢复），否则回退免密 sudo；点击后遮罩提示 + 轮询，服务回来自动刷新页面；本地入口与远程入口（手机）都可用
 - **生图**：`POST /dshyes/api/img-gen`（t2i / i2i，ComfyUI 后端，agent 调用，无 UI）
 
 ### 终端 TUI · `dshyes tui`
@@ -92,7 +92,7 @@ dshyes tui [--session <id>]
 
 ### 看门狗（用户级 `dsh-watchdog.service`）
 
-系统级 `dshyes.service` 负责跑 `dsh web` 并在**进程退出**时重启（`Restart=on-failure`）；用户级 watchdog 补上 systemd 做不到的 **HTTP 级健康检查**：每 30s 探测本地端口（8999）与远程入口（dshyes.json 的 port），进程活着但连续 5 次探测不应答（约 2.5 分钟）且 dshyes.service 处于 active 时，SIGTERM（15s 不退则 SIGKILL），随后由 dshyes.service 自动拉起。仅远程入口不应答只告警不 kill（远程入口可在设置里关闭）。启动后 3 分钟宽限期内不做任何动作。
+系统级 `dshyes.service` 负责跑 `dsh web` 并在**进程退出**时重启（`Restart=on-failure`）；用户级 watchdog 补上 systemd 做不到的 **HTTP 级健康检查**：每 30s 探测远程入口（dshyes.json 的 port）与本地端口（port+1）——两端口均由配置推导，`install --port` 改端口后自动跟随，进程活着但连续 5 次探测不应答（约 2.5 分钟）且 dshyes.service 处于 active 时，SIGTERM（15s 不退则 SIGKILL），随后由 dshyes.service 自动拉起。仅远程入口不应答只告警不 kill（远程入口可在设置里关闭）。启动后 3 分钟宽限期内不做任何动作。
 
 - 源码：仓库 `daemon/watchdog.mjs`；部署：`cp daemon/watchdog.mjs ~/.dsh/.dshyes/watchdog.js && systemctl --user daemon-reload && systemctl --user restart dsh-watchdog`
 - 日志：`~/.dsh/.dshyes/watchdog.log`（超 256KB 自动截断保留尾部）
