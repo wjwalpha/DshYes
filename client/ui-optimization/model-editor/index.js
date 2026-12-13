@@ -106,7 +106,7 @@
 					.then(function (r) { return r.json(); })
 					.then(function (d) {
 						if (d && d.ok) {
-							headroomDefault = d.default || 65536;
+							headroomDefault = (typeof d.default === "number") ? d.default : 65536;
 							headroomModels = d.models || [];
 							headroomLoaded = true;
 						}
@@ -159,9 +159,11 @@
 					var hrInp = existing.querySelector("." + MK + "_headroomIn");
 					if (hrInp && headroomLoaded && !hrInp.dataset.userDirty) {
 						var mid = findModelId(scope) || findModelId(document);
-						var v = lookupHeadroom(mid);
-						hrInp.placeholder = String(headroomDefault);
-						hrInp.value = v === null || v === undefined ? "" : String(v);
+						hrInp.placeholder = "未设置";
+						if (mid) {
+							var v = lookupHeadroom(mid);
+							hrInp.value = v === null || v === undefined ? "" : String(v);
+						}
 					}
 					return;
 				}
@@ -175,11 +177,11 @@
 				if (!inp) return;
 				inp.className = (inp.className ? inp.className + " " : "") + MK + "_headroomIn";
 				inp.value = "";
-				inp.placeholder = String(headroomLoaded ? headroomDefault : 65536);
+				inp.placeholder = "未设置";
 				inp.title = "压缩触发前为模型输出预留的 token 空间；留空 = 用默认值 " + (headroomLoaded ? headroomDefault : 65536);
 				var mid0 = findModelId(scope);
 				var v0 = lookupHeadroom(mid0);
-				if (v0 !== null && v0 !== undefined) inp.value = String(v0);
+				inp.value = (v0 !== null && v0 !== undefined) ? String(v0) : "";
 				inp.addEventListener("input", function () { inp.dataset.userDirty = "1"; });
 				container.insertBefore(clone, maxLab.nextSibling);
 				container.style.gridTemplateColumns = "repeat(3, minmax(0,1fr))";
