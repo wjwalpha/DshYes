@@ -3,6 +3,7 @@ import assert from "node:assert";
 import {
   parseCompactionHeadroom,
   setCompactionModelHeadroom,
+  setCompactionThresholdRatio,
   syncEmbeddedCompactionConfig,
 } from "../lib/provider-editor/index.js";
 
@@ -48,7 +49,7 @@ test("parse without modelPolicies yields empty models", () => {
 
 test("parse of an unrelated file yields defaults", () => {
   const info = parseCompactionHeadroom("- id: other\n  config:\n    a: 1\n");
-  assert.deepEqual(info, { default: null, models: [] });
+  assert.deepEqual(info, { default: null, ratio: null, models: [] });
 });
 
 test("upsert replaces the value of an existing entry", () => {
@@ -154,4 +155,15 @@ test("sync mirrors the saved top-level config into the preset-embedded block", (
 test("sync is a no-op when the markers are absent", () => {
   const yml = withPolicies([{ p: "local-llm", m: "Qwen4", h: 0 }]);
   assert.equal(syncEmbeddedCompactionConfig(yml), yml);
+});
+
+test("set/parse thresholdRatio and mirror it into the embedded block", () => {
+  let yml = withPolicies([{ p: "local-llm", m: "Qwen4", h: 0 }]);
+  assert.equal(parseCompactionHeadroom(yml).ratio, 0.42);
+  yml = setCompactionThresholdRatio(yml, 0.5);
+  assert.equal(parseCompactionHeadroom(yml).ratio, 0.5);
+  assert.throws(() => setCompactionThresholdRatio(yml, 1.5));
+  const synced = syncEmbeddedCompactionConfig(yml + "\n" + presetBlock);
+  const embedded = synced.split("# dshyes-embed-start")[1].split("# dshyes-embed-end")[0];
+  assert.match(embedded, /thresholdRatio: 0.5/);
 });
