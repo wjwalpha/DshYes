@@ -89,6 +89,7 @@
 			const [ratio, setRatio] = (0, react.useState)("");
 			const [ratioDefault, setRatioDefault] = (0, react.useState)(80);
 			const [ratioReady, setRatioReady] = (0, react.useState)(false);
+			const [ratioNotice, setRatioNotice] = (0, react.useState)(void 0);
 			(0, react.useEffect)(() => {
 				let live = true;
 				fetch("/dshyes/api/settings/compaction-headroom").then((r) => r.json()).then((d) => {
@@ -107,11 +108,11 @@
 				const raw = String(ratio).trim();
 				const pv = Number(raw);
 				if (!raw || !Number.isFinite(pv) || pv < 1 || pv > 99 || Math.floor(pv) !== pv) {
-					setNotice({ kind: "error", text: t("compactionRatioInvalid") });
+					setRatioNotice({ kind: "error", text: t("compactionRatioInvalid") });
 					return;
 				}
 				setBusy("ratio");
-				setNotice(void 0);
+				setRatioNotice(void 0);
 				fetch("/dshyes/api/settings/compaction-headroom", {
 					method: "PUT",
 					headers: { "Content-Type": "application/json" },
@@ -119,12 +120,12 @@
 				}).then((r) => r.json()).then((d) => {
 					if (d && d.ok === true) {
 						if (typeof d.thresholdRatio === "number") setRatio(String(Math.round(d.thresholdRatio * 100)));
-						setNotice({ kind: "ok", text: t("saved") });
+						setRatioNotice({ kind: "ok", text: t("saved") + "，重启 DSH 后生效" });
 					} else {
-						setNotice({ kind: "error", text: t("requestFailed", { error: (d && d.error) || "" }) });
+						setRatioNotice({ kind: "error", text: t("requestFailed", { error: (d && d.error) || "" }) });
 					}
 				}, () => {
-					setNotice({ kind: "error", text: t("requestFailed", { error: "" }) });
+					setRatioNotice({ kind: "error", text: t("requestFailed", { error: "" }) });
 				}).finally(() => {
 					setBusy(void 0);
 				});
@@ -348,6 +349,11 @@
 								onClick: saveRatio,
 								type: "button",
 								children: busy === "ratio" ? t("saving") : t("save")
+							}),
+							ratioNotice === void 0 ? null : /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+								className: ratioNotice.kind === "ok" ? SettingsTab_module_css_default.noticeOk : SettingsTab_module_css_default.noticeError,
+								role: ratioNotice.kind === "ok" ? "status" : "alert",
+								children: ratioNotice.text
 							})
 						]
 					}),
