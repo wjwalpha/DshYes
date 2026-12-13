@@ -13,7 +13,8 @@
 				["sessionMenu", function () { initSessionMenu(); }],
 				["micMount", function () { initMicMount(ctx); }],
 				["haDashboard", function () { initHaDashboard(ctx); }],
-				["mapTools", function () { __maptools.init(ctx); }]
+				["mapTools", function () { __maptools.init(ctx); }],
+				["tmeet", function () { initTmeet(ctx); }]
 			];
 			for (var i = 0; i < INITS.length; i++) {
 				try { INITS[i][1](); }

@@ -47,6 +47,7 @@ const PARTS = [
   "ui-optimization/session-menu/index.js",
   "homeassistant/index.js",
   "maptools/index.js",
+  "tmeet/index.js",
   "apply/index.js",
 ];
 
