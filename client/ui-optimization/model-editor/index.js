@@ -6,8 +6,6 @@
 			var headroomModels = [];
 			var headroomLoaded = false;
 			var headroomFetchedAt = 0;
-			var compactionRatio = null;
-			var compactionRatioDefault = 80;
 
 			function $$(sel, root) {
 				return Array.prototype.slice.call((root || document).querySelectorAll(sel));
@@ -113,8 +111,6 @@
 							headroomModels = d.models || [];
 							headroomLoaded = true;
 							headroomFetchedAt = Date.now();
-							compactionRatio = (typeof d.ratio === "number") ? d.ratio : null;
-							compactionRatioDefault = (typeof d.ratioDefault === "number") ? Math.round(d.ratioDefault * 100) : 80;
 						}
 					})
 					.catch(function () { /* keep defaults */ });
@@ -194,84 +190,9 @@
 				container.style.columnGap = "16px";
 			}
 
-			// 压缩触发比例（全局）：上下文用到这个百分比就触发压缩。
-			// 格式与 headroom 一致：克隆「最大输出」字段，放在 headroom 右边同一行。
-			function injectRatio() {
-				var maxLab = null;
-				var labels = $$("label");
-				for (var i = 0; i < labels.length; i++) {
-					if ((labels[i].textContent || "").indexOf("最大输出") !== -1) { maxLab = labels[i]; break; }
-				}
-				if (!maxLab) return;
-				var container = maxLab.parentElement;
-				if (!container) return;
-				var existing = container.querySelector("." + MK + "_ratio");
-				if (existing) {
-					var rInp = existing.querySelector("." + MK + "_ratioIn");
-					if (rInp && !rInp.dataset.userDirty) {
-						rInp.placeholder = String(compactionRatioDefault);
-						if (compactionRatio !== null) rInp.value = String(Math.round(compactionRatio * 100));
-					}
-					return;
-				}
-				var clone = maxLab.cloneNode(true);
-				clone.className = (clone.className ? clone.className + " " : "") + MK + "_ratio";
-				var span = clone.querySelector("span");
-				if (span) span.textContent = "压缩比例%";
-				var inp = clone.querySelector("input");
-				if (!inp) return;
-				inp.className = (inp.className ? inp.className + " " : "") + MK + "_ratioIn";
-				inp.value = "";
-				inp.placeholder = String(compactionRatioDefault);
-				if (compactionRatio !== null) {
-					inp.value = String(Math.round(compactionRatio * 100));
-				}
-				inp.title = "压缩触发比例（%）：上下文用到这个比例就触发压缩；默认 " + compactionRatioDefault;
-				inp.addEventListener("input", function () { inp.dataset.userDirty = "1"; });
-				var hr = container.querySelector("." + MK + "_headroom");
-				if (hr && hr.nextSibling) container.insertBefore(clone, hr.nextSibling);
-				else container.insertBefore(clone, maxLab.nextSibling);
-				container.style.gridTemplateColumns = "repeat(4, minmax(0,1fr))";
-				container.style.columnGap = "16px";
-			}
-
-			function readRatio() {
-				var rInp = document.querySelector("." + MK + "_ratioIn");
-				if (!rInp) return null;
-				var raw = (rInp.value || "").trim();
-				if (raw === "") return null;
-				var pv = Number(raw);
-				if (!isFinite(pv) || pv <= 0 || pv >= 100) {
-					toast("压缩比例必须是 1-99 的数字");
-					return undefined;
-				}
-				return Math.round(pv * 100) / 10000;
-			}
-
 			function saveHeadroomFields() {
-				var ratioVal = readRatio();
-				if (ratioVal === undefined) return;
 				var inputs = $$("." + MK + "_headroomIn");
-				if (inputs.length === 0 && ratioVal !== null) {
-					fetch("/dshyes/api/settings/compaction-headroom", {
-						method: "PUT",
-						headers: { "Content-Type": "application/json" },
-						body: JSON.stringify({ thresholdRatio: ratioVal }),
-					})
-						.then(function (r) { return r.json(); })
-						.then(function (d) {
-							if (d && d.ok) {
-								compactionRatio = ratioVal;
-								var rInp = document.querySelector("." + MK + "_ratioIn");
-								if (rInp) rInp.dataset.userDirty = "";
-								toast("压缩比例 已保存: " + Math.round(ratioVal * 100) + "%（重启 DSH 后生效）");
-							} else {
-								toast("压缩比例 保存失败: " + ((d && d.error) || "?"));
-							}
-						})
-						.catch(function (e) { toast("压缩比例 保存失败: " + e); });
-					return;
-				}
+				if (inputs.length === 0) return;
 				for (var i = 0; i < inputs.length; i++) {
 					(function (hrInp) {
 						var row = hrInp.closest("[class*='rowCard']") || hrInp.closest("div");
@@ -296,7 +217,7 @@
 									return fetch("/dshyes/api/settings/compaction-headroom", {
 										method: "PUT",
 										headers: { "Content-Type": "application/json" },
-										body: JSON.stringify({ provider: k[0], model: mid, headroomTokens: val, thresholdRatio: ratioVal }),
+										body: JSON.stringify({ provider: k[0], model: mid, headroomTokens: val }),
 									});
 								});
 							})
@@ -308,12 +229,7 @@
 									hrInp.value = val === null ? "" : String(val);
 									hrInp.placeholder = String(headroomDefault);
 									fetchHeadroom().then(function () {
-										compactionRatio = (ratioVal !== null) ? ratioVal : compactionRatio;
-										toast((val === null
-											? "headroom 已清除"
-											: "headroom 已保存: " + val)
-											+ (ratioVal !== null ? "，压缩比例 " + Math.round(ratioVal * 100) + "%" : "")
-											+ "（重启 DSH 后生效）");
+										toast((val === null ? "headroom 已清除" : "headroom 已保存: " + val) + "（重启 DSH 后生效）");
 									});
 								} else {
 									toast("headroom 保存失败: " + ((d && d.error) || "?"));
@@ -435,7 +351,6 @@
 				if (visible) {
 					injectImageCount();
 					injectHeadroom();
-					injectRatio();
 					// 编辑器可见时，数据超过 5s 自动重取，保证重开页面/外部改动后显示新值
 					if (headroomLoaded && Date.now() - headroomFetchedAt > 5000) fetchHeadroom();
 					var inp = document.querySelector("." + MK + "_imgCntIn");

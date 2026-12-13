@@ -86,6 +86,49 @@
 			const [notice, setNotice] = (0, react.useState)(void 0);
 			const [busy, setBusy] = (0, react.useState)(void 0);
 			const [copied, setCopied] = (0, react.useState)(void 0);
+			const [ratio, setRatio] = (0, react.useState)("");
+			const [ratioDefault, setRatioDefault] = (0, react.useState)(80);
+			const [ratioReady, setRatioReady] = (0, react.useState)(false);
+			(0, react.useEffect)(() => {
+				let live = true;
+				fetch("/dshyes/api/settings/compaction-headroom").then((r) => r.json()).then((d) => {
+					if (!live) return;
+					if (typeof d.ratio === "number") setRatio(String(Math.round(d.ratio * 100)));
+					if (typeof d.ratioDefault === "number") setRatioDefault(Math.round(d.ratioDefault * 100));
+					setRatioReady(true);
+				}, () => {
+					if (live) setRatioReady(true);
+				});
+				return () => {
+					live = false;
+				};
+			}, []);
+			const saveRatio = () => {
+				const raw = String(ratio).trim();
+				const pv = Number(raw);
+				if (!raw || !Number.isFinite(pv) || pv < 1 || pv > 99 || Math.floor(pv) !== pv) {
+					setNotice({ kind: "error", text: t("compactionRatioInvalid") });
+					return;
+				}
+				setBusy("ratio");
+				setNotice(void 0);
+				fetch("/dshyes/api/settings/compaction-headroom", {
+					method: "PUT",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify({ thresholdRatio: pv / 100 })
+				}).then((r) => r.json()).then((d) => {
+					if (d && d.ok === true) {
+						if (typeof d.thresholdRatio === "number") setRatio(String(Math.round(d.thresholdRatio * 100)));
+						setNotice({ kind: "ok", text: t("saved") });
+					} else {
+						setNotice({ kind: "error", text: t("requestFailed", { error: (d && d.error) || "" }) });
+					}
+				}, () => {
+					setNotice({ kind: "error", text: t("requestFailed", { error: "" }) });
+				}).finally(() => {
+					setBusy(void 0);
+				});
+			};
 			const [hosts, setHosts] = (0, react.useState)([]);
 			const [port, setPort] = (0, react.useState)("");
 			const [sessionDays, setSessionDays] = (0, react.useState)("");
@@ -262,6 +305,51 @@
 					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h3", {
 						className: SettingsTab_module_css_default.cardTitle,
 						children: t("generalTitle")
+					}),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
+						className: SettingsTab_module_css_default.card,
+						"aria-labelledby": `${baseId}-compactionRatio`,
+						children: [
+							/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
+								className: SettingsTab_module_css_default.cardTitle,
+								id: `${baseId}-compactionRatio`,
+								children: t("compactionRatioTitle")
+							}),
+							/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+								className: SettingsTab_module_css_default.statusRow,
+								children: t("compactionRatioHint")
+							}),
+							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+								className: SettingsTab_module_css_default.field,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("label", {
+										className: SettingsTab_module_css_default.label,
+										htmlFor: `${baseId}-compactionRatioInput`,
+										children: t("compactionRatioLabel")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("input", {
+										id: `${baseId}-compactionRatioInput`,
+										className: SettingsTab_module_css_default.input,
+										type: "number",
+										min: "1",
+										max: "99",
+										step: "1",
+										placeholder: String(ratioDefault),
+										"aria-label": t("compactionRatioTitle"),
+										disabled: !ratioReady,
+										value: ratio,
+										onChange: (event) => setRatio(event.target.value)
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+								className: SettingsTab_module_css_default.primary,
+								disabled: !ratioReady || busy === "ratio",
+								onClick: saveRatio,
+								type: "button",
+								children: busy === "ratio" ? t("saving") : t("save")
+							})
+						]
 					}),
 					/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
 						className: SettingsTab_module_css_default.card,
