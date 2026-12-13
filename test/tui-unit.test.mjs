@@ -418,6 +418,143 @@ test("stream→durable: chunked streaming finalizes in place, no duplicates, mul
   assert.equal(a1[2].finalized, true, "step2 assistant finalized");
 });
 
+// --- reconcile pagination (lib/tui/reconcile.mjs) ---
+
+// Faithful fake of the DSH session/events paginate() contract: budget counts
+// assistant/message events only, page = contiguous slice [cut, end),
+// hasMore = cut > 0, chronological records.
+function fakeSessionPage(log) {
+  return async function fetchPage({ throughSeq, beforeSeq, maxMessages }) {
+    const top = (throughSeq ?? log.length - 1) + 1;
+    const end = Math.min(top, beforeSeq ?? top);
+    let count = 0;
+    let cut = 0;
+    for (let i = end - 1; i >= 0; i--) {
+      if (log[i].type !== "assistant/message") continue;
+      count++;
+      if (count >= maxMessages) { cut = i; break; }
+    }
+    return { cursor: log.length - 1, records: log.slice(cut, end).map(e => ({ event: e })), hasMore: cut > 0 };
+  };
+}
+
+test("reconcile: collectFreshEvents paginates a long turn to completion", async () => {
+  const { collectFreshEvents } = await import("../lib/tui/reconcile.mjs");
+  const log = Array.from({ length: 300 }, (_, i) => ({ seq: i, type: "assistant/message" }));
+  let calls = 0;
+  const fetchPage = async (req) => { calls++; return fakeSessionPage(log)(req); };
+  const fresh = await collectFreshEvents(fetchPage, { afterSeq: 0, maxMessages: 50, maxPages: 20 });
+  assert.equal(fresh.length, 299, "every event newer than the watermark is collected (watermark exclusive)");
+  assert.deepEqual(fresh.map(r => r.event.seq), Array.from({ length: 299 }, (_, i) => i + 1), "chronological order");
+  assert.equal(calls, 6, "300 events / 50 per page = 6 backwards pages");
+});
+
+test("reconcile: collectFreshEvents stops at the watermark without over-fetching", async () => {
+  const { collectFreshEvents } = await import("../lib/tui/reconcile.mjs");
+  const log = Array.from({ length: 300 }, (_, i) => ({ seq: i, type: "assistant/message" }));
+  let calls = 0;
+  const fetchPage = async (req) => { calls++; return fakeSessionPage(log)(req); };
+  const fresh = await collectFreshEvents(fetchPage, { afterSeq: 250, maxMessages: 50, maxPages: 20 });
+  assert.equal(calls, 1, "one page already reached the watermark");
+  assert.deepEqual(fresh.map(r => r.event.seq), Array.from({ length: 49 }, (_, i) => 251 + i), "only seq > watermark");
+});
+
+test("reconcile: collectFreshEvents dedupes overlapping pages and caps runaway hosts", async () => {
+  const { collectFreshEvents } = await import("../lib/tui/reconcile.mjs");
+  // Adversarial host: same page forever, hasMore always true.
+  const stuck = async () => ({
+    cursor: 12,
+    records: [{ event: { seq: 10, type: "assistant/message" } }, { event: { seq: 11, type: "assistant/message" } }, { event: { seq: 12, type: "assistant/message" } }],
+    hasMore: true,
+  });
+  const fresh = await collectFreshEvents(stuck, { afterSeq: 0, maxMessages: 50, maxPages: 3 });
+  assert.deepEqual(fresh.map(r => r.event.seq), [10, 11, 12], "deduped by seq, bounded by maxPages");
+});
+
+test("reconcile: collectFreshEvents keeps partial results when a page fetch fails", async () => {
+  const { collectFreshEvents } = await import("../lib/tui/reconcile.mjs");
+  const log = Array.from({ length: 300 }, (_, i) => ({ seq: i, type: "assistant/message" }));
+  let calls = 0;
+  const fetchPage = async (req) => {
+    calls++;
+    if (calls === 2) throw new Error("gateway blip");
+    return fakeSessionPage(log)(req);
+  };
+  const fresh = await collectFreshEvents(fetchPage, { afterSeq: 0, maxMessages: 50, maxPages: 20 });
+  assert.equal(fresh.length, 50, "first page survived the mid-pagination failure");
+  assert.equal(fresh[0].event.seq, 250, "partial result is still the newest window");
+});
+
+test("reconcile: watermark flow is idempotent on multi-step turns (stream-alive and stream-died)", async () => {
+  // Replicates App.mjs: event-frame branch (handleEvent + maxSeenSeq bump)
+  // and the reconcile flow (collectFreshEvents afterSeq=maxSeenSeq).
+  const { collectFreshEvents } = await import("../lib/tui/reconcile.mjs");
+  const mkApplyDurable = () => {
+    let msgs = [];
+    const applyDurable = (role, text) => {
+      if (!text) return;
+      const cur = msgs;
+      const openIdx = [...cur].reverse().findIndex(m => m.role === role && !m.finalized);
+      if (openIdx !== -1) {
+        const next = [...cur];
+        next[cur.length - 1 - openIdx] = { ...next[cur.length - 1 - openIdx], text, finalized: true };
+        msgs = next;
+        return;
+      }
+      let lastIdx = -1;
+      for (let i = cur.length - 1; i >= 0; i--) if (cur[i].role === role) { lastIdx = i; break; }
+      if (lastIdx !== -1 && cur[lastIdx].text === text) return;
+      msgs = [...cur, { role, text, finalized: true }];
+    };
+    return { applyDurable, msgs: () => msgs };
+  };
+  // Durable log for a 2-step turn (seqs continue from a prior turn).
+  const log = [
+    { seq: 50, type: "turn/start" },
+    { seq: 51, type: "assistant/message", data: { message: { content: [{ type: "text", text: "step1 full" }] } } },
+    { seq: 52, type: "tool/call" },
+    { seq: 53, type: "assistant/message", data: { message: { content: [{ type: "text", text: "step2 full" }] } } },
+    { seq: 54, type: "turn/end" },
+  ];
+  const maxSeqBefore = 49;
+  const fetchPage = fakeSessionPage(log);
+  const runReconcile = async (maxSeenSeq) => {
+    const fresh = await collectFreshEvents(fetchPage, { afterSeq: maxSeenSeq, maxMessages: 50 });
+    return fresh.filter(r => ["assistant/message", "assistant/text", "message/assistant"].includes(r?.event?.type));
+  };
+
+  // A: stream consumed everything → reconcile must be a no-op (the old
+  //    maxMessages:30 re-poll duplicated step1+step2 here).
+  {
+    const { applyDurable, msgs } = mkApplyDurable();
+    let maxSeenSeq = maxSeqBefore;
+    for (const rec of log) { // stream event branch
+      if (rec.type === "assistant/message") applyDurable("assistant", rec.data.message.content[0].text);
+      if (rec.seq > maxSeenSeq) maxSeenSeq = rec.seq;
+    }
+    const fresh = await runReconcile(maxSeenSeq);
+    for (const rec of fresh) applyDurable("assistant", rec.event.data.message.content[0].text);
+    assert.equal(fresh.length, 0, "stream-alive: nothing left to reconcile");
+    assert.deepEqual(msgs().map(m => m.text), ["step1 full", "step2 full"], "no duplicates after reconcile");
+  }
+
+  // B: stream died after step 1 (maxSeenSeq=51) → reconcile lands only step 2.
+  {
+    const { applyDurable, msgs } = mkApplyDurable();
+    let maxSeenSeq = maxSeqBefore;
+    for (const rec of log) {
+      if (rec.seq > 51) break; // stream stopped here
+      if (rec.type === "assistant/message") applyDurable("assistant", rec.data.message.content[0].text);
+      if (rec.seq > maxSeenSeq) maxSeenSeq = rec.seq;
+    }
+    assert.equal(maxSeenSeq, 51, "watermark tracks last consumed seq");
+    const fresh = await runReconcile(maxSeenSeq);
+    assert.deepEqual(fresh.map(r => r.event.seq), [53], "only the missed assistant message");
+    for (const rec of fresh) applyDurable("assistant", rec.event.data.message.content[0].text);
+    assert.deepEqual(msgs().map(m => m.text), ["step1 full", "step2 full"], "missed step appended exactly once, in order");
+  }
+});
+
 test("tool card: multi-message list renders without joining name and detail", async () => {
   const { renderToString } = await import("ink");
   const React = (await import("react")).default;
