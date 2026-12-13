@@ -158,7 +158,7 @@
 				if (existing) {
 					var hrInp = existing.querySelector("." + MK + "_headroomIn");
 					if (hrInp && headroomLoaded && !hrInp.dataset.userDirty) {
-						var mid = findModelId(scope);
+						var mid = findModelId(scope) || findModelId(document);
 						var v = lookupHeadroom(mid);
 						hrInp.placeholder = String(headroomDefault);
 						hrInp.value = v === null || v === undefined ? "" : String(v);
