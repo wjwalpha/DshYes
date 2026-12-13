@@ -159,7 +159,7 @@
 					var hrInp = existing.querySelector("." + MK + "_headroomIn");
 					if (hrInp && headroomLoaded && !hrInp.dataset.userDirty) {
 						var mid = findModelId(scope) || findModelId(document);
-						hrInp.placeholder = "未设置";
+						hrInp.placeholder = String(headroomLoaded ? headroomDefault : 65536);
 						if (mid) {
 							var v = lookupHeadroom(mid);
 							hrInp.value = v === null || v === undefined ? "" : String(v);
@@ -177,7 +177,7 @@
 				if (!inp) return;
 				inp.className = (inp.className ? inp.className + " " : "") + MK + "_headroomIn";
 				inp.value = "";
-				inp.placeholder = "未设置";
+				inp.placeholder = String(headroomLoaded ? headroomDefault : 65536);
 				inp.title = "压缩触发前为模型输出预留的 token 空间；留空 = 用默认值 " + (headroomLoaded ? headroomDefault : 65536);
 				var mid0 = findModelId(scope);
 				var v0 = lookupHeadroom(mid0);
