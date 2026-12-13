@@ -5,6 +5,7 @@
 			var headroomDefault = 65536;
 			var headroomModels = [];
 			var headroomLoaded = false;
+			var headroomFetchedAt = 0;
 
 			function $$(sel, root) {
 				return Array.prototype.slice.call((root || document).querySelectorAll(sel));
@@ -109,6 +110,7 @@
 							headroomDefault = (typeof d.default === "number") ? d.default : 65536;
 							headroomModels = d.models || [];
 							headroomLoaded = true;
+							headroomFetchedAt = Date.now();
 						}
 					})
 					.catch(function () { /* keep defaults */ });
@@ -222,6 +224,9 @@
 							.then(function (d) {
 								if (d && d.ok) {
 									hrInp.dataset.userDirty = "";
+									// 立刻把已保存值写回输入框，不等下一次 tick
+									hrInp.value = val === null ? "" : String(val);
+									hrInp.placeholder = String(headroomDefault);
 									fetchHeadroom().then(function () {
 										toast(val === null
 											? "headroom 已清除（重启 DSH 后生效）"
@@ -347,6 +352,8 @@
 				if (visible) {
 					injectImageCount();
 					injectHeadroom();
+					// 编辑器可见时，数据超过 5s 自动重取，保证重开页面/外部改动后显示新值
+					if (headroomLoaded && Date.now() - headroomFetchedAt > 5000) fetchHeadroom();
 					var inp = document.querySelector("." + MK + "_imgCntIn");
 					if (inp && !inp.dataset.filled && configLoaded && configMaxImages) {
 						inp.value = String(configMaxImages);

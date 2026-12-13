@@ -3,6 +3,7 @@ import assert from "node:assert";
 import {
   parseCompactionHeadroom,
   setCompactionModelHeadroom,
+  syncEmbeddedCompactionConfig,
 } from "../lib/provider-editor/index.js";
 
 // Native dsh 0.3 compaction-basic entry, as stored in cordis.patch.yml.
@@ -121,4 +122,36 @@ test("set creates the modelPolicies section when missing", () => {
 
 test("set throws when the compaction-basic entry is absent", () => {
   assert.throws(() => setCompactionModelHeadroom("- id: other\n", "a", "b", 1));
+});
+
+// A preset override carrying the embedded compaction engine, marked so a GUI
+// save can mirror the top-level config into the copy sessions actually use.
+const presetBlock = [
+  "- id: preset-standard",
+  "  name: '@deepseek-ai/dsh-agent-preset'",
+  "  config:",
+  "    id: standard",
+  "    plugins:",
+  "      - id: compaction",
+  "        config:",
+  "          - id: compaction-basic",
+  "            config: # dshyes-embed-start",
+  "              thresholdRatio: 0.42",
+  "            name: '@deepseek-ai/dsh-compaction-basic'",
+  "            # dshyes-embed-end",
+].join("\n");
+
+test("sync mirrors the saved top-level config into the preset-embedded block", () => {
+  const yml = withPolicies([{ p: "local-llm", m: "Qwen4", h: 0 }]) + "\n" + presetBlock;
+  const saved = setCompactionModelHeadroom(yml, "local-llm", "Qwen4", 1234);
+  const synced = syncEmbeddedCompactionConfig(saved);
+  const embedded = synced.split("# dshyes-embed-start")[1].split("# dshyes-embed-end")[0];
+  assert.match(embedded, /headroomTokens: 1234/);
+  assert.match(embedded, /thresholdRatio: 0.42/);
+  assert.equal(syncEmbeddedCompactionConfig(synced), synced); // idempotent
+});
+
+test("sync is a no-op when the markers are absent", () => {
+  const yml = withPolicies([{ p: "local-llm", m: "Qwen4", h: 0 }]);
+  assert.equal(syncEmbeddedCompactionConfig(yml), yml);
 });
