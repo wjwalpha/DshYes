@@ -7,6 +7,7 @@
 			var headroomLoaded = false;
 			var headroomFetchedAt = 0;
 			var compactionRatio = null;
+			var compactionRatioDefault = 80;
 
 			function $$(sel, root) {
 				return Array.prototype.slice.call((root || document).querySelectorAll(sel));
@@ -113,6 +114,7 @@
 							headroomLoaded = true;
 							headroomFetchedAt = Date.now();
 							compactionRatio = (typeof d.ratio === "number") ? d.ratio : null;
+							compactionRatioDefault = (typeof d.ratioDefault === "number") ? Math.round(d.ratioDefault * 100) : 80;
 						}
 					})
 					.catch(function () { /* keep defaults */ });
@@ -206,9 +208,9 @@
 				var existing = container.querySelector("." + MK + "_ratio");
 				if (existing) {
 					var rInp = existing.querySelector("." + MK + "_ratioIn");
-					if (rInp && !rInp.dataset.userDirty && compactionRatio !== null) {
-						rInp.value = String(Math.round(compactionRatio * 100));
-						rInp.placeholder = String(Math.round(compactionRatio * 100));
+					if (rInp && !rInp.dataset.userDirty) {
+						rInp.placeholder = String(compactionRatioDefault);
+						if (compactionRatio !== null) rInp.value = String(Math.round(compactionRatio * 100));
 					}
 					return;
 				}
@@ -220,11 +222,11 @@
 				if (!inp) return;
 				inp.className = (inp.className ? inp.className + " " : "") + MK + "_ratioIn";
 				inp.value = "";
+				inp.placeholder = String(compactionRatioDefault);
 				if (compactionRatio !== null) {
 					inp.value = String(Math.round(compactionRatio * 100));
-					inp.placeholder = String(Math.round(compactionRatio * 100));
 				}
-				inp.title = "压缩触发比例（%）：上下文用到这个比例就触发压缩";
+				inp.title = "压缩触发比例（%）：上下文用到这个比例就触发压缩；默认 " + compactionRatioDefault;
 				inp.addEventListener("input", function () { inp.dataset.userDirty = "1"; });
 				var hr = container.querySelector("." + MK + "_headroom");
 				if (hr && hr.nextSibling) container.insertBefore(clone, hr.nextSibling);
