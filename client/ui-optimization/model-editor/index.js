@@ -2,6 +2,9 @@
 			var MK = "dshyes-enh";
 			var configLoaded = false;
 			var configMaxImages = 0;
+			var headroomDefault = 65536;
+			var headroomModels = [];
+			var headroomLoaded = false;
 
 			function $$(sel, root) {
 				return Array.prototype.slice.call((root || document).querySelectorAll(sel));
@@ -95,6 +98,130 @@
 					.catch(function (e) {
 						console.warn("[dshyes] save maxRequestImages failed:", e);
 					});
+			}
+
+			// ── headroom (compaction headroomTokens) ──────────────────────
+			function fetchHeadroom() {
+				return fetch("/dshyes/api/settings/compaction-headroom")
+					.then(function (r) { return r.json(); })
+					.then(function (d) {
+						if (d && d.ok) {
+							headroomDefault = d.default || 65536;
+							headroomModels = d.models || [];
+							headroomLoaded = true;
+						}
+					})
+					.catch(function () { /* keep defaults */ });
+			}
+
+			function lookupHeadroom(modelId) {
+				if (!modelId) return null;
+				for (var i = 0; i < headroomModels.length; i++) {
+					if (headroomModels[i].model === modelId) return headroomModels[i].headroomTokens;
+				}
+				return null;
+			}
+
+			function findModelId(scope) {
+				var labels = $$("label", scope || document);
+				for (var i = 0; i < labels.length; i++) {
+					if ((labels[i].textContent || "").indexOf("模型 ID") !== -1) {
+						var inp = labels[i].querySelector("input");
+						if (inp && inp.value && inp.value.trim()) return inp.value.trim();
+					}
+				}
+				var sum = (scope || document).querySelector("[class*='modelSummaryId']");
+				if (sum && sum.textContent.trim()) return sum.textContent.trim();
+				return "";
+			}
+
+			function injectHeadroom() {
+				var maxLab = null;
+				var labels = $$("label");
+				for (var i = 0; i < labels.length; i++) {
+					if ((labels[i].textContent || "").indexOf("最大输出") !== -1) { maxLab = labels[i]; break; }
+				}
+				if (!maxLab) return;
+				var container = maxLab.parentElement;
+				var scope = container || document;
+				var existing = scope.querySelector("." + MK + "_headroom") ||
+					document.querySelector("." + MK + "_headroom");
+				if (existing) {
+					var hrInp = existing.querySelector("." + MK + "_headroomIn");
+					if (hrInp && headroomLoaded && !hrInp.dataset.userDirty) {
+						var mid = findModelId(scope);
+						var v = lookupHeadroom(mid);
+						hrInp.placeholder = String(headroomDefault);
+						hrInp.value = v === null || v === undefined ? "" : String(v);
+					}
+					return;
+				}
+				if (!container) return;
+				var clone = maxLab.cloneNode(true);
+				var span = clone.querySelector("span");
+				if (span) span.textContent = "headroom";
+				var inp = clone.querySelector("input");
+				if (!inp) return;
+				inp.className = (inp.className ? inp.className + " " : "") + MK + "_headroomIn";
+				inp.value = "";
+				inp.placeholder = String(headroomLoaded ? headroomDefault : 65536);
+				inp.title = "压缩触发前为模型输出预留的 token 空间；留空 = 用默认值 " + (headroomLoaded ? headroomDefault : 65536);
+				var mid0 = findModelId(scope);
+				var v0 = lookupHeadroom(mid0);
+				if (v0 !== null && v0 !== undefined) inp.value = String(v0);
+				inp.addEventListener("input", function () { inp.dataset.userDirty = "1"; });
+				container.insertBefore(clone, maxLab.nextSibling);
+				container.style.gridTemplateColumns = "repeat(3, minmax(0,1fr))";
+			}
+
+			function saveHeadroomFields() {
+				var inputs = $$("." + MK + "_headroomIn");
+				for (var i = 0; i < inputs.length; i++) {
+					(function (hrInp) {
+						var row = hrInp.closest("[class*='rowCard']") || hrInp.closest("div");
+						var mid = findModelId(row) || findModelId(document);
+						if (!mid) return;
+						var raw = (hrInp.value || "").trim();
+						var val = null;
+						if (raw !== "") {
+							val = parseInt(raw, 10);
+							if (!isFinite(val) || val < 0) {
+								toast("headroom 必须是非负整数（留空 = 默认）");
+								return;
+							}
+						}
+						fetch("/dshyes/api/settings/llm-pi-ai")
+							.then(function (r) { return r.json(); })
+							.then(function (d) {
+								if (!d || !d.ok || !d.providers) throw new Error("no providers");
+								var k = Object.keys(d.providers);
+								if (k.length === 0) throw new Error("no routes");
+								return new Promise(function (resolve) { setTimeout(resolve, 800); }).then(function () {
+									return fetch("/dshyes/api/settings/compaction-headroom", {
+										method: "PUT",
+										headers: { "Content-Type": "application/json" },
+										body: JSON.stringify({ provider: k[0], model: mid, headroomTokens: val }),
+									});
+								});
+							})
+							.then(function (r) { return r.json(); })
+							.then(function (d) {
+								if (d && d.ok) {
+									hrInp.dataset.userDirty = "";
+									fetchHeadroom().then(function () {
+										toast(val === null
+											? "headroom 已清除（重启 DSH 后生效）"
+											: "headroom 已保存: " + val + "（重启 DSH 后生效）");
+									});
+								} else {
+									toast("headroom 保存失败: " + ((d && d.error) || "?"));
+								}
+							})
+							.catch(function (e) {
+								toast("headroom 保存失败: " + e);
+							});
+					})(inputs[i]);
+				}
 			}
 
 			function probeInfo(baseURL) {
@@ -205,6 +332,7 @@
 				}
 				if (visible) {
 					injectImageCount();
+					injectHeadroom();
 					var inp = document.querySelector("." + MK + "_imgCntIn");
 					if (inp && !inp.dataset.filled && configLoaded && configMaxImages) {
 						inp.value = String(configMaxImages);
@@ -234,6 +362,7 @@
 					.catch(function () {
 						configLoaded = true;
 					});
+				fetchHeadroom();
 
 				var observer = new MutationObserver(function () {
 					if (timer) return;
@@ -252,11 +381,12 @@
 					if (!btn || btn === document.body) return;
 					var txt = (btn.textContent || "").trim();
 					if (txt !== "保存" && txt !== "Save" && txt !== "Apply") return;
-					var inp = document.querySelector("." + MK + "_imgCntIn");
-					if (!inp) return;
-					var val = parseInt(inp.value, 10);
-					if (!val || val < 1) return;
-					saveMaxImages(val);
+					var imgInp = document.querySelector("." + MK + "_imgCntIn");
+					if (imgInp) {
+						var val = parseInt(imgInp.value, 10);
+						if (val && val >= 1) saveMaxImages(val);
+					}
+					saveHeadroomFields();
 				}, true);
 
 				tick();
