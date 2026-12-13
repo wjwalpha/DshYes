@@ -59,3 +59,8 @@
 - **远程入口 404（a6d03f3）**：`ctx.webServer` 的 prefix/exact 路由表只挂本地监听器（127.0.0.1:8999）；远程访问入口（8998，/__remote 认证）不走它 → `/dshyes/api/map/*` 远程全 404，卡片破图。解法：同一套 handler 再挂一份到 exact Connection Fetch 路由（`/api/dshyes.map.config`、`/api/dshyes.map.staticmap`）——本地 /api 桥与远程入口都经共享 Fetch handler 分发它（非 owner 403，卡片退自绘示意图）。教训：**排查 HTTP 问题必须按用户实际使用的入口测**——当时只测 8999 全 200，用户浏览器走的是 8998。
 - **key 不出服务端**：高德 key 只落 `~/.dsh/.dshyes/dshyes-general.json`；浏览器只加载 `/api/dshyes.map.staticmap` 的本地图片，由宿主代理去取高德；没配 key / 配额超限 / 路由未加载 → 图片加载失败 → 卡片自动退自绘示意图，不裸破图。
 - **未解小毛病**：驾车路线卡渲染两遍（疑似槽位注册两次，`client/maptools/index.js` 的 registerTurnRouteCard :1092/:1103/:1130），不影响功能，待碍事再修。
+
+## 7. 压缩配置（ratio + headroom）的两个坑（2026-12-13，853c038 → ef7acec）
+
+- **preset 内嵌块不同步（78d6b89）**：web profile 的 preset-standard 里内嵌了一份 compaction-basic 配置块；只改顶层配置时页面显示新值、会话仍按旧值跑。解法：PUT 后 `syncEmbeddedCompactionConfig` 把顶层配置块（+10 缩进）镜像进 `# dshyes-embed-start/end` 标记块，幂等、无标记 no-op。教训：同一份配置出现在两处（顶层 + preset 覆盖）时，写入入口必须两处同步。
+- **保存失败静默（ef7acec）**：客户端保存错误只写到页面底部通知；服务端是旧代码时比例请求被 400 拒（`provider and model are required`），用户看到按钮「没反应」（headroom 当初也踩过同类坑，ta 很不满）。解法：保存动作的结果直接显示在卡片上（保存中 / 已保存 / 红字失败原因）。教训：dshyes 改动分两侧——客户端刷新即生效、服务端重启 dsh web 才生效——报告时必须说清在哪侧；服务端失败必须在页面上可见。

@@ -53,13 +53,13 @@ dshyes/                       # git 仓库（main 分支）
 | 目录 | 内容 |
 |---|---|
 | `shell/` | ModuleLoader 包装器 + css registry（ORDER/PKG）+ 工具函数（readJson / messageOf / browseer / qrDataUri / copyText / CopyIcon） |
-| `settings-access/` | `RemoteAccessSection`（远程入口设置页，期望优先级 80） |
+| `settings-access/` | `RemoteAccessSection`（远程入口设置页，期望优先级 80）；通用配置含压缩比例卡片（全局 thresholdRatio，保存结果显示在卡片内） |
 | `voice/section/` | `VoiceSection`（语音设置页，含 createApi）+ `VoiceNavIcon` |
 | `voice/mic/` | `VoiceMicButton`（input activity 录音按钮） |
 | `remote-nav/` | `RemoteAccessNavIcon`（设置左栏入口图标） |
 | `archive/` | **vendored 压缩 factory（minified，不要拆分 / 不要重读）** |
 | `ui-optimization/pinch-guard/` | 双指缩放禁用 |
-| `ui-optimization/model-editor/` | 模型配置编辑器（sglang 兼容、PUT partial-merge） |
+| `ui-optimization/model-editor/` | 模型配置编辑器（sglang 兼容、PUT partial-merge）；按模型 headroom 字段 |
 | `ui-optimization/keyboard/` | 键盘 guard：Enter 发送/换行模式、IME guard、composer 提升 |
 | `ui-optimization/swipe/` | 侧栏手势（右滑打开 / 左滑关闭） |
 | `ui-optimization/lightbox/` | 图片 lightbox |
@@ -81,7 +81,7 @@ dshyes/                       # git 仓库（main 分支）
 | `host.js` | **薄编排器**：导出 `name="dshyes"` + `inject` 数组；装配 `ctx.effect`（prefix 注册）和 `ctx.inject`（exact 注册） |
 | `lan/` | LAN 面板：`MARKER` / `lanAddresses` / `panelTarget` / `buildInjectedBlock` / `injectBlock` / `remotePortFromState` / `createProxyHandler` |
 | `settings/` | 通用配置 API（`/dshyes/api/general`）：GET/PUT，`Object.assign` merge |
-| `provider-editor/` | 模型配置 YML 解析/写回 + settings/probe-model handler（authored partial-merge PUT + `supportsDeveloperRole` 同步） |
+| `provider-editor/` | 模型配置 YML 解析/写回 + settings/probe-model handler（authored partial-merge PUT + `supportsDeveloperRole` 同步）；压缩配置：`parseCompactionHeadroom` / `setCompactionModelHeadroom` / `setCompactionThresholdRatio` + `syncEmbeddedCompactionConfig`（把顶层 compaction-basic 配置镜像进 preset-standard 内嵌标记块，幂等） |
 | `voice/` | ASR 配置（`voice-asr.json`）：GET/PUT/探测 models + POST `/asr` 转录 |
 | `imggen/` | ComfyUI 生图（t2i/i2i）：buildT2iGraph / buildI2iGraph / pollForImages / uploadReferenceImage |
 | `sessions/` | 会话 file-content / rename / export / delete（walk `.dsh/sessions/<group>/<session>`） |
@@ -102,6 +102,7 @@ dshyes/                       # git 仓库（main 分支）
 | 端点 | handler |
 |---|---|
 | `/dshyes/api/settings` | `createSettingsHandler`（GET 404/parse→200；PUT partial-merge） |
+| `/dshyes/api/settings/compaction-headroom` | provider-editor 子路由：GET 解析（default / ratio / ratioDefault / models[]）；PUT 按模型 headroom 或全局 thresholdRatio，写后 `syncEmbeddedCompactionConfig` 镜像进 preset 内嵌块 |
 | `/dshyes/api/probe-model` | `createProbeModelHandler`（GET） |
 | `/dshyes/api/asr-settings` | `createAsrSettingsHandler`（GET/PUT/clear） |
 | `/dshyes/api/asr-models` | `createAsrModelsHandler`（GET 地址探测） |

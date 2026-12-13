@@ -20,7 +20,8 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 - **Home Assistant 集成**：14 个 `ha_*` 工具（实体 / 状态 / 历史 / 服务调用 / 区域 / 设备 / 模板 / 场景 / 仪表盘 / 等待状态 / 通知 / 天气…），`ha_call_service` 按服务域白名单拦截 + 敏感工具逐次审批，`ha_dashboard` 对话内渲染仪表盘卡片
 - **语音输入**：云端 ASR（OpenAI 兼容接口），input 区录音按钮 + 设置页
 - **地图工具**：高德 / OSM 双源地图与路线规划——驾车·公交·步行·骑行路线卡（静态地图图片 + 高德深链 + 分段指引）、地理编码 / 反地理编码 / POI 搜索；设置页一键配置，Key 只存服务端、浏览器只见"已配置"状态
-- **模型配置编辑器**：Web UI 内编辑模型配置（partial-merge 保存、sglang `supportsDeveloperRole` 兼容、服务端探测）
+- **模型配置编辑器**：Web UI 内编辑模型配置（partial-merge 保存、sglang `supportsDeveloperRole` 兼容、服务端探测）；按模型显示 / 保存 headroom（压缩前预留输出空间，未配置 = 默认 65536）
+- **上下文压缩配置**：设置页通用配置「压缩比例」卡片（全局触发比例，灰字默认 80，保存结果显示在卡片上）；保存后服务端把配置镜像进 preset 内嵌的 compaction-basic 块（幂等）；保存 + 重启 dsh web 后生效
 - **归档管理器**：设置页 + 侧栏双入口；归档与恢复（单条 / 整工作区 / 跨项目批量）、全文检索与预览、收藏与闲置整理、孤儿子代理清理；8 国内置语言
 - **会话管理**：重命名 / 导出（NDJSON）/ 删除
 - **重启服务**：账号菜单（登录旁）「重启服务」项——等效终端 `dshyes restart` 但免密码：进程自己就是 `dshyes.service` 主进程且单元 `Restart=on-failure` 时直接退出由 systemd 拉起（RestartSec=5 后自动恢复），否则回退免密 sudo；点击后遮罩提示 + 轮询，服务回来自动刷新页面；本地入口与远程入口（手机）都可用
@@ -62,7 +63,7 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 ## 安装
 
 ```sh
-npm install https://github.com/wjwalpha/DshYes/releases/download/v0.3.0/dshyes-0.3.0.tgz
+npm install https://github.com/wjwalpha/DshYes/releases/download/v0.4.0/dshyes-0.4.0.tgz
 ```
 
 最新版本见 <https://github.com/wjwalpha/DshYes/releases>。
