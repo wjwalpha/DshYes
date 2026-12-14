@@ -58,12 +58,13 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 | + 按钮点击不弹 IME | keyboard guard |
 | 图片放大查看 | lightbox |
 | 会话长按菜单（export / delete / rename） | session-menu |
+| 文件卡片长按 ≈ 鼠标右键（下载等菜单） | long-press-menu |
 | 纯 HTTP 浏览器兼容 | `crypto.randomUUID` polyfill |
 
 ## 安装
 
 ```sh
-npm install https://github.com/wjwalpha/DshYes/releases/download/v0.3.0-2/dshyes-0.3.0-2.tgz
+npm install https://github.com/wjwalpha/DshYes/releases/download/v0.3.0-3/dshyes-0.3.0-3.tgz
 ```
 
 最新版本见 <https://github.com/wjwalpha/DshYes/releases>。
