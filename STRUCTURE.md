@@ -93,6 +93,7 @@ dshyes/                       # git 仓库（main 分支）
 | `remote/client.js` | Web UI SDK bundle（构建产物，**不要手改**） |
 | `archive/` | vendored 归档管理器（源自 `@michengai/dsh-archive-manager`，**不要重读 / 不要拆分**） |
 | `vendor/qrcode.js` | vendored QR encoder（MIT） |
+| `vendor/tmeet/` | vendored 腾讯会议 CLI 全套二进制（5 平台，v1.1.0，MIT）；locate.js 优先用它，无需全局 npm 安装 |
 | `tui/` | **终端 TUI**（独立 CLI 客户端，见下节） |
 
 ### 端点清单
@@ -195,7 +196,7 @@ node test/tui-e2e/fork-session.mjs delete <fork-id>
 **重要不变量**
 
 - `lib/remote/client.js` 是构建产物——直接编辑会在下次构建时被覆盖。
-- `lib/archive/`、`lib/vendor/qrcode.js`、`lib/remote/host.js` 是 vendored——不要重写、不要拆。
+- `lib/archive/`、`lib/vendor/qrcode.js`、`lib/vendor/tmeet/`、`lib/remote/host.js` 是 vendored——不要重写、不要拆。
 - **JSX 必须用 Babel 模式 `jsxs("tag", {children:[…]})`**，不能用旧式 variadic 调用（原因见 NOTICE §3）。
 
 ## 如何加一个新功能
@@ -229,4 +230,4 @@ lib/                           # 服务端（host 侧）
 
 - `node_modules/`（依赖目录）
 - `bin/dshyes.mjs` 不在 `files` 数组本体（`files=["lib","bin","cordis.patch.yml"]`，CLI 通过 npm bin 链接）
-- vendored 的 `lib/remote/host.js` / `lib/archive/` / `lib/vendor/qrcode.js` 不进任何 build
+- vendored 的 `lib/remote/host.js` / `lib/archive/` / `lib/vendor/qrcode.js` / `lib/vendor/tmeet/` 不进任何 build

@@ -1,11 +1,13 @@
 // dshyes 腾讯会议 · 客户端（从 dsh-tencent-meeting 1.5.3 的 client.js 移植）。
 //
 // 主体是原插件的 esbuild 产物，原样内联（自包含，不依赖 dsh-tencent-meeting 包），
-// 只做了两处改动：
+// 只做了三处改动：
 //   1. 设置区 label：腾讯会议 → dshyes腾讯会议（section id 保持
 //      dsh-tencent-meeting-settings 不变，宿主侧槽位对得上）；
 //   2. 本文件追加 TmeetNavIcon（与 dshyes 其他设置区一致的细线风格图标）
 //      和 initTmeet(ctx) 入口，供 apply 部分调用。
+//   3. 移除「安装/升级会议组件」按钮与进度轮询：会议组件已随插件自带
+//      （lib/vendor/tmeet，全平台二进制），不再有点击安装步骤。
 //
 // 主体内部自带 var module/exports 声明和 return module.exports，
 // 所以这里只需一个 IIFE 把 __tmeet 接出来。
@@ -3578,19 +3580,6 @@ var __tmeet = (function () {
   function getStatus(signal) {
     return request("/status", { signal });
   }
-  function installCli(version, signal) {
-    return request("/setup/install", {
-      method: "POST",
-      body: { confirm: true, ...version ? { version } : {} },
-      signal
-    });
-  }
-  function getInstallStatus(signal) {
-    return request("/setup/install-status", { signal });
-  }
-  function getCliLatestVersion(signal) {
-    return request("/setup/cli-version", { signal });
-  }
   function startAuth(switchAccount = false, signal) {
     return request("/auth/start", {
       method: "POST",
@@ -4048,39 +4037,6 @@ var __tmeet = (function () {
       url,
       restart: () => setNonce((n) => n + 1)
     };
-  }
-  function useInstallProgress(active) {
-    const [message, setMessage] = import_react.useState("");
-    const [done, setDone] = import_react.useState(false);
-    import_react.useEffect(() => {
-      if (!active) {
-        setMessage("");
-        setDone(false);
-        return;
-      }
-      let alive = true;
-      let timer = null;
-      const poll = async () => {
-        try {
-          const s = await getInstallStatus();
-          if (!alive)
-            return;
-          setMessage(s.lastMessage || "");
-          if (!s.installing) {
-            setDone(Boolean(s.lastMessage));
-            return;
-          }
-        } catch {}
-        timer = setTimeout(() => void poll(), 1500);
-      };
-      poll();
-      return () => {
-        alive = false;
-        if (timer)
-          clearTimeout(timer);
-      };
-    }, [active]);
-    return { message, done };
   }
 
   // src/client/lib/use-live.ts
@@ -13718,7 +13674,6 @@ var __tmeet = (function () {
 
   // src/client/guide.tsx
   var React40 = __toESM(require("react"));
-  var MANUAL_COMMAND = "npm i -g @tencentcloud/tmeet@1.1.0";
   function Guide(props) {
     const state = props.status.state;
     if (state === "not-installed")
@@ -13763,232 +13718,38 @@ var __tmeet = (function () {
     }, undefined, false, undefined, this);
   }
   function NotInstalled(props) {
-    const [installing, setInstalling] = React40.useState(Boolean(props.status.installing));
-    const [error, setError] = React40.useState("");
-    const [showManual, setShowManual] = React40.useState(false);
-    const progress = useInstallProgress(installing);
-    React40.useEffect(() => {
-      let alive = true;
-      getInstallStatus().then((s) => {
-        if (!alive || s.installing || !s.lastMessage)
-          return;
-        setError(s.lastMessage);
-      }).catch(() => {});
-      return () => {
-        alive = false;
-      };
-    }, []);
-    React40.useEffect(() => {
-      if (!installing || !progress.done)
-        return;
-      let alive = true;
-      const timer = setTimeout(() => {
-        if (!alive)
-          return;
-        setInstalling(false);
-        props.onRefresh();
-      }, 900);
-      return () => {
-        alive = false;
-        clearTimeout(timer);
-      };
-    }, [installing, progress.done, props]);
-    const start = async () => {
-      setError("");
-      setInstalling(true);
-      try {
-        const r = await installCli();
-        if (!r.ok) {
-          setError(r.message || "安装没成功，可以按下面的命令自己装一次。");
-          setInstalling(false);
-          setShowManual(true);
-          return;
-        }
-        props.toast.push("ok", r.message || "会议组件装好了。");
-        setInstalling(false);
-        await props.onRefresh();
-      } catch (e) {
-        setError(errorText(e));
-        setInstalling(false);
-        setShowManual(true);
-      }
-    };
-    return /* @__PURE__ */ jsxDEV(Shell, {
-      title: "还没有安装会议组件",
-      lines: ["插件本身很小，真正跟腾讯会议通信用的是一个命令行组件。", "点下面的按钮装一次就够，之后不用再管。"],
-      children: [
-        error ? /* @__PURE__ */ jsxDEV("div", {
-          style: { marginTop: 16, width: "100%" },
-          children: /* @__PURE__ */ jsxDEV(Banner, {
-            tone: "err",
-            icon: /* @__PURE__ */ jsxDEV(Alert, {
-              size: 14
-            }, undefined, false, undefined, this),
-            children: error
-          }, undefined, false, undefined, this)
-        }, undefined, false, undefined, this) : null,
-        /* @__PURE__ */ jsxDEV("div", {
-          className: "tm-guide-acts",
-          children: [
-            /* @__PURE__ */ jsxDEV(Button, {
-              variant: "primary",
-              size: "lg",
-              onClick: () => void start(),
-              disabled: installing,
-              icon: installing ? /* @__PURE__ */ jsxDEV(Spinner, {}, undefined, false, undefined, this) : /* @__PURE__ */ jsxDEV(ExternalLink, {
-                size: 14
-              }, undefined, false, undefined, this),
-              children: installing ? "正在安装…" : "安装会议组件"
-            }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV(Button, {
-              variant: "ghost",
-              size: "lg",
-              onClick: () => setShowManual((v) => !v),
-              children: showManual ? "收起手动方式" : "我自己装"
-            }, undefined, false, undefined, this)
-          ]
-        }, undefined, true, undefined, this),
-        installing ? /* @__PURE__ */ jsxDEV("p", {
-          className: "tm-hint",
-          style: { marginTop: 12 },
-          role: "status",
-          children: progress.message || "正在安装，通常几十秒。装完这里会自动刷新。"
-        }, undefined, false, undefined, this) : null,
-        showManual ? /* @__PURE__ */ jsxDEV("div", {
-          className: "tm-guide-code",
-          children: [
-            /* @__PURE__ */ jsxDEV("span", {
-              className: "tm-caption",
-              children: "在这台机器的命令行里运行："
-            }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV("code", {
-              children: MANUAL_COMMAND
-            }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV("span", {
-              className: "tm-caption",
-              children: "装完回来点「重新检测」，或者重开面板。"
-            }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV("div", {
-              className: "tm-row",
-              style: { marginTop: 4 },
-              children: [
-                /* @__PURE__ */ jsxDEV(Button, {
-                  size: "sm",
-                  variant: "ghost",
-                  onClick: () => {
-                    copyText(MANUAL_COMMAND).then((ok) => {
-                      props.toast.push(ok ? "ok" : "err", ok ? "命令已复制。" : "复制没成功，手动选中再复制。");
-                    });
-                  },
-                  children: "复制命令"
-                }, undefined, false, undefined, this),
-                /* @__PURE__ */ jsxDEV(Button, {
-                  size: "sm",
-                  variant: "ghost",
-                  onClick: () => void props.onRefresh(),
-                  children: "重新检测"
-                }, undefined, false, undefined, this)
-              ]
-            }, undefined, true, undefined, this)
-          ]
-        }, undefined, true, undefined, this) : null
-      ]
-    }, undefined, true, undefined, this);
-  }
-  function VersionMismatch(props) {
-    const [busy, setBusy] = React40.useState(false);
-    const [error, setError] = React40.useState("");
-    const have = props.status.version || "没读到版本";
-    const need = props.status.expectedVersion || "1.1.0";
-    const upgrade = async () => {
-      setError("");
-      setBusy(true);
-      try {
-        const r = await installCli();
-        if (!r.ok) {
-          setError(r.message || "升级没成功，可以按下面的命令自己升一次。");
-          return;
-        }
-        props.toast.push("ok", r.message || "会议组件已升级。");
-        await props.onRefresh();
-      } catch (e) {
-        setError(errorText(e));
-      } finally {
-        setBusy(false);
-      }
-    };
     return /* @__PURE__ */ jsxDEV(Shell, {
       warnIcon: true,
-      icon: /* @__PURE__ */ jsxDEV(Refresh, {
+      icon: /* @__PURE__ */ jsxDEV(Alert, {
         size: 24
       }, undefined, false, undefined, this),
-      title: "会议组件版本太低",
-      lines: ["老版本读不到逐字稿和纪要，待办与会后产出都用不了。", "升级一次就好，会议记录不受影响。"],
-      children: [
-        /* @__PURE__ */ jsxDEV("div", {
-          className: "tm-version-row",
-          children: [
-            /* @__PURE__ */ jsxDEV("span", {
-              children: "当前"
-            }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV("span", {
-              className: "tm-version-num",
-              children: have
-            }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV("span", {
-              children: "需要"
-            }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV("span", {
-              className: "tm-version-num",
-              children: need
-            }, undefined, false, undefined, this)
-          ]
-        }, undefined, true, undefined, this),
-        error ? /* @__PURE__ */ jsxDEV("div", {
-          style: { marginTop: 14, width: "100%" },
-          children: /* @__PURE__ */ jsxDEV(Banner, {
-            tone: "err",
-            icon: /* @__PURE__ */ jsxDEV(Alert, {
-              size: 14
-            }, undefined, false, undefined, this),
-            children: error
-          }, undefined, false, undefined, this)
-        }, undefined, false, undefined, this) : null,
-        /* @__PURE__ */ jsxDEV("div", {
-          className: "tm-guide-acts",
-          children: [
-            /* @__PURE__ */ jsxDEV(Button, {
-              variant: "primary",
-              size: "lg",
-              onClick: () => void upgrade(),
-              disabled: busy,
-              icon: busy ? /* @__PURE__ */ jsxDEV(Spinner, {}, undefined, false, undefined, this) : /* @__PURE__ */ jsxDEV(Refresh, {
-                size: 14
-              }, undefined, false, undefined, this),
-              children: busy ? "正在升级…" : "升级会议组件"
-            }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV(Button, {
-              variant: "ghost",
-              size: "lg",
-              onClick: () => void props.onRefresh(),
-              children: "重新检测"
-            }, undefined, false, undefined, this)
-          ]
-        }, undefined, true, undefined, this),
-        /* @__PURE__ */ jsxDEV("div", {
-          className: "tm-guide-code",
-          children: [
-            /* @__PURE__ */ jsxDEV("span", {
-              className: "tm-caption",
-              children: "也可以用命令行："
-            }, undefined, false, undefined, this),
-            /* @__PURE__ */ jsxDEV("code", {
-              children: MANUAL_COMMAND
-            }, undefined, false, undefined, this)
-          ]
-        }, undefined, true, undefined, this)
-      ]
-    }, undefined, true, undefined, this);
+      title: "会议组件缺失",
+      lines: ["dshyes 自带全套腾讯会议组件，没有检测到说明当前平台不受支持，或组件文件损坏。", "重装 dshyes 插件通常能解决；仍不行请反馈给维护者。"],
+      children: /* @__PURE__ */ jsxDEV(Button, {
+        variant: "ghost",
+        size: "lg",
+        onClick: () => void props.onRefresh(),
+        children: "重新检测"
+      }, undefined, false, undefined, this)
+    }, undefined, false, undefined, this);
+  }
+  function VersionMismatch(props) {
+    const have = props.status.version || "没读到版本";
+    const need = props.status.expectedVersion || "1.1.0";
+    return /* @__PURE__ */ jsxDEV(Shell, {
+      warnIcon: true,
+      icon: /* @__PURE__ */ jsxDEV(Alert, {
+        size: 24
+      }, undefined, false, undefined, this),
+      title: "会议组件版本过旧",
+      lines: [`当前 ${have}，需要 ${need} 及以上。`, "组件随 dshyes 插件一起分发：升级 dshyes 即可同步升级；也可以在设置里自定义组件路径。"],
+      children: /* @__PURE__ */ jsxDEV(Button, {
+        variant: "ghost",
+        size: "lg",
+        onClick: () => void props.onRefresh(),
+        children: "重新检测"
+      }, undefined, false, undefined, this)
+    }, undefined, false, undefined, this);
   }
   function Expired(props) {
     return /* @__PURE__ */ jsxDEV(Shell, {
@@ -15717,9 +15478,6 @@ var __tmeet = (function () {
     const [savedAt, setSavedAt] = React44.useState(null);
     const [clearing, setClearing] = React44.useState(false);
     const [status, setStatus] = React44.useState(null);
-    const [latest, setLatest] = React44.useState(null);
-    const [upgrading, setUpgrading] = React44.useState(false);
-    const [upgradeError, setUpgradeError] = React44.useState("");
     const load = React44.useCallback(async () => {
       setLoading(true);
       try {
@@ -15732,12 +15490,6 @@ var __tmeet = (function () {
         setLoadError(errorText(e));
       } finally {
         setLoading(false);
-      }
-      try {
-        const v = await getCliLatestVersion();
-        setLatest(v.latest);
-      } catch {
-        setLatest(null);
       }
     }, []);
     React44.useEffect(() => {
@@ -15761,27 +15513,6 @@ var __tmeet = (function () {
         setSaving(false);
       }
     };
-    const upgrade = async () => {
-      if (!latest)
-        return;
-      setUpgradeError("");
-      setUpgrading(true);
-      try {
-        const r = await installCli(latest);
-        if (!r.ok) {
-          setUpgradeError(r.message || "升级没成功，可以按下面的命令自己升一次。");
-          return;
-        }
-        props.toast.push("ok", r.message || `已升级到 ${latest}。`);
-        await load();
-      } catch (e) {
-        setUpgradeError(errorText(e));
-      } finally {
-        setUpgrading(false);
-      }
-    };
-    const installedVersion = status?.version?.trim() ? status.version.trim() : "";
-    const newer = latest && installedVersion && latest !== installedVersion ? latest : null;
     if (loading && !prefs)
       return /* @__PURE__ */ jsxDEV(LoadingRow, {
         text: "正在读取设置…"
@@ -16040,39 +15771,6 @@ var __tmeet = (function () {
                     }
                   ]
                 }, undefined, false, undefined, this),
-                newer ? /* @__PURE__ */ jsxDEV("div", {
-                  className: "tm-row",
-                  style: { justifyContent: "space-between", gap: 8 },
-                  children: [
-                    /* @__PURE__ */ jsxDEV("span", {
-                      className: "tm-hint",
-                      style: { margin: 0 },
-                      children: [
-                        "有新版本可用：",
-                        newer
-                      ]
-                    }, undefined, true, undefined, this),
-                    /* @__PURE__ */ jsxDEV(Button, {
-                      size: "sm",
-                      variant: "subtle",
-                      onClick: () => void upgrade(),
-                      disabled: upgrading,
-                      children: [
-                        /* @__PURE__ */ jsxDEV(Refresh, {
-                          size: 13
-                        }, undefined, false, undefined, this),
-                        upgrading ? "正在升级…" : "升级组件"
-                      ]
-                    }, undefined, true, undefined, this)
-                  ]
-                }, undefined, true, undefined, this) : null,
-                upgradeError ? /* @__PURE__ */ jsxDEV(Banner, {
-                  tone: "err",
-                  icon: /* @__PURE__ */ jsxDEV(Alert, {
-                    size: 14
-                  }, undefined, false, undefined, this),
-                  children: upgradeError
-                }, undefined, false, undefined, this) : null,
                 /* @__PURE__ */ jsxDEV("p", {
                   className: "tm-hint",
                   children: "组件路径由部署决定，不能在这里改：要换路径，请改插件的 cordis.patch.yml 再重启插件。想换登录账号，回「腾讯会议」面板，那里有对应的按钮与进度提示。"
