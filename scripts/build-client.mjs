@@ -15,7 +15,7 @@
 //   voice/                  voice input feature: section/ (VoiceSection+VoiceNavIcon) + mic/ (VoiceMicButton)
 //   remote-nav/             remote-access nav icon
 //   archive/                self-contained minified archive factory (do not re-read/re-write)
-//   ui-optimization/        UI optimization features: pinch-guard, model-editor, keyboard, swipe, lightbox, session-menu
+//   ui-optimization/        UI optimization features: pinch-guard, model-editor, keyboard, swipe, lightbox, session-menu, long-press-menu
 //   apply/                  apply(), exports, closing wrapper
 //   homeassistant/          Home Assistant integration (server tools + client dashboard)
 //   maptools/               Amap/OSM map tools (ported from dsh-map-tools v0.7.4)
@@ -45,6 +45,7 @@ const PARTS = [
   "ui-optimization/swipe/index.js",
   "ui-optimization/lightbox/index.js",
   "ui-optimization/session-menu/index.js",
+  "ui-optimization/long-press-menu/index.js",
   "homeassistant/index.js",
   "maptools/index.js",
   "tmeet/index.js",

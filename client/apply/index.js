@@ -11,6 +11,7 @@
 				["sidebarSwipe", function () { initSidebarSwipe(ctx); }],
 				["lightbox", function () { initImageLightbox(); }],
 				["sessionMenu", function () { initSessionMenu(); }],
+				["longPressMenu", function () { initLongPressMenu(); }],
 				["micMount", function () { initMicMount(ctx); }],
 				["haDashboard", function () { initHaDashboard(ctx); }],
 				["mapTools", function () { __maptools.init(ctx); }],
