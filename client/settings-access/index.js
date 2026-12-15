@@ -9,6 +9,10 @@
 			const [haRequireApproval, setHaRequireApproval] = (0, react.useState)(true);
 			const [haAllowedDomains, setHaAllowedDomains] = (0, react.useState)("");
 			const [haConfigured, setHaConfigured] = (0, react.useState)(false);
+			const [tmEnabled, setTmEnabled] = (0, react.useState)(true);
+			const [tmReady, setTmReady] = (0, react.useState)(false);
+			const [tmConfirm, setTmConfirm] = (0, react.useState)(false);
+			const [tmBusy, setTmBusy] = (0, react.useState)(false);
 			(0, react.useEffect)(() => {
 				let live = true;
 				generalLoad().then((v) => {
@@ -25,6 +29,52 @@
 				}, () => void 0);
 				return () => { live = false; };
 			}, [generalLoad]);
+			// 腾讯会议功能总开关：状态在宿主侧（/tmeet/api/feature），这里只管显示与切换
+			(0, react.useEffect)(() => {
+				let live = true;
+				fetch("/tmeet/api/feature", { cache: "no-store", credentials: "same-origin" }).then((r) => (r.ok ? r.json() : null)).then((v) => {
+					if (live && v && typeof v.enabled === "boolean") {
+						setTmEnabled(v.enabled);
+						setTmReady(true);
+					}
+				}, () => void 0);
+				return () => { live = false; };
+			}, []);
+			const tmSet = (next) => {
+				setTmBusy(true);
+				return fetch("/tmeet/api/feature", {
+					method: "POST",
+					cache: "no-store",
+					credentials: "same-origin",
+					headers: { "content-type": "application/json" },
+					body: JSON.stringify({ enabled: next })
+				}).then((r) => {
+					if (!r.ok) throw new Error(`HTTP ${r.status}`);
+					return r.json();
+				}).then((v) => {
+					const en = v && v.enabled === true;
+					setTmEnabled(en);
+					// tmeet 客户端监听这个事件决定挂/卸设置页与面板
+					try {
+						window.dispatchEvent(new CustomEvent("dshyes-tmeet-feature", { detail: { enabled: en } }));
+					} catch {}
+					return en;
+				}, () => false).finally(() => setTmBusy(false));
+			};
+			const toggleTm = () => {
+				if (tmBusy || !tmReady) return;
+				if (tmEnabled) {
+					setTmConfirm(true);
+					return;
+				}
+				tmSet(true);
+			};
+			const confirmTmOff = () => {
+				if (tmBusy) return;
+				tmSet(false).then((en) => {
+					if (en === false) setTmConfirm(false);
+				}, () => void 0);
+			};
 			const toggleEnter = () => {
 				const next = !enterSends;
 				setEnterSends(next); // optimistic; the keydown handler reads window.__dshyesEnterSends live
@@ -519,6 +569,75 @@
 		children: busy === "ha" ? t("saving") : t("homeAssistantSave")
 	})
 							] : null
+						]
+					}),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
+						className: SettingsTab_module_css_default.card,
+						"aria-labelledby": `${baseId}-tmeet`,
+						children: [
+							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+								className: SettingsTab_module_css_default.cardTitleRow,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
+										className: SettingsTab_module_css_default.cardTitle,
+										id: `${baseId}-tmeet`,
+										children: t("tmeetFeatureTitle")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+										className: tmEnabled ? SettingsTab_module_css_default.badgeOn : SettingsTab_module_css_default.badgeOff,
+										children: tmEnabled ? t("tmeetFeatureOn") : t("tmeetFeatureOff")
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("p", {
+								className: SettingsTab_module_css_default.statusRow,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+										children: t("tmeetFeatureHint")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("button", {
+										"aria-checked": tmEnabled,
+										"aria-label": t("tmeetFeatureEnabled"),
+										className: SettingsTab_module_css_default.switch,
+										disabled: tmBusy || !tmReady,
+										onClick: toggleTm,
+										role: "switch",
+										type: "button",
+										children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+											className: SettingsTab_module_css_default.switchKnob,
+											"aria-hidden": "true"
+										})
+									})
+								]
+							}),
+							tmConfirm ? /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+								className: SettingsTab_module_css_default.statusWarn,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+										className: SettingsTab_module_css_default.hint,
+										children: t("tmeetFeatureConfirmDesc")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+										className: SettingsTab_module_css_default.passwordRow,
+										children: [
+											/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+												className: SettingsTab_module_css_default.primary,
+												disabled: tmBusy,
+												onClick: confirmTmOff,
+												type: "button",
+												children: tmBusy ? t("saving") : t("tmeetFeatureConfirm")
+											}),
+											/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+												className: SettingsTab_module_css_default.secondary,
+												disabled: tmBusy,
+												onClick: () => setTmConfirm(false),
+												type: "button",
+												children: t("tmeetFeatureCancel")
+											})
+										]
+									})
+								]
+							}) : null
 						]
 					}),
 					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {

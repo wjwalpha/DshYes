@@ -2337,6 +2337,50 @@ var __tmeet = (function () {
     font-weight: 500;\r
     margin: 0;\r
   }\r
+\r
+  /* 设置页挂在宿主设置弹窗里：.tm-surface 自带的底色会让整列比弹窗亮一截，\r
+     与「远程入口」等设置页的透明背景不同步；挂到设置页时用这个标识取消底色，\r
+     并对齐宿主的卡片与间距约定（1px border-l2、12px 圆角、640px 宽）。 */\r
+  .tm-surface--settings {\r
+    background: transparent;\r
+  }\r
+\r
+  .tm-surface--settings .tm-pad {\r
+    padding: 4px 0 24px;\r
+  }\r
+\r
+  .tm-surface--settings .tm-settings-inner {\r
+    max-width: 640px;\r
+    gap: 16px;\r
+  }\r
+\r
+  .tm-surface--settings .tm-title {\r
+    font-weight: 600;\r
+  }\r
+\r
+  .tm-surface--settings .tm-subtitle {\r
+    color: var(--dsw-alias-label-tertiary, #9ca3af);\r
+  }\r
+\r
+  .tm-surface--settings .tm-card {\r
+    border: 1px solid var(--dsw-alias-border-l2, color-mix(in srgb, CanvasText 14%, transparent));\r
+    border-radius: var(--dsw-radius-lg, 12px);\r
+  }\r
+\r
+  .tm-surface--settings .tm-card-h {\r
+    padding: 16px 16px 0;\r
+    border-bottom: 0;\r
+  }\r
+\r
+  .tm-surface--settings .tm-card-b {\r
+    padding: 12px 16px 16px;\r
+  }\r
+\r
+  /* 卡头标题：组件里是内联 13px/500，对齐宿主卡片标题的 14px/600（内联字号只能 !important 压） */\r
+  .tm-surface--settings .tm-card-h .tm-strong {\r
+    font-size: 14px !important;\r
+    font-weight: 600;\r
+  }\r
   \r
   /* 空态与产出卡出现时也走一次淡入：列表清空后文字凭空出现会显得突兀 */\r
   .tm-empty {\r
@@ -15913,7 +15957,7 @@ var __tmeet = (function () {
   function SettingsSection() {
     const toast = useToast();
     return /* @__PURE__ */ jsxDEV("div", {
-      className: "tm-surface",
+      className: "tm-surface tm-surface--settings",
       children: [
         /* @__PURE__ */ jsxDEV("div", {
           className: "tm-scroll tm-pad",
@@ -15989,11 +16033,62 @@ var __tmeet = (function () {
       }
     };
     effect(() => injectStyles2(), "tmeet: styles");
-    effect(() => slots.inject("main", () => slots.register({ name: "main", key: PANEL_ID }, () => /* @__PURE__ */ jsxDEV(MainPanel, {
-      nav
-    }, undefined, false, undefined, this))), "tmeet: main");
-    effect(() => slots.inject("sidebar.panellist", () => slots.register({ name: "sidebar.panellist", id: PANEL_ID, order: 45, label: () => "腾讯会议" }, SidebarIcon)), "tmeet: sidebar.panellist");
-    effect(() => slots.inject("settings.section", () => slots.register({ name: "settings.section", id: `${PANEL_ID}-settings`, order: 62, label: () => "dshyes腾讯会议" }, SettingsPanel)), "tmeet: settings.section");
+    // 功能总开关：关闭时不挂 main / 侧边栏 / 设置页 / 入口图标（服务端同时拒所有业务路由）。
+    // 开关存在服务端（~/.dsh/.dshyes/dshyes-general.json 的 tmeetEnabled），客户端启动拉一次
+    // /tmeet/api/feature；设置页切换开关后派 dshyes-tmeet-feature 事件再同步一次。
+    let tmDisposers = [];
+    let tmInstalled = false;
+    const tmInstall = () => {
+      if (tmInstalled) return;
+      tmInstalled = true;
+      const mounts = [
+        () => slots.inject("main", () => slots.register({ name: "main", key: PANEL_ID }, () => /* @__PURE__ */ jsxDEV(MainPanel, {
+          nav
+        }, undefined, false, undefined, this))),
+        () => slots.inject("sidebar.panellist", () => slots.register({ name: "sidebar.panellist", id: PANEL_ID, order: 45, label: () => "腾讯会议" }, SidebarIcon)),
+        () => slots.inject("settings.section", () => slots.register({ name: "settings.section", id: `${PANEL_ID}-settings`, order: 62, label: () => "dshyes腾讯会议" }, SettingsPanel)),
+        () => slots.inject("settings.section.icon", () => slots.register({
+          name: "settings.section.icon",
+          id: "dsh-tencent-meeting-settings"
+        }, TmeetNavIcon))
+      ];
+      for (const mount of mounts) {
+        try {
+          const dispose = mount();
+          if (typeof dispose === "function") tmDisposers.push(dispose);
+        } catch {}
+      }
+    };
+    const tmUninstall = () => {
+      if (!tmInstalled) return;
+      tmInstalled = false;
+      for (const dispose of tmDisposers) {
+        try {
+          dispose();
+        } catch {}
+      }
+      tmDisposers = [];
+    };
+    const tmSync = async () => {
+      let enabled = true;
+      try {
+        const resp = await fetch("/tmeet/api/feature", { cache: "no-store", credentials: "same-origin" });
+        if (resp.ok) enabled = (await resp.json()).enabled !== false;
+      } catch {}
+      if (enabled) tmInstall();
+      else tmUninstall();
+    };
+    effect(() => {
+      void tmSync();
+      const onChange = () => {
+        void tmSync();
+      };
+      window.addEventListener("dshyes-tmeet-feature", onChange);
+      return () => {
+        window.removeEventListener("dshyes-tmeet-feature", onChange);
+        tmUninstall();
+      };
+    }, "tmeet: feature gate");
   }
   var client_default = { inject, apply, App, SettingsSection };
 
@@ -16022,9 +16117,6 @@ function TmeetNavIcon({ size }) {
 }
 
 function initTmeet(ctx) {
+	// 入口图标等注入已移进 apply 内的开关注入器（功能关闭时整组不挂）
 	__tmeet.apply(ctx);
-	ctx.slots.inject("settings.section.icon", () => ctx.slots.register({
-		name: "settings.section.icon",
-		id: "dsh-tencent-meeting-settings"
-	}, TmeetNavIcon));
 }
