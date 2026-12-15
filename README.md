@@ -26,6 +26,7 @@ DSH Web 的常驻多设备服务——**一个 npm 包，全部功能自包含�
 - **会话管理**：重命名 / 导出（NDJSON）/ 删除
 - **重启服务**：账号菜单（登录旁）「重启服务」项——等效终端 `dshyes restart` 但免密码：进程自己就是 `dshyes.service` 主进程且单元 `Restart=on-failure` 时直接退出由 systemd 拉起（RestartSec=5 后自动恢复），否则回退免密 sudo；点击后遮罩提示 + 轮询，服务回来自动刷新页面；本地入口与远程入口（手机）都可用
 - **生图**：`POST /dshyes/api/img-gen`（t2i / i2i，ComfyUI 后端，agent 调用，无 UI）
+- **腾讯会议**：14 个 `tm_*` 工具——会议创建 / 修改 / 取消、列表 / 搜索 / 详情 / 入会链接、云录制与逐字稿、智能纪要、时间轴、待办、参会人贡献分析、会议简报与复盘生成；会议组件随包自带（`lib/vendor/tmeet` 全平台二进制，免安装）；设置页功能总开关——关闭时退出 CLI 登录并清理本地数据，工具立即拒绝执行，设置页与侧栏入口隐藏
 
 ### 终端 TUI · `dshyes tui`
 
@@ -104,7 +105,7 @@ dshyes tui [--session <id>]
 
 - `dshyes.json` — 远程入口状态（hosts / port / sessionDays / publicUrl / auth）
 - `voice-asr.json` — 云端 ASR 配置（url / model / language）
-- `dshyes-general.json` — 跨设备通用设置（Enter 键模式、Home Assistant：`haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`、地图：`mapProvider` / `mapAmapKey` / `mapTimeoutMs`）
+- `dshyes-general.json` — 跨设备通用设置（Enter 键模式、Home Assistant：`haEnabled` / `haBaseUrl` / `haToken` / `haRequireApproval` / `haAllowedDomains`、地图：`mapProvider` / `mapAmapKey` / `mapTimeoutMs`、腾讯会议：`tmeetEnabled`）
 - `dshyes.log` / `web.log` — 服务日志；`web.log` 含 `dsh web: <url>?token=<token>` 行（每次 dsh web 启动追加），`dshyes tui` 据此拿 token
 - `watchdog.js` / `watchdog.log` — 看门狗脚本（由仓库 `daemon/watchdog.mjs` 部署而来）及其日志（见上「看门狗」）
 
