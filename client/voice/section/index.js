@@ -59,9 +59,9 @@
 			// No auto-fetch on URL change: the model is only pulled when the
 			// user taps 识别 (see recognize below) — explicit action only.
 
-			// 识别: record ~3s of audio, transcribe it, show the result.
 			// 识别: fetch the model name via the address — verifies the address
 			// is correct and fills the model field. No audio involved.
+			// 测试: the real audio test (see probe below) — record 3s, transcribe.
 			const recognize = () => (async () => {
 				if (!configured) { setNotice({ kind: "error", text: t("voiceNotConfigured") }); return; }
 				setTesting(true); setNotice(void 0);
