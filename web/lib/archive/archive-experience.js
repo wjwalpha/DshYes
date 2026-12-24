@@ -1,4 +1,6 @@
 import { errorMessage } from "./contracts.js";
+const defaultWarn = (...args) => console.warn(...args);
+const warnedClearMainFallback = /* @__PURE__ */ new WeakSet();
 class ArchiveNavigationError extends Error {
   code;
   constructor(code) {
@@ -33,6 +35,71 @@ function sessionIsCurrent(list, id, sessions) {
   if (id === void 0 || id === "") return false;
   if ((list?.byId?.[id]?.retainedBy?.mainView ?? 0) > 0) return true;
   if ((retainInfoSnapshot(sessions, id)?.retainedBy?.mainView ?? 0) > 0) return true;
+  return false;
+}
+function captureDeleteViewState(sessions, candidateIds = []) {
+  const listBefore = sessions.list?.getSnapshot?.();
+  const viewedBeforeId = currentSessionId(listBefore) ?? candidateIds.find((id) => sessionIsCurrent(listBefore, id, sessions));
+  const affectedTargets = /* @__PURE__ */ new Set();
+  if (viewedBeforeId !== void 0 && viewedBeforeId !== "") {
+    let cursor = viewedBeforeId;
+    while (cursor !== void 0 && cursor !== "" && !affectedTargets.has(cursor)) {
+      affectedTargets.add(cursor);
+      const summary = listBefore?.byId?.[cursor];
+      if (summary?.origin !== "subagent" || typeof summary.parentId !== "string" || summary.parentId === "") break;
+      cursor = summary.parentId;
+    }
+  }
+  const viewedInListBefore = viewedBeforeId !== void 0 && listBefore?.byId?.[viewedBeforeId] !== void 0;
+  return { viewedBeforeId, viewedInListBefore, affectedTargets };
+}
+function clearDeletedSessionView(navigation, sessions, snapshot, deletedIds, options = {}) {
+  if (deletedIds.length === 0) return false;
+  const listAfter = sessions.list?.getSnapshot?.();
+  const hitAfter = deletedIds.some((id) => sessionIsCurrent(listAfter, id, sessions));
+  const hitBefore = snapshot.viewedBeforeId !== void 0 && deletedIds.some((id) => snapshot.affectedTargets.has(id));
+  if (!hitAfter && !hitBefore) return false;
+  if (!hitAfter) {
+    const deletedSet = new Set(deletedIds);
+    const currentAfter = currentSessionId(listAfter);
+    if (currentAfter !== void 0 && currentAfter !== snapshot.viewedBeforeId && !deletedSet.has(currentAfter)) {
+      return false;
+    }
+    if (snapshot.viewedInListBefore === false && snapshot.viewedBeforeId !== void 0 && !sessionIsCurrent(listAfter, snapshot.viewedBeforeId, sessions)) {
+      return false;
+    }
+    const switchedArchived = snapshot.viewedInListBefore !== false && (snapshot.viewedBeforeId === void 0 || !sessionIsCurrent(listAfter, snapshot.viewedBeforeId, sessions)) && options.archivedSessionIds?.some(
+      (id) => id !== snapshot.viewedBeforeId && !deletedSet.has(id) && sessionIsCurrent(listAfter, id, sessions)
+    );
+    if (switchedArchived) return false;
+  }
+  const warn = options.warn ?? defaultWarn;
+  const tryStartSession = () => {
+    if (typeof navigation?.startSession !== "function") return false;
+    try {
+      navigation.startSession();
+      return true;
+    } catch (error) {
+      warn("archive-manager: \u56DE\u9000\u65B0\u5EFA\u4F1A\u8BDD\u5931\u8D25\u3002", error);
+      return false;
+    }
+  };
+  if (typeof navigation?.clearMain === "function") {
+    try {
+      navigation.clearMain();
+      return true;
+    } catch (error) {
+      warn("archive-manager: \u5BBF\u4E3B\u6E05\u7A7A\u4E3B\u89C6\u56FE\u5931\u8D25\u3002", error);
+      return tryStartSession();
+    }
+  }
+  if (typeof navigation?.startSession === "function") {
+    if (!warnedClearMainFallback.has(warn)) {
+      warnedClearMainFallback.add(warn);
+      warn("archive-manager: \u5BBF\u4E3B\u672A\u63D0\u4F9B clearMain\uFF0C\u5DF2\u56DE\u9000\u65E0\u53C2 startSession()\u3002");
+    }
+    return tryStartSession();
+  }
   return false;
 }
 async function openArchivedConversation(actions, sessionId, restore, isActive = () => true) {
@@ -99,6 +166,8 @@ function allowArchivedNavigation(navigation, sessions, workspaces, { onOpened = 
 export {
   ArchiveNavigationError,
   allowArchivedNavigation,
+  captureDeleteViewState,
+  clearDeletedSessionView,
   currentSessionId,
   formatArchiveNavigationError,
   openArchivedConversation,

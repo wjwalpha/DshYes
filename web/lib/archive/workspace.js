@@ -1,15 +1,17 @@
 import { confirmColdCacheWrite } from "./cache-rebuild.js";
 import { cacheIdentity, cacheRebuildInput, cacheRebuildInvocations } from "./cache-rebuild-contract.js";
 import { symbols } from "@deepseek-ai/cordis";
-import { record, errorMessage, errorCode } from "./contracts.js";
+import { record, errorMessage, errorCode, resolveWorkspaceMainDirectory } from "./contracts.js";
 import { discoveryInvocations, searchInputSchema, previewInputSchema, extractConversation, findContentMatch, previewConversation } from "./archive-discovery.js";
-import { lstat, readdir, rm } from "node:fs/promises";
-import { basename, dirname, isAbsolute, join, resolve } from "node:path";
+import { lstat, readdir, realpath, rm, rmdir, stat } from "node:fs/promises";
+import { basename, dirname, isAbsolute, join, normalize, parse, resolve } from "node:path";
 import { WorkspaceRegistry } from "@deepseek-ai/dsh-workspace";
 import { bindTypertRemote, Remote } from "@deepseek-ai/dsh-typert-protocol";
 import { sessionDir } from "@deepseek-ai/dsh-spill-local";
 import { defineDomain } from "@deepseek-ai/dsh-storage-domain";
 import { favoriteInputSchema, favoriteStateSchema, favoriteInvocations } from "./archive-organizer.js";
+import { cleanDeletedWorkspacesTargetSchema, deletedWorkspaceInvocations } from "./deleted-workspace-contract.js";
+import { archivedWorkspacesStateSchema, restoreWorkspaceHistoryInputSchema, workspaceArchiveInputSchema, workspaceArchiveInvocations } from "./workspace-archive-contract.js";
 import { moveSessionToWorkspace } from "./session-move.js";
 const favoriteDomainSpec = defineDomain({
   name: "archive_manager_favorites",
@@ -18,8 +20,17 @@ const favoriteDomainSpec = defineDomain({
   // 宿主运行时仅调用 parse/safeParse；兼容早期同构 schema，不新增 Zod 运行依赖。
   global: { schema: favoriteStateSchema, initial: { favoriteSessionIds: [] } }
 });
+const archivedWorkspacesDomainSpec = defineDomain({
+  name: "archive_manager_workspaces",
+  version: 1,
+  tables: {},
+  global: { schema: archivedWorkspacesStateSchema, initial: { archivedWorkspaces: [] } }
+});
+function isJsonlPersistence(persistence) {
+  return persistence.name === "session-persistence-jsonl" || persistence.name === "sessionPersistence" || persistence.constructor?.name === "JsonlSessionPersistence";
+}
 function jsonlSessionDirectory(persistence, header, location) {
-  if (persistence.name !== "session-persistence-jsonl" || location.kind !== "jsonl")
+  if (!isJsonlPersistence(persistence) || location.kind !== "jsonl")
     return;
   const root = persistence.root ?? persistence.config?.root;
   if (typeof root !== "string" || !isAbsolute(root) || !isAbsolute(location.path))
@@ -93,6 +104,9 @@ function strictCodec(typeSymbol, schema) {
     schema
   };
 }
+function isImSessionId(sessionId) {
+  return sessionId.startsWith("im:") || sessionId.startsWith("dsh-im-session-");
+}
 const ARCHIVE_REMOTE_METHODS = [
   "unarchiveSession",
   "deleteSession",
@@ -107,6 +121,13 @@ const ARCHIVE_REMOTE_METHODS = [
   "diagnoseSessionCaches",
   "rebuildSessionCaches",
   "cleanOrphanSubagents",
+  "diagnoseDeletedWorkspaces",
+  "cleanDeletedWorkspaces",
+  "archivedWorkspaces",
+  "archiveWorkspace",
+  "unarchiveWorkspace",
+  "diagnoseReattachableWorkspaces",
+  "restoreWorkspaceHistory",
   "moveSessionToWorkspace"
 ];
 function markRemoteMethod(instance, method) {
@@ -234,6 +255,8 @@ const ARCHIVE_MANAGER_INVOCATIONS = [
   ...cacheRebuildInvocations(),
   ...favoriteInvocations(),
   ...discoveryInvocations(),
+  ...deletedWorkspaceInvocations(),
+  ...workspaceArchiveInvocations(),
   {
     id: "@michengai/dsh-archive-manager#workspaceRegistry/unarchiveSession",
     service: "workspaceRegistry",
@@ -439,6 +462,91 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
     for (const method of ARCHIVE_REMOTE_METHODS) markRemoteMethod(this, method);
     registerHostRemote(this.ctx);
   }
+  /** 独立工作区归档域：只保存插件隐藏的工作区 ID 与归档时间，不改写官方工作区数据结构。 */
+  async archivedWorkspacesDomain() {
+    if (!this.archivedWorkspacesDomainPromise) {
+      this.archivedWorkspacesDomainPromise = this.ctx.storageDomain.open(archivedWorkspacesDomainSpec).then((domain) => {
+        this.ctx.effect(() => () => domain.close(), "archive-manager: \u5DE5\u4F5C\u533A\u5F52\u6863\u5B58\u50A8\u5173\u95ED");
+        return domain;
+      }).catch((error) => {
+        this.archivedWorkspacesDomainPromise = void 0;
+        throw error;
+      });
+    }
+    return this.archivedWorkspacesDomainPromise;
+  }
+  readArchivedWorkspacesRaw(domain) {
+    const raw = domain.global.get();
+    if (raw !== null && typeof raw === "object" && !Array.isArray(raw) && raw.archivedWorkspaces === void 0) {
+      return { archivedWorkspaces: [] };
+    }
+    return archivedWorkspacesStateSchema.parse(raw);
+  }
+  pruneArchivedWorkspaces(entries) {
+    const validIds = new Set(this.requireState().workspaceIds);
+    return entries.filter((entry) => validIds.has(entry.workspaceId));
+  }
+  async archivedWorkspaces() {
+    return this.enqueueOperation(async () => {
+      const domain = await this.archivedWorkspacesDomain();
+      const state = this.readArchivedWorkspacesRaw(domain);
+      const kept = this.pruneArchivedWorkspaces(state.archivedWorkspaces);
+      if (kept.length !== state.archivedWorkspaces.length) {
+        await domain.global.set({ archivedWorkspaces: kept });
+      }
+      return { archivedWorkspaces: kept };
+    });
+  }
+  async archiveWorkspace(input) {
+    const { workspaceId } = workspaceArchiveInputSchema.parse(input);
+    return this.enqueueOperation(async () => {
+      if (!this.requireState().workspaceIds.includes(workspaceId) || this.get(workspaceId) === void 0) {
+        throw new Error(`\u5DE5\u4F5C\u533A\u4E0D\u5B58\u5728: ${workspaceId}`);
+      }
+      const domain = await this.archivedWorkspacesDomain();
+      const state = this.readArchivedWorkspacesRaw(domain);
+      const kept = this.pruneArchivedWorkspaces(state.archivedWorkspaces);
+      if (!kept.some((entry) => entry.workspaceId === workspaceId)) {
+        kept.push({ workspaceId, archivedAt: Date.now() });
+      }
+      const next = archivedWorkspacesStateSchema.parse({ archivedWorkspaces: kept });
+      await domain.global.set(next);
+      return next;
+    });
+  }
+  async unarchiveWorkspace(input) {
+    const { workspaceId } = workspaceArchiveInputSchema.parse(input);
+    return this.enqueueOperation(async () => {
+      const domain = await this.archivedWorkspacesDomain();
+      const state = this.readArchivedWorkspacesRaw(domain);
+      const kept = this.pruneArchivedWorkspaces(state.archivedWorkspaces);
+      const filtered = kept.filter((entry) => entry.workspaceId !== workspaceId);
+      const next = archivedWorkspacesStateSchema.parse({ archivedWorkspaces: filtered });
+      if (filtered.length !== state.archivedWorkspaces.length) {
+        await domain.global.set(next);
+      }
+      return next;
+    });
+  }
+  async unarchiveWorkspaceIfArchived(workspaceId) {
+    return this.enqueueOperation(async () => {
+      const domain = await this.archivedWorkspacesDomain();
+      const state = this.readArchivedWorkspacesRaw(domain);
+      if (!state.archivedWorkspaces.some((entry) => entry.workspaceId === workspaceId)) {
+        return false;
+      }
+      const kept = this.pruneArchivedWorkspaces(state.archivedWorkspaces).filter((entry) => entry.workspaceId !== workspaceId);
+      await domain.global.set(archivedWorkspacesStateSchema.parse({ archivedWorkspaces: kept }));
+      return true;
+    });
+  }
+  async create(path, title) {
+    const entity = await super.create(path, title);
+    if (entity?.id) {
+      await this.unarchiveWorkspaceIfArchived(entity.id);
+    }
+    return entity;
+  }
   /** 只读取归档日志；已有实时实例读取快照，不调用 prepare、enter 或恢复接口。 */
   async readArchivedConversation(sessionId) {
     const ensureArchived = () => {
@@ -457,36 +565,50 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
     if (!persistence || typeof persistence.open !== "function") throw new Error("\u5F53\u524D\u5BBF\u4E3B\u4E0D\u652F\u6301\u53EA\u8BFB\u4F1A\u8BDD\uFF0C\u8BF7\u6253\u5F00\u5B8C\u6574\u4F1A\u8BDD\u67E5\u770B");
     return (await this.readStoredProjectionSource(persistence, sessionId)).events;
   }
-  /** 已归档与未归档共用正文检索；只读已知会话，不激活或改变归档状态。 */
-  async searchSessionContent(input) {
+  /** 有界并发检索限定批次会话，保持返回条目与失败列表顺序与输入一致。 */
+  async searchContentBatch(input, readMessages, verifyKnown = false) {
     const { sessionIds, query } = searchInputSchema.parse(input);
-    const items = [], failures = [];
-    for (const sessionId of sessionIds) {
-      try {
-        if (!await this.sessionKnown(sessionId)) throw new Error("\u4F1A\u8BDD\u4E0D\u5B58\u5728\uFF0C\u8BF7\u5237\u65B0\u5217\u8868");
-        const messages = extractConversation(await this.readConversationEvents(sessionId));
-        if (!await this.sessionKnown(sessionId)) throw new Error("\u4F1A\u8BDD\u5DF2\u79FB\u9664\uFF0C\u8BF7\u5237\u65B0\u5217\u8868");
-        const match = findContentMatch(messages, query);
-        if (match) items.push({ sessionId, ...match });
-      } catch (error) {
-        failures.push({ sessionId, message: errorMessage(error).slice(0, 500) });
+    const outcomes = new Array(sessionIds.length);
+    let cursor = 0;
+    const workerCount = Math.min(4, sessionIds.length);
+    const runWorker = async () => {
+      while (cursor < sessionIds.length) {
+        const index = cursor++;
+        const sessionId = sessionIds[index];
+        try {
+          if (verifyKnown && !await this.sessionKnown(sessionId)) throw new Error("\u4F1A\u8BDD\u4E0D\u5B58\u5728\uFF0C\u8BF7\u5237\u65B0\u5217\u8868");
+          const messages = await readMessages(sessionId);
+          if (verifyKnown && !await this.sessionKnown(sessionId)) throw new Error("\u4F1A\u8BDD\u5DF2\u79FB\u9664\uFF0C\u8BF7\u5237\u65B0\u5217\u8868");
+          const match = findContentMatch(messages, query);
+          outcomes[index] = match ? { ok: true, item: { sessionId, ...match } } : { ok: true };
+        } catch (error) {
+          outcomes[index] = { ok: false, failure: { sessionId, message: errorMessage(error).slice(0, 500) } };
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+    const items = [];
+    const failures = [];
+    for (const outcome of outcomes) {
+      if (outcome.ok) {
+        if (outcome.item) items.push(outcome.item);
+      } else {
+        failures.push(outcome.failure);
       }
     }
     return { items, failures };
   }
+  /** 已归档与未归档共用正文检索；只读已知会话，不激活或改变归档状态。 */
+  async searchSessionContent(input) {
+    return this.searchContentBatch(
+      input,
+      async (sessionId) => extractConversation(await this.readConversationEvents(sessionId)),
+      true
+    );
+  }
   /** 输入为限定批次的归档 ID 和关键词，逐条返回命中或失败。 */
   async searchArchivedContent(input) {
-    const { sessionIds, query } = searchInputSchema.parse(input);
-    const items = [], failures = [];
-    for (const sessionId of sessionIds) {
-      try {
-        const match = findContentMatch(await this.readArchivedConversation(sessionId), query);
-        if (match) items.push({ sessionId, ...match });
-      } catch (error) {
-        failures.push({ sessionId, message: errorMessage(error).slice(0, 500) });
-      }
-    }
-    return { items, failures };
+    return this.searchContentBatch(input, (sessionId) => this.readArchivedConversation(sessionId));
   }
   /** 返回最近八条对话或关键词附近的八条，单条最多 2000 字，不写入宿主数据。 */
   async previewArchivedSession(input) {
@@ -638,16 +760,28 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
     }
     return { items };
   }
-  /** 只读句柄必须关闭，避免激活 Agent 或写入会话日志。 */
-  /** 普通冷会话（登记工作区、未分组及已归档）均支持重建，排除子代理、活跃及活动中会话。 */
+  /** 普通冷会话（含 rewind，不含子代理、支线对话、未知起源、IM 通道、活跃及活动中会话）均支持重建。 */
   async cacheRebuildEligible(header) {
-    if (header.origin !== void 0 || header.id.startsWith("im:") || this.ctx.get("sessions")?.get(header.id) !== void 0) return false;
+    if (header.origin !== void 0 && header.origin !== "rewind" || isImSessionId(header.id) || this.ctx.get("sessions")?.get(header.id) !== void 0) return false;
     const activity = await this.ctx.waterfall("workspace/session-activity", { sessionId: header.id }, () => Promise.resolve([]));
     return activity.length === 0 && this.ctx.get("sessions")?.get(header.id) === void 0;
   }
+  /** 零 I/O 读取官方投影缓存：0.3.0+ 使用 sessionProjections.getProjectionsFromCache，0.2.x 回退 cachedSnapshot。 */
+  readCachedProjections(header, keys) {
+    const projections = this.ctx.get("sessionProjections");
+    if (typeof projections?.getProjectionsFromCache === "function") {
+      try {
+        return projections.getProjectionsFromCache(header, keys);
+      } catch (error) {
+        this.ctx.logger?.warn?.(`archive-manager: \u8BFB\u53D6\u5B98\u65B9\u6295\u5F71\u7F13\u5B58\u5931\u8D25\uFF0C\u56DE\u9000\u65E7\u7F13\u5B58\u63A5\u53E3: ${String(error)}`);
+      }
+    }
+    const cache = this.ctx.get("sessionProjectionCache");
+    return typeof cache?.cachedSnapshot === "function" ? cache.cachedSnapshot(header) : void 0;
+  }
   /** 检测仅读取头部与官方缓存，不读取会话正文。 */
   usableSessionListCache(header) {
-    const snapshot = this.ctx.get("sessionProjectionCache")?.cachedSnapshot(header);
+    const snapshot = this.readCachedProjections(header, ["title"]);
     return snapshot !== void 0 && Object.hasOwn(snapshot.values, "title");
   }
   async diagnoseSessionCaches() {
@@ -711,6 +845,10 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
         let stage = "lookup";
         try {
           const cache = this.ctx.get("sessionProjectionCache");
+          const sessionData = this.ctx.get("sessionData");
+          const projections = this.ctx.get("sessionProjections");
+          const hasColdSnapshot = typeof cache?.coldSnapshot === "function";
+          const hasWritePath = typeof cache?.write === "function" && typeof sessionData?.open === "function";
           const readHeader = async () => {
             const header2 = await this.readSessionHeaderDirect(item.sessionId);
             if (header2) return header2;
@@ -719,7 +857,7 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
             if (missing) (result.missingSourceSessionIds ??= []).push(item.sessionId);
             return void 0;
           };
-          if (!cache) {
+          if (!cache || !hasColdSnapshot && !hasWritePath) {
             stage = "save";
             throw new Error("Official session projection cache is unavailable");
           }
@@ -731,7 +869,7 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
           stage = "read";
           let source;
           try {
-            source = await this.readStoredProjectionSource(this.ctx.sessionPersistence, item.sessionId);
+            source = hasColdSnapshot ? await this.readStoredProjectionSource(this.ctx.sessionPersistence, item.sessionId) : await this.readColdProjectionData(sessionData, item.sessionId);
           } catch (readError) {
             const confirmed = await this.cacheSourceMissing(item.sessionId, item.identity);
             if (confirmed === true || confirmed !== false && isSessionNotFoundError(readError, item.sessionId)) {
@@ -749,7 +887,7 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
             return;
           }
           stage = "save";
-          await confirmColdCacheWrite(cache, source);
+          await confirmColdCacheWrite(cache, source, { projections });
           result.rebuiltSessionIds.push(item.sessionId);
         } catch (error) {
           result.failures.push({ sessionId: item.sessionId, stage, message: errorMessage(error).slice(0, 500) });
@@ -758,6 +896,16 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
     }
     return result;
   }
+  /** 0.3.0+ 只读打开会话数据视图供 cache.write 使用：底层立即关闭只读句柄，绝不写入日志或激活会话。 */
+  async readColdProjectionData(sessionData, sessionId) {
+    const data = await sessionData.open(sessionId, { mode: "read" });
+    return {
+      meta: data.header,
+      inheritedEventCount: data.inheritedEventCount,
+      data
+    };
+  }
+  /** 0.2.x 冷读来源：只读句柄用完必须关闭，避免激活 Agent 或写入会话日志。 */
   async readStoredProjectionSource(persistence, sessionId) {
     const handle = await persistence.open(sessionId, "read");
     try {
@@ -786,6 +934,7 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
       const deletedSessionIds = [];
       const skippedSessionIds = [];
       const failures = [];
+      const deferred = { bookkeeping: [], notifications: [] };
       let descendantHeaders;
       try {
         descendantHeaders = await this.listStoredHeaders();
@@ -796,13 +945,14 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
       }
       for (const sessionId of requestedSessionIds) {
         try {
-          const result = await this.deleteSessionCore(sessionId, descendantHeaders);
+          const result = await this.deleteSessionCore(sessionId, descendantHeaders, deferred);
           if (result?.skipped) skippedSessionIds.push(sessionId);
           else deletedSessionIds.push(sessionId);
         } catch (error) {
           failures.push({ sessionId, message: deletionFailureMessage(error) });
         }
       }
+      failures.push(...await this.flushDeferredSessionCleanup(deferred));
       return {
         requestedSessionIds,
         deletedSessionIds,
@@ -811,21 +961,68 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
       };
     });
   }
+  /**
+   * 提交批量删除缓冲的记账与通知。
+   * 归档集合与每个工作区各写一次，移除通知按删除顺序逐条发出（宿主没有批量移除事件）。
+   * 两个写入各自隔离：归档集合写失败不能连带跳过工作区记账（单条路径原本也是
+   * 各会话独立）；任一失败都把涉及的会话如实计入 failures，保留痕迹便于重试。
+   * 物理删除已经完成，通知仍要发出，否则客户端会一直显示已删掉的会话。
+   */
+  async flushDeferredSessionCleanup(deferred) {
+    const failures = [];
+    if (deferred.bookkeeping.length > 0) {
+      let markersError;
+      try {
+        await this.removeSessionMarkersFor(deferred.bookkeeping);
+      } catch (error2) {
+        markersError = error2;
+      }
+      let accountsError;
+      try {
+        await this.removeFromWorkspaceAccountsFor(deferred.bookkeeping);
+      } catch (error2) {
+        accountsError = error2;
+      }
+      const error = markersError ?? accountsError;
+      if (error !== void 0) {
+        const message = deletionFailureMessage(error);
+        for (const sessionId of deferred.bookkeeping) failures.push({ sessionId, message });
+      }
+    }
+    for (const sessionId of deferred.notifications) this.publishDeletedSession(sessionId);
+    return failures;
+  }
+  /** 从全局状态中移除已删除会话的归档与置顶标记；兼容缺少 pinnedSessionIds 的旧状态。 */
+  async removeSessionMarkers(sessionId) {
+    await this.removeSessionMarkersFor([sessionId]);
+  }
+  /** 批量版本：整批只写一次归档集合，避免每条会话各广播一次全局状态。 */
+  async removeSessionMarkersFor(sessionIds) {
+    const drop = new Set(sessionIds);
+    const state = this.requireState();
+    const archivedSessionIds = state.archivedSessionIds.filter((id) => !drop.has(id));
+    const pinnedList = Array.isArray(state.pinnedSessionIds) ? state.pinnedSessionIds : void 0;
+    const pinnedSessionIds = pinnedList === void 0 ? void 0 : pinnedList.filter((id) => !drop.has(id));
+    const archivedChanged = archivedSessionIds.length !== state.archivedSessionIds.length;
+    const pinnedChanged = pinnedList?.some((id) => drop.has(id)) ?? false;
+    if (!archivedChanged && !pinnedChanged) return;
+    await this.setState({
+      ...state,
+      archivedSessionIds,
+      ...pinnedSessionIds !== void 0 ? { pinnedSessionIds } : {}
+    });
+  }
   /** 删除未知会话遗留的投影行、spill、工作区记账和归档标记。 */
-  async cleanupUnknownArchivedSession(sessionId) {
+  async cleanupUnknownArchivedSession(sessionId, deferred) {
     const projCache = this.ctx.get("sessionProjectionCache");
     if (projCache !== void 0) await projCache.requireTable().delete(sessionId);
     await this.cleanSpill(sessionId);
-    await this.removeFromWorkspaceAccounts(sessionId);
-    const state = this.requireState();
-    if (state.archivedSessionIds.includes(sessionId)) {
-      await this.setState({
-        ...state,
-        archivedSessionIds: state.archivedSessionIds.filter(
-          (id) => id !== sessionId
-        )
-      });
+    if (deferred !== void 0) {
+      deferred.bookkeeping.push(sessionId);
+      return;
     }
+    await this.removeFromWorkspaceAccounts(sessionId);
+    await this.removeSessionMarkers(sessionId);
   }
   /** 以归档集合顺序解析批量目标，避免依赖浏览器尚未加载完整的摘要投影。 */
   archivedSessionIdsForTarget(input) {
@@ -865,10 +1062,10 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
     });
   }
   /** 串行化后的删除主体（级联路径复用：它已持有操作链，绝不能再入队）。 */
-  async deleteSessionCore(sessionId, descendantHeaders) {
+  async deleteSessionCore(sessionId, descendantHeaders, deferred) {
     if (!await this.sessionKnown(sessionId)) {
-      await this.cleanupUnknownArchivedSession(sessionId);
-      return { deleted: true, skipped: true };
+      await this.cleanupUnknownArchivedSession(sessionId, deferred);
+      return { deleted: true, skipped: true, deletedDescendantIds: [] };
     }
     const sessions = this.ctx.get("sessions");
     const live = sessions?.get(sessionId);
@@ -891,26 +1088,22 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
           `archive-manager: could not detach live session "${sessionId}" before deletion: ${String(error)}`
         );
       }
-    } else if (sessions !== void 0)
-      await this.publishColdSessionRemoval(sessionId, sessions);
+    }
     const projCache = this.ctx.get("sessionProjectionCache");
     if (projCache !== void 0) await projCache.requireTable().delete(sessionId);
-    await this.deleteDescendants(sessionId, descendantHeaders);
+    const deletedDescendantIds = await this.deleteDescendants(sessionId, descendantHeaders, deferred);
     await this.cleanSpill(sessionId);
     await this.removeTranscriptDirectory(sessionId);
-    const state = this.requireState();
-    if (state.archivedSessionIds.includes(sessionId)) {
-      await this.setState({
-        ...state,
-        archivedSessionIds: state.archivedSessionIds.filter(
-          (id) => id !== sessionId
-        )
-      });
+    if (deferred !== void 0) {
+      deferred.bookkeeping.push(sessionId);
+    } else {
+      await this.removeSessionMarkers(sessionId);
+      await this.removeFromWorkspaceAccounts(sessionId);
     }
-    await this.removeFromWorkspaceAccounts(sessionId);
     this.forgetIndexedSession(sessionId);
-    this.publishDeletedSession(sessionId);
-    return { deleted: true };
+    if (deferred !== void 0) deferred.notifications.push(sessionId);
+    else this.publishDeletedSession(sessionId);
+    return { deleted: true, deletedDescendantIds };
   }
   /** 删除完成后通知全部客户端；新版不再通过伪造冷会话生命周期触发通知。 */
   publishDeletedSession(sessionId) {
@@ -924,29 +1117,10 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
   }
   /** 物理删除成功后移除父类的会话头部和路径索引。 */
   forgetIndexedSession(sessionId) {
-    this.headers.delete(sessionId);
-    this.sessionPaths.delete(sessionId);
-    this.invalidSessionPaths.delete(sessionId);
-  }
-  /** 为未处于实时状态的持久化会话发布相同的移除事件。 */
-  async publishColdSessionRemoval(sessionId, sessions) {
-    const persistence = this.ctx.get("sessionPersistence");
-    if (persistence === void 0 || typeof persistence.prepare !== "function")
-      return;
-    try {
-      const preparation = await persistence.prepare(sessionId);
-      const detach = sessions.enter(preparation.session);
-      try {
-        sessions.announce(preparation.session);
-      } finally {
-        detach();
-        preparation[Symbol.dispose]();
-      }
-    } catch (error) {
-      this.ctx.logger.warn(
-        `archive-manager: could not publish removal for stored session "${sessionId}": ${String(error)}`
-      );
-    }
+    this.headers?.delete(sessionId);
+    this.sessionPaths?.delete(sessionId);
+    this.invalidSessionPaths?.delete(sessionId);
+    this.missingSessionPaths?.delete(sessionId);
   }
   /** 官方 JSONL 已知布局清理会话专属目录；其他后端只删除定位到的工件。 */
   async removeTranscriptDirectory(sessionId) {
@@ -969,19 +1143,19 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
       if (directory !== void 0) {
         target = { path: directory, kind: "session directory" };
         for (const path of [dirname(directory), directory]) {
-          let stat;
+          let stat2;
           try {
-            stat = await lstat(path);
+            stat2 = await lstat(path);
           } catch (error) {
             if (errorCode(error) === "ENOENT") continue;
             throw error;
           }
-          if (stat.isSymbolicLink())
+          if (stat2.isSymbolicLink())
             throw new Error(`refusing to delete through symbolic link "${path}"`);
-          if (!stat.isDirectory())
+          if (!stat2.isDirectory())
             throw new Error(`expected session storage directory "${path}"`);
         }
-      } else if (persistence.name === "session-persistence-jsonl") {
+      } else if (isJsonlPersistence(persistence)) {
         this.ctx.logger.warn(
           `archive-manager: session "${sessionId}": JSONL directory ownership could not be verified; falling back to artifact-only deletion at "${location.path}" (parent directory retained)`
         );
@@ -1016,14 +1190,19 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
   }
   /** 把 id 从每个工作区记录中移除，并刷新实体快照。 */
   async removeFromWorkspaceAccounts(sessionId) {
+    await this.removeFromWorkspaceAccountsFor([sessionId]);
+  }
+  /** 批量版本：整批每个工作区只写一次记账。 */
+  async removeFromWorkspaceAccountsFor(sessionIds) {
+    const drop = new Set(sessionIds);
     const table = this.requireTable();
     const state = this.requireState();
     for (const workspaceId of state.workspaceIds) {
       const record2 = table.get(workspaceId);
-      if (record2 === void 0 || !record2.sessionIds.includes(sessionId)) continue;
+      if (record2 === void 0 || !record2.sessionIds.some((id) => drop.has(id))) continue;
       const next = await table.update(workspaceId, (current) => ({
         ...current,
-        sessionIds: current.sessionIds.filter((id) => id !== sessionId),
+        sessionIds: current.sessionIds.filter((id) => !drop.has(id)),
         updatedAt: /* @__PURE__ */ (/* @__PURE__ */ new Date()).toISOString()
       }));
       const entity = this.entities.get(workspaceId);
@@ -1033,7 +1212,8 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
   /** 尽力而为的级联删除：删除 `sessionId` 的 SUBAGENT 子会话。
    * 仅头部标记 `origin: "subagent"` 的会话参与：单凭 `parentSession` 有歧义
    *（fork 分支也携带它），而 fork 分支是独立的用户会话，绝不能被级联删除。 */
-  async deleteDescendants(sessionId, storedHeaders) {
+  async deleteDescendants(sessionId, storedHeaders, deferred) {
+    const deletedIds = [];
     try {
       const descendants = [];
       const collected = /* @__PURE__ */ new Set();
@@ -1054,7 +1234,13 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
       for (const childId of descendants) {
         try {
           if (!await this.sessionKnown(childId)) continue;
-          await this.deleteSessionCore(childId, storedHeaders);
+          const result = await this.deleteSessionCore(childId, storedHeaders, deferred);
+          if (!result.skipped) {
+            deletedIds.push(childId);
+            if (result.deletedDescendantIds.length > 0) {
+              deletedIds.push(...result.deletedDescendantIds);
+            }
+          }
         } catch (error) {
           this.ctx.logger.warn(
             `archive-manager: cascade delete of subagent session "${childId}" (child of "${sessionId}") failed: ${String(error)}`
@@ -1066,6 +1252,7 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
         `archive-manager: descendant enumeration for deleted session "${sessionId}" failed: ${String(error)}`
       );
     }
+    return deletedIds;
   }
   /** 尽力而为的 spill 清理：移除该会话作用域的 spill 目录。 */
   async cleanSpill(sessionId) {
@@ -1179,6 +1366,423 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
     });
   }
   /**
+   * 诊断已被官方「删除工作区」移除登记、但会话日志与缓存仍残留在 DSH 中的原工作区路径。
+   * 按规范化 cwd 聚合，包含未归档、已归档与隐藏占位/旁路/子代理会话；永不涉及本地目录删除。
+   */
+  async diagnoseDeletedWorkspaces() {
+    const { groups } = await this.collectDetachedWorkspaceGroups();
+    const items = groups.map((group) => ({
+      cwd: group.cwd,
+      title: group.title,
+      directoryExists: group.directoryExists,
+      unarchivedCount: group.unarchivedCount,
+      archivedCount: group.archivedCount,
+      hiddenCount: group.hiddenCount,
+      totalCount: group.headers.length,
+      hasActive: group.activeDetails.length > 0,
+      totalSizeBytes: group.totalSizeBytes
+    }));
+    return {
+      count: items.length,
+      totalSessions: items.reduce((sum, item) => sum + item.totalCount, 0),
+      totalSizeBytes: items.reduce((sum, item) => sum + item.totalSizeBytes, 0),
+      items
+    };
+  }
+  /**
+   * 清理指定已删除工作区路径（cwd）下在 DSH 内的全部残留会话与缓存。
+   * 未传 cwds 时仅清理“原目录已不存在”的失效工作区，防止误清仍在本地的目录。
+   */
+  async cleanDeletedWorkspaces(input) {
+    const target = cleanDeletedWorkspacesTargetSchema.parse(input);
+    return this.enqueueOperation(async () => {
+      const { groups, storedHeaders, pathCache, resolvePath } = await this.collectDetachedWorkspaceGroups();
+      const byKey = new Map(groups.map((group) => [group.canonicalKey, group]));
+      const byRaw = new Map(groups.map((group) => [group.cwd, group]));
+      const selected = [];
+      const seenKeys = /* @__PURE__ */ new Set();
+      const skippedCwds = [];
+      if (target.cwds !== void 0) {
+        for (const rawCwd of [...new Set(target.cwds)]) {
+          let matched = byRaw.get(rawCwd);
+          if (matched === void 0) {
+            const info = await resolvePath(rawCwd, pathCache);
+            matched = byKey.get(info.canonicalKey) ?? byKey.get(info.lexicalKey);
+          }
+          if (matched === void 0) {
+            skippedCwds.push(rawCwd);
+            continue;
+          }
+          if (!seenKeys.has(matched.canonicalKey)) {
+            seenKeys.add(matched.canonicalKey);
+            selected.push(matched);
+          }
+        }
+      } else {
+        for (const group of groups) {
+          if (!group.directoryExists) {
+            seenKeys.add(group.canonicalKey);
+            selected.push(group);
+          }
+        }
+      }
+      const persistence = this.ctx.get("sessionPersistence");
+      const cleanedCwds = [];
+      const cleanedSessionIds = [];
+      const cleanedSessionIdSet = /* @__PURE__ */ new Set();
+      const failures = [];
+      for (const group of selected) {
+        if (group.activeDetails.length > 0) {
+          failures.push({
+            cwd: group.cwd,
+            message: group.activeDetails.join("; ").slice(0, 400),
+            code: "ACTIVE_SESSION",
+            activeCount: group.activeDetails.length
+          });
+          continue;
+        }
+        const bucketDirs = /* @__PURE__ */ new Set();
+        if (persistence !== void 0 && typeof persistence.locate === "function") {
+          for (const header of group.headers) {
+            try {
+              const location = persistence.locate(header);
+              if (location !== void 0 && typeof location.path === "string") {
+                const directory = jsonlSessionDirectory(persistence, header, location);
+                if (directory !== void 0) {
+                  const bucket = dirname(directory);
+                  const bucketName = basename(bucket);
+                  if (bucketName.startsWith("--") && bucketName.endsWith("--")) {
+                    bucketDirs.add(bucket);
+                  }
+                }
+              }
+            } catch {
+            }
+          }
+        }
+        const ordered = [...group.headers].sort((a, b) => {
+          const aSub = a.origin === "subagent" ? 1 : 0;
+          const bSub = b.origin === "subagent" ? 1 : 0;
+          return aSub - bSub;
+        });
+        let groupFailed = false;
+        for (const header of ordered) {
+          try {
+            if (!await this.sessionKnown(header.id)) continue;
+            const deleted = await this.deleteSessionCore(header.id, storedHeaders);
+            if (!deleted.skipped) {
+              for (const deletedId of [header.id, ...deleted.deletedDescendantIds]) {
+                if (!cleanedSessionIdSet.has(deletedId)) {
+                  cleanedSessionIdSet.add(deletedId);
+                  cleanedSessionIds.push(deletedId);
+                }
+              }
+            }
+          } catch (error) {
+            failures.push({ cwd: group.cwd, message: deletionFailureMessage(error) });
+            groupFailed = true;
+            break;
+          }
+        }
+        if (!groupFailed) {
+          for (const bucketDir of bucketDirs) {
+            try {
+              const rest = await readdir(bucketDir);
+              if (rest.length === 0) await rmdir(bucketDir);
+            } catch {
+            }
+          }
+          cleanedCwds.push(group.cwd);
+        }
+      }
+      return { cleanedCwds, cleanedSessionIds, skippedCwds, failures };
+    });
+  }
+  async diagnoseReattachableWorkspaces() {
+    const { groups } = await this.collectWorkspaceHistoryGroups("reattachable");
+    const items = groups.filter((group) => group.workspaceId !== void 0 && group.unarchivedCount + group.archivedCount > 0).map((group) => ({
+      workspaceId: group.workspaceId,
+      cwd: group.cwd,
+      title: group.title,
+      unarchivedCount: group.unarchivedCount,
+      archivedCount: group.archivedCount,
+      hiddenCount: group.hiddenCount,
+      totalCount: group.headers.length,
+      hasActive: group.activeDetails.length > 0,
+      totalSizeBytes: group.totalSizeBytes
+    }));
+    return {
+      count: items.length,
+      totalSessions: items.reduce((sum, item) => sum + item.unarchivedCount + item.archivedCount, 0),
+      items
+    };
+  }
+  /**
+   * 恢复或创建工作区并重新关联历史可见会话。
+   * `skippedSessionIds` 仅记录该工作区下无已登记祖先的隐藏会话（如独立会话的子代理、旁路或空白占位）。
+   */
+  async restoreWorkspaceHistory(input) {
+    const { cwd } = restoreWorkspaceHistoryInputSchema.parse(input);
+    let infoStat;
+    try {
+      infoStat = await stat(cwd);
+    } catch {
+      throw new Error(`\u76EE\u5F55\u4E0D\u5B58\u5728\uFF0C\u65E0\u6CD5\u6062\u590D\u5DE5\u4F5C\u533A: ${cwd}`);
+    }
+    if (!infoStat.isDirectory()) {
+      throw new Error(`\u76EE\u5F55\u4E0D\u5B58\u5728\uFF0C\u65E0\u6CD5\u6062\u590D\u5DE5\u4F5C\u533A: ${cwd}`);
+    }
+    let canonicalPath = cwd;
+    try {
+      canonicalPath = await realpath(cwd);
+    } catch {
+    }
+    const normalizeKey = (rawPath) => {
+      const resolved = normalize(resolve(rawPath));
+      const root = parse(resolved).root;
+      const trimmed = resolved === root ? resolved : resolved.replace(/[\\/]+$/, "");
+      return process.platform === "win32" ? trimmed.toLowerCase() : trimmed;
+    };
+    const targetLexicalKey = normalizeKey(cwd);
+    const targetCanonicalKey = normalizeKey(canonicalPath);
+    const state = this.requireState();
+    const table = this.requireTable();
+    let existingWorkspaceId;
+    for (const workspaceId of state.workspaceIds) {
+      const ws = table.get(workspaceId);
+      const wsPath = resolveWorkspaceMainDirectory(this, ws, (error, envId) => {
+        this.ctx.logger?.warn?.(`archive-manager: failed to resolve workspace "${workspaceId}" environment "${envId}": ${String(error)}`);
+      });
+      if (wsPath === void 0) continue;
+      const wsLex = normalizeKey(wsPath);
+      let wsCan = wsLex;
+      try {
+        wsCan = normalizeKey(await realpath(wsPath));
+      } catch {
+      }
+      if (wsLex === targetLexicalKey || wsCan === targetCanonicalKey || wsLex === targetCanonicalKey || wsCan === targetLexicalKey) {
+        existingWorkspaceId = workspaceId;
+        break;
+      }
+    }
+    let created = false;
+    let unarchivedWorkspace = false;
+    let entity = existingWorkspaceId !== void 0 ? this.get(existingWorkspaceId) : void 0;
+    if (entity === void 0) {
+      entity = await this.create(canonicalPath);
+      created = true;
+    } else {
+      unarchivedWorkspace = await this.unarchiveWorkspaceIfArchived(entity.id);
+    }
+    const { groups: reattachableGroups } = await this.collectWorkspaceHistoryGroups("reattachable");
+    const matchedGroup = reattachableGroups.find((group) => group.workspaceId === entity.id);
+    const restoredSessionIds = [];
+    const skippedSessionIds = [];
+    const failedSessionIds = [];
+    if (matchedGroup !== void 0) {
+      const visibleHeaders = [];
+      for (const header of matchedGroup.headers) {
+        const snapshot = this.readCachedProjections(header, ["sessionListMetadata"]);
+        const rawMeta = snapshot?.values?.sessionListMetadata;
+        const isBlank = typeof rawMeta === "object" && rawMeta !== null && !Array.isArray(rawMeta) && rawMeta.blank === true;
+        const isHidden = header.origin === "subagent" || header.origin === "side" || isBlank;
+        if (isHidden) skippedSessionIds.push(header.id);
+        else visibleHeaders.push(header);
+      }
+      visibleHeaders.sort((a, b) => Number(a.createdAt ?? 0) - Number(b.createdAt ?? 0));
+      for (const header of visibleHeaders) {
+        try {
+          await entity.attachSession(header.id);
+          restoredSessionIds.push(header.id);
+        } catch {
+          failedSessionIds.push(header.id);
+        }
+      }
+    }
+    return {
+      workspaceId: entity.id,
+      created,
+      unarchivedWorkspace,
+      restoredSessionIds,
+      skippedSessionIds,
+      failedSessionIds
+    };
+  }
+  async collectDetachedWorkspaceGroups() {
+    return this.collectWorkspaceHistoryGroups("detached");
+  }
+  async collectWorkspaceHistoryGroups(mode = "detached") {
+    const lexicalNormalizePath = (rawPath) => {
+      const resolved = normalize(resolve(rawPath));
+      const root = parse(resolved).root;
+      const trimmed = resolved === root ? resolved : resolved.replace(/[\\/]+$/, "");
+      return process.platform === "win32" ? trimmed.toLowerCase() : trimmed;
+    };
+    const trimDisplayPath = (rawPath) => {
+      const resolved = normalize(resolve(rawPath));
+      const root = parse(resolved).root;
+      return resolved === root ? resolved : resolved.replace(/[\\/]+$/, "");
+    };
+    const pathCache = /* @__PURE__ */ new Map();
+    const resolvePath = async (rawPath, cache) => {
+      const cached = cache.get(rawPath);
+      if (cached !== void 0) return cached;
+      const lexicalKey = lexicalNormalizePath(rawPath);
+      let canonicalKey = lexicalKey;
+      let displayPath = trimDisplayPath(rawPath);
+      let directoryExists = false;
+      try {
+        const info = await stat(rawPath);
+        if (info.isDirectory()) {
+          directoryExists = true;
+          try {
+            const real = await realpath(rawPath);
+            canonicalKey = lexicalNormalizePath(real);
+            displayPath = trimDisplayPath(real);
+          } catch {
+          }
+        }
+      } catch {
+        directoryExists = false;
+      }
+      const entry = { canonicalKey, lexicalKey, displayPath, directoryExists };
+      cache.set(rawPath, entry);
+      return entry;
+    };
+    const state = this.requireState();
+    const table = this.requireTable();
+    const accountedSessionIds = /* @__PURE__ */ new Set();
+    const registeredByKey = /* @__PURE__ */ new Map();
+    for (const workspaceId of state.workspaceIds) {
+      const ws = table.get(workspaceId);
+      if (ws === void 0) continue;
+      for (const sessionId of ws.sessionIds) accountedSessionIds.add(sessionId);
+      const wsPath = resolveWorkspaceMainDirectory(this, ws, (error, envId) => {
+        this.ctx.logger?.warn?.(`archive-manager: failed to resolve workspace "${workspaceId}" environment "${envId}": ${String(error)}`);
+      });
+      if (wsPath !== void 0) {
+        const lexKey = lexicalNormalizePath(wsPath);
+        const resolved = await resolvePath(wsPath, pathCache);
+        const meta = {
+          workspaceId,
+          path: resolved.displayPath,
+          title: (typeof ws.title === "string" && ws.title.length > 0 ? ws.title : basename(resolved.displayPath)) || resolved.displayPath
+        };
+        if (!registeredByKey.has(lexKey)) registeredByKey.set(lexKey, meta);
+        if (!registeredByKey.has(resolved.canonicalKey)) registeredByKey.set(resolved.canonicalKey, meta);
+      }
+    }
+    const persistence = this.ctx.get("sessionPersistence");
+    const storedHeaders = persistence !== void 0 && typeof persistence.list === "function" ? await this.listStoredHeaders() : [];
+    const headersById = /* @__PURE__ */ new Map();
+    for (const header of storedHeaders) {
+      if (typeof header?.id === "string" && header.id.length > 0) {
+        headersById.set(header.id, header);
+      }
+    }
+    for (const session of this.ctx.get("sessions")?.list?.() ?? []) {
+      if (session?.header && typeof session.header.id === "string" && session.header.id.length > 0) {
+        headersById.set(session.header.id, session.header);
+      }
+    }
+    const isDependentOrigin = (origin) => origin === "subagent" || origin === "side";
+    const accountedAncestryCache = /* @__PURE__ */ new Map();
+    const hasAccountedAncestor = (header) => {
+      if (!isDependentOrigin(header.origin)) return false;
+      const trail = [];
+      const visited = /* @__PURE__ */ new Set();
+      let parentId = typeof header.parentSession === "string" ? header.parentSession : "";
+      while (parentId.length > 0 && !visited.has(parentId)) {
+        const cached = accountedAncestryCache.get(parentId);
+        if (cached !== void 0) {
+          for (const id of trail) accountedAncestryCache.set(id, cached);
+          return cached;
+        }
+        visited.add(parentId);
+        if (accountedSessionIds.has(parentId)) {
+          accountedAncestryCache.set(parentId, true);
+          for (const id of trail) accountedAncestryCache.set(id, true);
+          return true;
+        }
+        trail.push(parentId);
+        const parent = headersById.get(parentId);
+        if (parent === void 0 || !isDependentOrigin(parent.origin)) break;
+        parentId = typeof parent.parentSession === "string" ? parent.parentSession : "";
+      }
+      for (const id of trail) accountedAncestryCache.set(id, false);
+      return false;
+    };
+    const archivedSet = new Set(state.archivedSessionIds);
+    const groupsMap = /* @__PURE__ */ new Map();
+    for (const header of headersById.values()) {
+      if (accountedSessionIds.has(header.id) || isImSessionId(header.id)) continue;
+      if (hasAccountedAncestor(header)) continue;
+      if (typeof header.cwd !== "string" || header.cwd.length === 0 || !isAbsolute(header.cwd)) continue;
+      const info = await resolvePath(header.cwd, pathCache);
+      const registered = registeredByKey.get(info.canonicalKey) ?? registeredByKey.get(info.lexicalKey);
+      if (mode === "detached" && registered !== void 0) continue;
+      if (mode === "reattachable" && registered === void 0) continue;
+      const groupKey = mode === "reattachable" ? registered.workspaceId : info.canonicalKey;
+      let group = groupsMap.get(groupKey);
+      if (group === void 0) {
+        const title = registered?.title ?? (basename(info.displayPath) || info.displayPath);
+        group = {
+          workspaceId: registered?.workspaceId,
+          canonicalKey: info.canonicalKey,
+          cwd: registered?.path ?? info.displayPath,
+          title,
+          directoryExists: info.directoryExists,
+          unarchivedCount: 0,
+          archivedCount: 0,
+          hiddenCount: 0,
+          activeDetails: [],
+          totalSizeBytes: 0,
+          headers: []
+        };
+        groupsMap.set(groupKey, group);
+      }
+      const snapshot = this.readCachedProjections(header, ["sessionListMetadata"]);
+      const rawMeta = snapshot?.values?.sessionListMetadata;
+      const isBlank = typeof rawMeta === "object" && rawMeta !== null && !Array.isArray(rawMeta) && rawMeta.blank === true;
+      const isHidden = header.origin === "subagent" || header.origin === "side" || isBlank;
+      if (isHidden) group.hiddenCount += 1;
+      else if (archivedSet.has(header.id)) group.archivedCount += 1;
+      else group.unarchivedCount += 1;
+      if (typeof this.ctx.waterfall === "function") {
+        const activity = await this.ctx.waterfall(
+          "workspace/session-activity",
+          { sessionId: header.id },
+          () => Promise.resolve([])
+        );
+        if (Array.isArray(activity) && activity.length > 0) {
+          const kinds = activity.map((entry) => entry?.kind).filter((k) => typeof k === "string" && k.length > 0);
+          group.activeDetails.push(`session "${header.id}" is active (${kinds.join(", ") || "running"})`);
+        }
+      }
+      let sizeBytes = 0;
+      try {
+        if (persistence !== void 0 && typeof persistence.locate === "function") {
+          const location = persistence.locate(header);
+          if (location !== void 0 && typeof location.path === "string") {
+            const directory = jsonlSessionDirectory(persistence, header, location);
+            sizeBytes = await estimatePathSize(directory ?? location.path);
+          }
+        }
+      } catch {
+        sizeBytes = 0;
+      }
+      group.totalSizeBytes += sizeBytes;
+      group.headers.push(header);
+    }
+    const groups = [...groupsMap.values()].sort((a, b) => {
+      if (a.directoryExists !== b.directoryExists) return a.directoryExists ? 1 : -1;
+      if (a.totalSizeBytes !== b.totalSizeBytes) return b.totalSizeBytes - a.totalSizeBytes;
+      if (a.headers.length !== b.headers.length) return b.headers.length - a.headers.length;
+      return a.cwd < b.cwd ? -1 : a.cwd > b.cwd ? 1 : 0;
+    });
+    return { groups, storedHeaders, pathCache, resolvePath };
+  }
+  /**
    * 安全跨工作区会话移动：支持未分组归并及带备份的跨目录物理迁移。
    */
   async moveSessionToWorkspace(input) {
@@ -1189,8 +1793,11 @@ var ArchiveWorkspaceRegistry = class extends WorkspaceRegistry {
           workspaceRegistry: this,
           sessionPersistence: this.ctx.get("sessionPersistence"),
           sessionProjectionCache: this.ctx.get("sessionProjectionCache"),
+          sessionData: this.ctx.get("sessionData"),
           sessions: this.ctx.get("sessions"),
           agents: this.ctx.get("agents"),
+          sessionController: this.ctx.get("sessionController"),
+          workingDirectory: this.ctx.get("workingDirectory"),
           logger: this.ctx.logger
         },
         sessionId,
@@ -1241,6 +1848,9 @@ function installArchiveWorkspace(registry) {
   const restoreRemote = bindOverlayRemote(registry);
   const originalUnarchive = target.unarchiveSession;
   const unarchiveDescriptor = Object.getOwnPropertyDescriptor(target, "unarchiveSession");
+  const originalCreate = target.create;
+  const createDescriptor = Object.getOwnPropertyDescriptor(target, "create");
+  const unarchiveIfArchived = ArchiveWorkspaceRegistry.prototype.unarchiveWorkspaceIfArchived;
   const restoredMethods = [];
   const copiedMethods = [];
   for (const name of Object.getOwnPropertyNames(ArchiveWorkspaceRegistry.prototype)) {
@@ -1258,6 +1868,19 @@ function installArchiveWorkspace(registry) {
           return { archivedSessionIds: [...this.requireState().archivedSessionIds] };
         }
       });
+    } else if (name === "create") {
+      Object.defineProperty(target, name, {
+        configurable: createDescriptor?.configurable ?? true,
+        enumerable: createDescriptor?.enumerable ?? true,
+        writable: true,
+        value: async function(path, title) {
+          const entity = await originalCreate.call(this, path, title);
+          if (entity && typeof entity === "object" && "id" in entity && typeof entity.id === "string") {
+            await unarchiveIfArchived.call(this, entity.id);
+          }
+          return entity;
+        }
+      });
     } else target[name] = method;
     copiedMethods.push(name);
   }
@@ -1269,6 +1892,7 @@ function installArchiveWorkspace(registry) {
     restoreRemote();
     for (const item of restoredMethods.reverse()) {
       if (item.name === "unarchiveSession" && unarchiveDescriptor !== void 0) Object.defineProperty(target, item.name, unarchiveDescriptor);
+      else if (item.name === "create" && createDescriptor !== void 0) Object.defineProperty(target, item.name, createDescriptor);
       else if (item.hadOwn) target[item.name] = item.previous;
       else delete target[item.name];
     }

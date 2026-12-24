@@ -123,6 +123,7 @@ dshyes tui [--session <id>]
 - **[dsh-tui](https://github.com/dsh-tui/dsh-tui)**（MIT）—— `dshyes tui` 的功能与交互参照对象。像素鲸鱼头部的渲染路径（LogoV2）、per-token 流式行为、段落/换行的排版约定、`!` shell 模式、`.claude/commands` 自定义命令、主题设计语言、双击 Ctrl+C 退出等均参照或移植自该项目。范围说明：只对齐社区版 dsh-tui 插件的功能与 UI，不实现官方 dsh-tui-plugin，也不做 DSH core 的全面集成。
 - **[dsh-ui-whale](https://github.com/lhh010/dsh-ui-whale)** by @lhh010（BSD-3-Clause）—— 像素鲸鱼的美术素材来源。动画帧（25×40 字符网格）由其手绘 Excel  artwork 转换而来；分层 sprite 合成语义（摆尾 / 拍鳍 / 爱心 / 睡眠 Z / 眨眼可独立并行）移植自其 `src/client/sprite.ts`；`scripts/verify-whale-idle.mjs` 保证与原插件逐像素一致。原始版权说明保留在 `lib/tui/whaleFrames.mjs` / `lib/tui/whaleLayers.mjs` 文件头。
 - **[dsh-map-tools](https://github.com/HorusJiang/dsh-map-tools)** by @HorusJiang（MIT）—— 地图工具的功能与实现参照对象。路线 / 地理编码 / POI 工具、高德与 OSM/OSRM 双源客户端、静态地图与路线卡片渲染（含回合尾部折叠）移植自其 v0.7.4；dshyes 侧改动：配置改存 `dshyes-general.json` 并走 `/dshyes/api/map/config`、去掉回环围栏与 `?open=true`、设置卡改用 dshyes 字典与样式约定。
+- **[dsh-archive-manager](https://github.com/MichengAI/dsh-archive-manager)** by @MichengAI（`@michengai/dsh-archive-manager`）—— 归档 / 工作区注册这套功能的参考对象：`lib/archive/` 的 workspaceRegistry 接口（RPC id、`lib/workspace.js` 的挂接方式）参照其实现；dshyes 侧改动：接口自持实现不依赖该插件运行，收藏域、缓存重建、跨工作区移动、孤儿清理等为 dshyes 自有扩展。
 - **[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)**（`@deepseek-ai/dsh`）—— dshyes 所扩展的宿主平台：Web GUI、会话 / 模型 / 审批 RPC、`$events` 提问卡通道均来自 DSH 本身；提问卡的应答语义参照其官方 web 客户端实现。
 
 ## 许可
