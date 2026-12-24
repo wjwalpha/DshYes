@@ -192,6 +192,20 @@ export function writePiAiProvider(ymlPath, profile) {
   const block = buildProviderYaml(profile);
 
   let result = replaceOrInsertProvider(lines, profile.route, block);
+  // Cascade: when the model list changes, drop compaction modelPolicies
+  // entries for models no longer listed — deleting a model otherwise leaves
+  // an orphan headroom policy behind (it never matches again).
+  if (Array.isArray(profile.models)) {
+    try {
+      let yml2 = result.join("\n");
+      const keep = new Set(profile.models.map((m) => m && m.id).filter(Boolean));
+      for (const entry of parseCompactionHeadroom(yml2).models) {
+        if (entry.provider !== profile.route || !entry.model || keep.has(entry.model)) continue;
+        yml2 = setCompactionModelHeadroom(yml2, entry.provider, entry.model, null);
+      }
+      result = yml2.split("\n");
+    } catch { /* cleanup is best-effort; provider write must not fail */ }
+  }
   writeFileSync(ymlPath, result.join("\n"));
 }
 

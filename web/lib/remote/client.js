@@ -1980,53 +1980,67 @@ function __archiveFactory(require) {
 				return null;
 			}
 
+			function eachImageCheckbox(fn) {
+				var labels = $$("label");
+				for (var i = 0; i < labels.length; i++) {
+					if (labels[i].textContent.trim() !== "图片") continue;
+					var cb = labels[i].querySelector("input[type='checkbox']");
+					if (!cb) {
+						var sib = labels[i].previousElementSibling;
+						if (sib && sib.tagName === "INPUT" && sib.type === "checkbox") cb = sib;
+					}
+					if (cb) fn(cb);
+				}
+			}
+
 			function injectImageCount() {
-				var imgCb = findImageCheckbox();
-				if (!imgCb) return;
-				var existing = document.querySelector("." + MK + "_imgCnt");
-				if (existing) {
+				// 每个展开的模型卡各注入一个「数量」，去重只看本行容器，不全局
+				eachImageCheckbox(function (imgCb) {
 					var imgLabel = imgCb.closest("label");
-					var nearCb = imgLabel && imgLabel.parentElement &&
-						imgLabel.parentElement.contains(existing);
-					if (nearCb) {
-						var inp = existing.querySelector("." + MK + "_imgCntIn");
-						if (inp) {
+					var row = (imgLabel && imgLabel.parentElement) || imgCb.parentElement;
+					var existing = row.querySelector("." + MK + "_imgCnt");
+					if (existing) {
+						var oldInp = existing.querySelector("." + MK + "_imgCntIn");
+						if (oldInp) {
 							existing.style.display = imgCb.checked ? "inline-flex" : "none";
 							return;
 						}
+						existing.remove();
 					}
-					existing.remove();
-				}
-				var wrapper = document.createElement("div");
-				wrapper.className = MK + "_imgCnt";
-				wrapper.style.cssText =
-					"display:inline-flex;align-items:center;gap:4px;margin-left:6px;vertical-align:middle;" +
-					"pointer-events:auto;position:relative;z-index:10;";
-				var span = document.createElement("span");
-				span.textContent = "数量";
-				span.style.cssText = "font-size:12px;color:#999;white-space:nowrap;";
-				var input = document.createElement("input");
-				input.type = "number";
-				input.min = "1";
-				input.step = "1";
-				input.value = "50";
-				input.className = MK + "_imgCntIn";
-				input.style.cssText =
-					"width:56px;padding:6px 6px;border:1px solid #ddd;border-radius:6px;font-size:16px;text-align:center;" +
-					"pointer-events:auto;opacity:1;";
-				wrapper.appendChild(span);
-				wrapper.appendChild(input);
-				var imgLabel = imgCb.closest("label");
-				if (imgLabel && imgLabel.parentElement) {
-					imgLabel.parentElement.insertBefore(wrapper, imgLabel.nextSibling);
-				} else {
-					imgCb.parentElement.appendChild(wrapper);
-				}
-				function sync() {
-					wrapper.style.display = imgCb.checked ? "inline-flex" : "none";
-				}
-				imgCb.addEventListener("change", sync);
-				sync();
+					var wrapper = document.createElement("div");
+					wrapper.className = MK + "_imgCnt";
+					wrapper.style.cssText =
+						"display:inline-flex;align-items:center;gap:4px;margin-left:6px;vertical-align:middle;" +
+						"pointer-events:auto;position:relative;z-index:10;";
+					var span = document.createElement("span");
+					span.textContent = "数量";
+					span.style.cssText = "font-size:12px;color:#999;white-space:nowrap;";
+					var input = document.createElement("input");
+					input.type = "number";
+					input.min = "1";
+					input.step = "1";
+					input.value = "50";
+					input.className = MK + "_imgCntIn";
+					input.style.cssText =
+						"width:56px;padding:6px 6px;border:1px solid #ddd;border-radius:6px;font-size:16px;text-align:center;" +
+						"pointer-events:auto;opacity:1;";
+					wrapper.appendChild(span);
+					wrapper.appendChild(input);
+					if (imgLabel) row.insertBefore(wrapper, imgLabel.nextSibling);
+					else row.appendChild(wrapper);
+					// maxRequestImages 是全局值：改一个「数量」镜像到其余
+					input.addEventListener("input", function () {
+						var all = $$("." + MK + "_imgCntIn");
+						for (var k = 0; k < all.length; k++) {
+							if (all[k] !== input) all[k].value = input.value;
+						}
+					});
+					function sync() {
+						wrapper.style.display = imgCb.checked ? "inline-flex" : "none";
+					}
+					imgCb.addEventListener("change", sync);
+					sync();
+				});
 			}
 
 			function saveMaxImages(val) {
@@ -2097,48 +2111,63 @@ function __archiveFactory(require) {
 				return "";
 			}
 
+			// 向上找到「恰好含一个最大输出 label」的祖先 = 一张展开的模型卡
+			function cardScope(el) {
+				var node = el;
+				var best = null;
+				while (node && node !== document.body) {
+					var labs = $$("label", node);
+					var count = 0;
+					for (var i = 0; i < labs.length; i++) {
+						if ((labs[i].textContent || "").indexOf("最大输出") !== -1) count++;
+					}
+					if (count === 1) best = node;
+					else if (count > 1) break;
+					node = node.parentElement;
+				}
+				return best || el;
+			}
+
 			function injectHeadroom() {
-				var maxLab = null;
+				// 遍历所有「最大输出」label：每张展开的卡各注入一个 headroom
 				var labels = $$("label");
 				for (var i = 0; i < labels.length; i++) {
-					if ((labels[i].textContent || "").indexOf("最大输出") !== -1) { maxLab = labels[i]; break; }
-				}
-				if (!maxLab) return;
-				var container = maxLab.parentElement;
-				var scope = container || document;
-				var existing = scope.querySelector("." + MK + "_headroom") ||
-					document.querySelector("." + MK + "_headroom");
-				if (existing) {
-					var hrInp = existing.querySelector("." + MK + "_headroomIn");
-					if (hrInp && headroomLoaded && !hrInp.dataset.userDirty) {
-						var mid = findModelId(scope) || findModelId(document);
-						hrInp.placeholder = String(headroomLoaded ? headroomDefault : 65536);
-						if (mid) {
-							var v = lookupHeadroom(mid);
-							hrInp.value = v === null || v === undefined ? "" : String(v);
+					if ((labels[i].textContent || "").indexOf("最大输出") === -1) continue;
+					var maxLab = labels[i];
+					var container = maxLab.parentElement;
+					if (!container) continue;
+					var existing = container.querySelector("." + MK + "_headroom");
+					if (existing) {
+						var hrInp = existing.querySelector("." + MK + "_headroomIn");
+						if (hrInp && headroomLoaded && !hrInp.dataset.userDirty) {
+							var mid = findModelId(cardScope(maxLab)) || findModelId(document);
+							hrInp.placeholder = String(headroomLoaded ? headroomDefault : 65536);
+							if (mid) {
+								var v = lookupHeadroom(mid);
+								hrInp.value = v === null || v === undefined ? "" : String(v);
+							}
 						}
+						continue;
 					}
-					return;
+					var clone = maxLab.cloneNode(true);
+					// 标记类必须在克隆体上，去重检查靠它找到已注入的字段
+					clone.className = (clone.className ? clone.className + " " : "") + MK + "_headroom";
+					var span = clone.querySelector("span");
+					if (span) span.textContent = "headroom";
+					var inp = clone.querySelector("input");
+					if (!inp) continue;
+					inp.className = (inp.className ? inp.className + " " : "") + MK + "_headroomIn";
+					inp.value = "";
+					inp.placeholder = String(headroomLoaded ? headroomDefault : 65536);
+					inp.title = "压缩触发前为模型输出预留的 token 空间；留空 = 用默认值 " + (headroomLoaded ? headroomDefault : 65536);
+					var mid0 = findModelId(cardScope(maxLab));
+					var v0 = lookupHeadroom(mid0);
+					inp.value = (v0 !== null && v0 !== undefined) ? String(v0) : "";
+					inp.addEventListener("input", function () { inp.dataset.userDirty = "1"; });
+					container.insertBefore(clone, maxLab.nextSibling);
+					container.style.gridTemplateColumns = "repeat(3, minmax(0,1fr))";
+					container.style.columnGap = "16px";
 				}
-				if (!container) return;
-				var clone = maxLab.cloneNode(true);
-				// 标记类必须在克隆体上，去重检查靠它找到已注入的字段
-				clone.className = (clone.className ? clone.className + " " : "") + MK + "_headroom";
-				var span = clone.querySelector("span");
-				if (span) span.textContent = "headroom";
-				var inp = clone.querySelector("input");
-				if (!inp) return;
-				inp.className = (inp.className ? inp.className + " " : "") + MK + "_headroomIn";
-				inp.value = "";
-				inp.placeholder = String(headroomLoaded ? headroomDefault : 65536);
-				inp.title = "压缩触发前为模型输出预留的 token 空间；留空 = 用默认值 " + (headroomLoaded ? headroomDefault : 65536);
-				var mid0 = findModelId(scope);
-				var v0 = lookupHeadroom(mid0);
-				inp.value = (v0 !== null && v0 !== undefined) ? String(v0) : "";
-				inp.addEventListener("input", function () { inp.dataset.userDirty = "1"; });
-				container.insertBefore(clone, maxLab.nextSibling);
-				container.style.gridTemplateColumns = "repeat(3, minmax(0,1fr))";
-				container.style.columnGap = "16px";
 			}
 
 			function saveHeadroomFields() {
@@ -2146,7 +2175,7 @@ function __archiveFactory(require) {
 				if (inputs.length === 0) return;
 				for (var i = 0; i < inputs.length; i++) {
 					(function (hrInp) {
-						var row = hrInp.closest("[class*='rowCard']") || hrInp.closest("div");
+						var row = cardScope(hrInp);
 						var mid = findModelId(row) || findModelId(document);
 						if (!mid) { toast("headroom 保存失败：找不到模型 ID"); return; }
 						var raw = (hrInp.value || "").trim();
@@ -2227,11 +2256,11 @@ function __archiveFactory(require) {
 					}
 					msgs.push("图片 " + (hasImg ? "✓" : "✗"));
 				}
-				var imgInput = document.querySelector("." + MK + "_imgCntIn");
-				if (imgInput && hasImg && maxImages) {
-					imgInput.value = String(maxImages);
-					msgs.push("数量: " + maxImages);
+				var imgInputs = $$("." + MK + "_imgCntIn");
+				for (var q = 0; q < imgInputs.length; q++) {
+					if (hasImg && maxImages) imgInputs[q].value = String(maxImages);
 				}
+				if (imgInputs.length && hasImg && maxImages) msgs.push("数量: " + maxImages);
 				var labels = $$("label, [class*='label']", container);
 				for (var i = 0; i < labels.length; i++) {
 					if (labels[i].textContent.indexOf("推理等级") !== -1) {
@@ -2280,8 +2309,10 @@ function __archiveFactory(require) {
 										var c = document.querySelector('[class*="ModelCard"], [class*="modelCard"], [class*="card"]');
 										var msgs = applyProbe(c || document.body, info, cfg.maxImages);
 										injectImageCount();
-										var inp = document.querySelector("." + MK + "_imgCntIn");
-										if (inp && cfg.maxImages) inp.value = String(cfg.maxImages);
+										var inps = $$("." + MK + "_imgCntIn");
+										for (var q = 0; q < inps.length; q++) {
+											if (cfg.maxImages) inps[q].value = String(cfg.maxImages);
+										}
 										if (msgs.length) toast("已自动填充: " + msgs.join(", "));
 									});
 								});
@@ -2304,10 +2335,13 @@ function __archiveFactory(require) {
 					injectHeadroom();
 					// 编辑器可见时，数据超过 5s 自动重取，保证重开页面/外部改动后显示新值
 					if (headroomLoaded && Date.now() - headroomFetchedAt > 5000) fetchHeadroom();
-					var inp = document.querySelector("." + MK + "_imgCntIn");
-					if (inp && !inp.dataset.filled && configLoaded && configMaxImages) {
-						inp.value = String(configMaxImages);
-						inp.dataset.filled = "1";
+					var inps = $$("." + MK + "_imgCntIn");
+					for (var q = 0; q < inps.length; q++) {
+						var inp = inps[q];
+						if (!inp.dataset.filled && configLoaded && configMaxImages) {
+							inp.value = String(configMaxImages);
+							inp.dataset.filled = "1";
+						}
 					}
 				}
 				patchFetchBtn();
@@ -2324,10 +2358,13 @@ function __archiveFactory(require) {
 							}
 						}
 						configLoaded = true;
-						var inp = document.querySelector("." + MK + "_imgCntIn");
-						if (inp && configMaxImages) {
-							inp.value = String(configMaxImages);
-							inp.dataset.filled = "1";
+						var inps = $$("." + MK + "_imgCntIn");
+						for (var q = 0; q < inps.length; q++) {
+							var inp = inps[q];
+							if (configMaxImages) {
+								inp.value = String(configMaxImages);
+								inp.dataset.filled = "1";
+							}
 						}
 					})
 					.catch(function () {
@@ -2352,10 +2389,10 @@ function __archiveFactory(require) {
 					if (!btn || btn === document.body) return;
 					var txt = (btn.textContent || "").trim();
 					if (txt !== "保存" && txt !== "Save" && txt !== "Apply") return;
-					var imgInp = document.querySelector("." + MK + "_imgCntIn");
-					if (imgInp) {
-						var val = parseInt(imgInp.value, 10);
-						if (val && val >= 1) saveMaxImages(val);
+					var imgInps = $$("." + MK + "_imgCntIn");
+					for (var q = 0; q < imgInps.length; q++) {
+						var val = parseInt(imgInps[q].value, 10);
+						if (val && val >= 1) { saveMaxImages(val); break; }
 					}
 					saveHeadroomFields();
 				}, true);

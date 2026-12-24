@@ -232,18 +232,13 @@ async function handleApi(server, request, response) {
 		// (lib/host.js); without proxying them here, remote browsers (phone)
 		// hit the 404 fallback below and the features silently break (voice
 		// settings "not found", model editor probe dead, share/session menus 404).
-		if (path.startsWith("/settings/") || path.startsWith("/img-gen")
-			|| path === "/asr" || path === "/asr-settings" || path.startsWith("/asr-models")
-			|| path === "/general"
-			|| path === "/probe-model" || path === "/file-content"
-			|| path === "/session/rename" || path === "/session/export" || path === "/session/delete"
-			|| path === "/restart") {
-			let target;
-			try {
-				target = await server.resolveTarget();
-			} catch {
-				target = void 0;
-			}
+			if (path.startsWith("/settings/") || path.startsWith("/img-gen")
+				|| path === "/asr" || path === "/asr-settings" || path.startsWith("/asr-models")
+				|| path === "/general"
+				|| path === "/probe-model" || path === "/file-content"
+				|| path === "/session/rename" || path === "/session/export" || path === "/session/delete"
+				|| path === "/restart") {
+			const target = await holdResolveTarget(() => server.resolveTarget(), request, () => {});
 			if (target === void 0) {
 				writeJson(response, 503, { error: "DSH host not ready" });
 				return;
@@ -626,6 +621,37 @@ function upstreamHeaders(request, target) {
 	headers.cookie = target.cookie;
 	return headers;
 }
+/**
+ * Hold-and-wait around resolveTarget. Right after a restart, 8998 rebinds
+ * ~2s before 8999's web entry advertises its launch token; a page navigation
+ * landing in that window used to get the dead 503 text page. Instead, retry
+ * every intervalMs up to holdMs so the request waits out the window and the
+ * real page goes through; a genuinely dead host still errors after the
+ * budget. Stops early if the client disconnects.
+ */
+async function holdResolveTarget(resolveTarget, request, log, holdMs = 15000, intervalMs = 500) {
+	const deadline = Date.now() + holdMs;
+	let held = false;
+	for (;;) {
+		let target;
+		try {
+			target = await resolveTarget();
+		} catch (error) {
+			if (!held) {
+				held = true;
+				log(`upstream not ready (${error instanceof Error ? error.message : String(error)}); holding request up to ${holdMs / 1000}s`);
+			}
+			target = void 0;
+		}
+		if (target !== void 0) return target;
+		if (request.destroyed || Date.now() >= deadline) {
+			if (held && !request.destroyed) log(`upstream still not ready after ${holdMs / 1000}s hold; giving up`);
+			return void 0;
+		}
+		await new Promise((resolve) => setTimeout(resolve, intervalMs));
+	}
+}
+
 /** Forward one HTTP request, streaming both directions. */
 function forwardHttp(request, response, target) {
 	const upstream = http.request({
@@ -1145,13 +1171,11 @@ var RemoteAccessServer = class {
 				this.redirect(response, `${LOGIN_PATH}?next=${encodeURIComponent(`${url.pathname}${url.search}`)}`);
 				return;
 			}
-			let target;
-			try {
-				target = await this.resolveTarget();
-			} catch (error) {
-				this.options.log(`HTTP forward failed: ${error instanceof Error ? error.message : String(error)}`);
-				target = void 0;
-			}
+			const target = await holdResolveTarget(
+				() => this.resolveTarget(),
+				request,
+				(message) => this.options.log(message),
+			);
 			if (target === void 0) {
 				this.text(response, 503, "本地 DSH 尚未就绪");
 				return;
