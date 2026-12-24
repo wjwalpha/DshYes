@@ -185,6 +185,7 @@ window.__ModuleLoader__.load({
 			const baseId = (0, react.useId)();
 			const [enterSends, setEnterSends] = (0, react.useState)(false);
 			const [archiveWs, setArchiveWs] = (0, react.useState)(true);
+			const [archNotice, setArchNotice] = (0, react.useState)("");
 			const [generalReady, setGeneralReady] = (0, react.useState)(false);
 			const [haEnabled, setHaEnabled] = (0, react.useState)(false);
 			const [haBaseUrl, setHaBaseUrl] = (0, react.useState)("");
@@ -271,8 +272,16 @@ window.__ModuleLoader__.load({
 				const next = !archiveWs;
 				setArchiveWs(next);
 				generalSave({ archiveWorkspaceEnabled: next }).then((v) => {
-					if (v && v.ok) setArchiveWs(v.archiveWorkspaceEnabled !== false);
-				}, () => setArchiveWs(!next));
+					if (v && v.ok) {
+						setArchiveWs(v.archiveWorkspaceEnabled !== false);
+						setArchNotice(t("archiveWsSaved"));
+					} else {
+						setArchiveWs(!next);
+					}
+				}, () => {
+					setArchiveWs(!next);
+					setArchNotice("");
+				});
 			};
 			const saveHa = (patch) => {
 				return generalSave(patch).then((v) => {
@@ -602,10 +611,19 @@ window.__ModuleLoader__.load({
 						className: SettingsTab_module_css_default.card,
 						"aria-labelledby": `${baseId}-enter`,
 						children: [
-							/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
-								className: SettingsTab_module_css_default.cardTitle,
-								id: `${baseId}-enter`,
-								children: t("enterKeyTitle")
+							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+								className: SettingsTab_module_css_default.cardTitleRow,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
+										className: SettingsTab_module_css_default.cardTitle,
+										id: `${baseId}-enter`,
+										children: t("enterKeyTitle")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+										className: enterSends ? SettingsTab_module_css_default.badgeOn : SettingsTab_module_css_default.badgeOff,
+										children: enterSends ? t("badgeOn") : t("badgeOff")
+									})
+								]
 							}),
 							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("p", {
 								className: SettingsTab_module_css_default.statusRow,
@@ -634,10 +652,19 @@ window.__ModuleLoader__.load({
 						className: SettingsTab_module_css_default.card,
 						"aria-labelledby": `${baseId}-archivews`,
 						children: [
-							/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
-								className: SettingsTab_module_css_default.cardTitle,
-								id: `${baseId}-archivews`,
-								children: t("archiveWsTitle")
+							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+								className: SettingsTab_module_css_default.cardTitleRow,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
+										className: SettingsTab_module_css_default.cardTitle,
+										id: `${baseId}-archivews`,
+										children: t("archiveWsTitle")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+										className: archiveWs ? SettingsTab_module_css_default.badgeOn : SettingsTab_module_css_default.badgeOff,
+										children: archiveWs ? t("badgeOn") : t("badgeOff")
+									})
+								]
 							}),
 							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("p", {
 								className: SettingsTab_module_css_default.statusRow,
@@ -659,9 +686,96 @@ window.__ModuleLoader__.load({
 										})
 									})
 								]
-							})
+							}),
+							archNotice ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+								className: SettingsTab_module_css_default.noticeOk,
+								role: "status",
+								children: archNotice
+							}) : null
 						]
 					}),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
+						className: SettingsTab_module_css_default.card,
+						"aria-labelledby": `${baseId}-tmeet`,
+						children: [
+							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+								className: SettingsTab_module_css_default.cardTitleRow,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
+										className: SettingsTab_module_css_default.cardTitle,
+										id: `${baseId}-tmeet`,
+										children: t("tmeetFeatureTitle")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+										className: tmEnabled ? SettingsTab_module_css_default.badgeOn : SettingsTab_module_css_default.badgeOff,
+										children: tmEnabled ? t("tmeetFeatureOn") : t("tmeetFeatureOff")
+									})
+								]
+							}),
+							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("p", {
+								className: SettingsTab_module_css_default.statusRow,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+										children: t("tmeetFeatureHint")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("button", {
+										"aria-checked": tmEnabled,
+										"aria-label": t("tmeetFeatureEnabled"),
+										className: SettingsTab_module_css_default.switch,
+										disabled: tmBusy || !tmReady,
+										onClick: toggleTm,
+										role: "switch",
+										type: "button",
+										children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+											className: SettingsTab_module_css_default.switchKnob,
+											"aria-hidden": "true"
+										})
+									})
+								]
+							}),
+							tmConfirm ? /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+								className: SettingsTab_module_css_default.statusWarn,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+										className: SettingsTab_module_css_default.hint,
+										children: t("tmeetFeatureConfirmDesc")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
+										className: SettingsTab_module_css_default.passwordRow,
+										children: [
+											/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+												className: SettingsTab_module_css_default.primary,
+												disabled: tmBusy,
+												onClick: confirmTmOff,
+												type: "button",
+												children: tmBusy ? t("saving") : t("tmeetFeatureConfirm")
+											}),
+											/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+												className: SettingsTab_module_css_default.secondary,
+												disabled: tmBusy,
+												onClick: () => setTmConfirm(false),
+												type: "button",
+												children: t("tmeetFeatureCancel")
+											})
+										]
+									})
+								]
+							}) : null
+						]
+					}),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
+						className: SettingsTab_module_css_default.divider,
+						"aria-hidden": true
+					}),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h3", {
+						className: SettingsTab_module_css_default.cardTitle,
+						children: t("remoteTitle")
+					}),
+					loadError !== void 0 ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
+						className: SettingsTab_module_css_default.statusError,
+						role: "alert",
+						children: t("loadFailed", { error: loadError })
+					}) : null,
 					/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
 						className: SettingsTab_module_css_default.card,
 						"aria-labelledby": `${baseId}-homeassistant`,
@@ -794,88 +908,6 @@ window.__ModuleLoader__.load({
 							] : null
 						]
 					}),
-					/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
-						className: SettingsTab_module_css_default.card,
-						"aria-labelledby": `${baseId}-tmeet`,
-						children: [
-							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-								className: SettingsTab_module_css_default.cardTitleRow,
-								children: [
-									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
-										className: SettingsTab_module_css_default.cardTitle,
-										id: `${baseId}-tmeet`,
-										children: t("tmeetFeatureTitle")
-									}),
-									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-										className: tmEnabled ? SettingsTab_module_css_default.badgeOn : SettingsTab_module_css_default.badgeOff,
-										children: tmEnabled ? t("tmeetFeatureOn") : t("tmeetFeatureOff")
-									})
-								]
-							}),
-							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("p", {
-								className: SettingsTab_module_css_default.statusRow,
-								children: [
-									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-										children: t("tmeetFeatureHint")
-									}),
-									/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("button", {
-										"aria-checked": tmEnabled,
-										"aria-label": t("tmeetFeatureEnabled"),
-										className: SettingsTab_module_css_default.switch,
-										disabled: tmBusy || !tmReady,
-										onClick: toggleTm,
-										role: "switch",
-										type: "button",
-										children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
-											className: SettingsTab_module_css_default.switchKnob,
-											"aria-hidden": "true"
-										})
-									})
-								]
-							}),
-							tmConfirm ? /* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-								className: SettingsTab_module_css_default.statusWarn,
-								children: [
-									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
-										className: SettingsTab_module_css_default.hint,
-										children: t("tmeetFeatureConfirmDesc")
-									}),
-									/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("div", {
-										className: SettingsTab_module_css_default.passwordRow,
-										children: [
-											/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-												className: SettingsTab_module_css_default.primary,
-												disabled: tmBusy,
-												onClick: confirmTmOff,
-												type: "button",
-												children: tmBusy ? t("saving") : t("tmeetFeatureConfirm")
-											}),
-											/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
-												className: SettingsTab_module_css_default.secondary,
-												disabled: tmBusy,
-												onClick: () => setTmConfirm(false),
-												type: "button",
-												children: t("tmeetFeatureCancel")
-											})
-										]
-									})
-								]
-							}) : null
-						]
-					}),
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("div", {
-						className: SettingsTab_module_css_default.divider,
-						"aria-hidden": true
-					}),
-					/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h3", {
-						className: SettingsTab_module_css_default.cardTitle,
-						children: t("remoteTitle")
-					}),
-					loadError !== void 0 ? /* @__PURE__ */ (0, react_jsx_runtime.jsx)("p", {
-						className: SettingsTab_module_css_default.statusError,
-						role: "alert",
-						children: t("loadFailed", { error: loadError })
-					}) : null,
 					/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
 						className: SettingsTab_module_css_default.card,
 						"aria-labelledby": `${baseId}-config`,
@@ -1463,6 +1495,9 @@ window.__ModuleLoader__.load({
 			enterKeyHint: "手机上输入框的回车键行为：开启 = 直接发送消息；关闭 = 换行（用发送按钮提交）。",
 			archiveWsTitle: "工作区增强",
 			archiveWsHint: "开启 = 启用本插件的工作区层（归档、收藏、跨工作区移动等）；关闭 = 使用 DSH 原版工作区。保存后重启 DSH 并刷新页面生效。",
+			badgeOn: "已开启",
+			badgeOff: "已关闭",
+			archiveWsSaved: "已保存。重启 DSH 并刷新页面后生效。",
 			compactionRatioTitle: "压缩比例",
 			compactionRatioLabel: "比例（%）",
 			compactionRatioHint: "上下文用到这个百分比就触发压缩。全局生效，对所有模型。默认 80；保存后重启 DSH 生效。",
@@ -1596,6 +1631,9 @@ window.__ModuleLoader__.load({
 			enterKeyHint: "What the on-screen Enter key does in the composer on phones: on = send the message; off = insert a newline (use the send button).",
 			archiveWsTitle: "Workspace enhancements",
 			archiveWsHint: "On = enable this plugin's workspace layer (archive, favorites, cross-workspace moves); off = stock DSH workspaces. Restart DSH and reload the page after saving.",
+			badgeOn: "On",
+			badgeOff: "Off",
+			archiveWsSaved: "Saved. Restart DSH and reload the page to take effect.",
 			compactionRatioTitle: "Compaction ratio",
 			compactionRatioLabel: "Ratio (%)",
 			compactionRatioHint: "Triggers compaction when context usage reaches this percentage. Global, applies to every model. Default 80; saving takes effect after a DSH restart.",
