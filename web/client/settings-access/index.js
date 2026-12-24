@@ -2,6 +2,7 @@
 		function RemoteAccessSection({ t, load, configure, setPassword, generalLoad, generalSave }) {
 			const baseId = (0, react.useId)();
 			const [enterSends, setEnterSends] = (0, react.useState)(false);
+			const [archiveWs, setArchiveWs] = (0, react.useState)(true);
 			const [generalReady, setGeneralReady] = (0, react.useState)(false);
 			const [haEnabled, setHaEnabled] = (0, react.useState)(false);
 			const [haBaseUrl, setHaBaseUrl] = (0, react.useState)("");
@@ -18,6 +19,7 @@
 				generalLoad().then((v) => {
 					if (live) {
 						setEnterSends(v.enterSends === true);
+						setArchiveWs(v.archiveWorkspaceEnabled !== false);
 						setHaEnabled(v.haEnabled === true);
 						setHaBaseUrl(typeof v.haBaseUrl === "string" ? v.haBaseUrl : "");
 						setHaToken(typeof v.haToken === "string" ? v.haToken : "");
@@ -82,6 +84,13 @@
 				generalSave({ enterSends: next }).then((v) => {
 					if (v && v.ok) setEnterSends(v.enterSends === true);
 				}, () => void 0);
+			};
+			const toggleArchiveWs = () => {
+				const next = !archiveWs;
+				setArchiveWs(next);
+				generalSave({ archiveWorkspaceEnabled: next }).then((v) => {
+					if (v && v.ok) setArchiveWs(v.archiveWorkspaceEnabled !== false);
+				}, () => setArchiveWs(!next));
 			};
 			const saveHa = (patch) => {
 				return generalSave(patch).then((v) => {
@@ -430,6 +439,38 @@
 										className: SettingsTab_module_css_default.switch,
 										disabled: !generalReady,
 										onClick: toggleEnter,
+										children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+											className: SettingsTab_module_css_default.switchKnob,
+											"aria-hidden": "true"
+										})
+									})
+								]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
+						className: SettingsTab_module_css_default.card,
+						"aria-labelledby": `${baseId}-archivews`,
+						children: [
+							/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
+								className: SettingsTab_module_css_default.cardTitle,
+								id: `${baseId}-archivews`,
+								children: t("archiveWsTitle")
+							}),
+							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("p", {
+								className: SettingsTab_module_css_default.statusRow,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+										children: t("archiveWsHint")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+										type: "button",
+										role: "switch",
+										"aria-checked": archiveWs,
+										"aria-label": t("archiveWsTitle"),
+										className: SettingsTab_module_css_default.switch,
+										disabled: !generalReady,
+										onClick: toggleArchiveWs,
 										children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 											className: SettingsTab_module_css_default.switchKnob,
 											"aria-hidden": "true"

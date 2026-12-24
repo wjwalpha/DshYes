@@ -46,7 +46,7 @@ import {
   remotePortFromState,
   createProxyHandler,
 } from "./lan/index.js";
-import { generalHandler } from "./settings/index.js";
+import { generalHandler, readGeneralSettings } from "./settings/index.js";
 import { createSettingsHandler, createProbeModelHandler } from "./provider-editor/index.js";
 import { createAsrSettingsHandler, createAsrModelsHandler, createAsrHandler } from "./voice/index.js";
 import { createImgGenHandler } from "./imggen/index.js";
@@ -246,7 +246,7 @@ export async function apply(ctx) {
   }
   let archiveDispose = null;
   try {
-    archiveDispose = await archiveApply(ctx);
+    if (readGeneralSettings().archiveWorkspaceEnabled !== false) archiveDispose = await archiveApply(ctx);
   } catch (err) {
     console.error("[dshyes] archive-manager apply failed:", err);
   }

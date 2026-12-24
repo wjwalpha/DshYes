@@ -79,7 +79,12 @@
 			// dshyes's own registration (settings, locale, mic slot, etc.) stays synchronous.
 			try { _dshyesApply(ctx); } catch (e) { console.error("[dshyes] apply error:", e); }
 			var archiveDispose = null;
-			try { archiveDispose = await (__archiveApply ? __archiveApply(ctx) : null); }
+			var __archWsOn = true;
+			try {
+				var __gw = (typeof request === "function") ? await request("/general") : null;
+				if (__gw && __gw.archiveWorkspaceEnabled === false) __archWsOn = false;
+			} catch (e) { /* fetch failed: keep enhanced workspace */ }
+			try { archiveDispose = await ((__archiveApply && __archWsOn) ? __archiveApply(ctx) : null); }
 			catch (e) { console.error("[dshyes] archive apply error:", e); }
 			return async function () {
 				try { if (typeof archiveDispose === "function") await archiveDispose(); } catch (e) {}

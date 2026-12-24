@@ -184,6 +184,7 @@ window.__ModuleLoader__.load({
 		function RemoteAccessSection({ t, load, configure, setPassword, generalLoad, generalSave }) {
 			const baseId = (0, react.useId)();
 			const [enterSends, setEnterSends] = (0, react.useState)(false);
+			const [archiveWs, setArchiveWs] = (0, react.useState)(true);
 			const [generalReady, setGeneralReady] = (0, react.useState)(false);
 			const [haEnabled, setHaEnabled] = (0, react.useState)(false);
 			const [haBaseUrl, setHaBaseUrl] = (0, react.useState)("");
@@ -200,6 +201,7 @@ window.__ModuleLoader__.load({
 				generalLoad().then((v) => {
 					if (live) {
 						setEnterSends(v.enterSends === true);
+						setArchiveWs(v.archiveWorkspaceEnabled !== false);
 						setHaEnabled(v.haEnabled === true);
 						setHaBaseUrl(typeof v.haBaseUrl === "string" ? v.haBaseUrl : "");
 						setHaToken(typeof v.haToken === "string" ? v.haToken : "");
@@ -264,6 +266,13 @@ window.__ModuleLoader__.load({
 				generalSave({ enterSends: next }).then((v) => {
 					if (v && v.ok) setEnterSends(v.enterSends === true);
 				}, () => void 0);
+			};
+			const toggleArchiveWs = () => {
+				const next = !archiveWs;
+				setArchiveWs(next);
+				generalSave({ archiveWorkspaceEnabled: next }).then((v) => {
+					if (v && v.ok) setArchiveWs(v.archiveWorkspaceEnabled !== false);
+				}, () => setArchiveWs(!next));
 			};
 			const saveHa = (patch) => {
 				return generalSave(patch).then((v) => {
@@ -612,6 +621,38 @@ window.__ModuleLoader__.load({
 										className: SettingsTab_module_css_default.switch,
 										disabled: !generalReady,
 										onClick: toggleEnter,
+										children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+											className: SettingsTab_module_css_default.switchKnob,
+											"aria-hidden": "true"
+										})
+									})
+								]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("section", {
+						className: SettingsTab_module_css_default.card,
+						"aria-labelledby": `${baseId}-archivews`,
+						children: [
+							/* @__PURE__ */ (0, react_jsx_runtime.jsx)("h4", {
+								className: SettingsTab_module_css_default.cardTitle,
+								id: `${baseId}-archivews`,
+								children: t("archiveWsTitle")
+							}),
+							/* @__PURE__ */ (0, react_jsx_runtime.jsxs)("p", {
+								className: SettingsTab_module_css_default.statusRow,
+								children: [
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
+										children: t("archiveWsHint")
+									}),
+									/* @__PURE__ */ (0, react_jsx_runtime.jsx)("button", {
+										type: "button",
+										role: "switch",
+										"aria-checked": archiveWs,
+										"aria-label": t("archiveWsTitle"),
+										className: SettingsTab_module_css_default.switch,
+										disabled: !generalReady,
+										onClick: toggleArchiveWs,
 										children: /* @__PURE__ */ (0, react_jsx_runtime.jsx)("span", {
 											className: SettingsTab_module_css_default.switchKnob,
 											"aria-hidden": "true"
@@ -1420,6 +1461,8 @@ window.__ModuleLoader__.load({
 			remoteTitle: "远程配置",
 			enterKeyTitle: "键盘回车键",
 			enterKeyHint: "手机上输入框的回车键行为：开启 = 直接发送消息；关闭 = 换行（用发送按钮提交）。",
+			archiveWsTitle: "工作区增强",
+			archiveWsHint: "开启 = 启用本插件的工作区层（归档、收藏、跨工作区移动等）；关闭 = 使用 DSH 原版工作区。保存后重启 DSH 并刷新页面生效。",
 			compactionRatioTitle: "压缩比例",
 			compactionRatioLabel: "比例（%）",
 			compactionRatioHint: "上下文用到这个百分比就触发压缩。全局生效，对所有模型。默认 80；保存后重启 DSH 生效。",
@@ -1551,6 +1594,8 @@ window.__ModuleLoader__.load({
 			remoteTitle: "Remote settings",
 			enterKeyTitle: "Keyboard Enter key",
 			enterKeyHint: "What the on-screen Enter key does in the composer on phones: on = send the message; off = insert a newline (use the send button).",
+			archiveWsTitle: "Workspace enhancements",
+			archiveWsHint: "On = enable this plugin's workspace layer (archive, favorites, cross-workspace moves); off = stock DSH workspaces. Restart DSH and reload the page after saving.",
 			compactionRatioTitle: "Compaction ratio",
 			compactionRatioLabel: "Ratio (%)",
 			compactionRatioHint: "Triggers compaction when context usage reaches this percentage. Global, applies to every model. Default 80; saving takes effect after a DSH restart.",
@@ -21207,7 +21252,12 @@ function initTmeet(ctx) {
 			// dshyes's own registration (settings, locale, mic slot, etc.) stays synchronous.
 			try { _dshyesApply(ctx); } catch (e) { console.error("[dshyes] apply error:", e); }
 			var archiveDispose = null;
-			try { archiveDispose = await (__archiveApply ? __archiveApply(ctx) : null); }
+			var __archWsOn = true;
+			try {
+				var __gw = (typeof request === "function") ? await request("/general") : null;
+				if (__gw && __gw.archiveWorkspaceEnabled === false) __archWsOn = false;
+			} catch (e) { /* fetch failed: keep enhanced workspace */ }
+			try { archiveDispose = await ((__archiveApply && __archWsOn) ? __archiveApply(ctx) : null); }
 			catch (e) { console.error("[dshyes] archive apply error:", e); }
 			return async function () {
 				try { if (typeof archiveDispose === "function") await archiveDispose(); } catch (e) {}
