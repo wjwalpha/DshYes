@@ -70,16 +70,41 @@ function shInherit(cmd) {
   }
 }
 
+/** Known flags; `--port=<n>` style is accepted as well as `--port <n>`. */
+const FLAG_VALUES = new Set(["--port", "--bind", "--session"]);
+const FLAG_BOOLEANS = new Set(["--force", "--unit-only"]);
+/** Flags the command dispatcher handles itself. */
+const FLAG_PASSTHROUGH = new Set(["-h", "--help"]);
+
 function parseArgs(argv) {
   const opts = { _: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === "--port") opts.port = argv[++i];
-    else if (a === "--bind") opts.bind = argv[++i];
-    else if (a === "--force") opts.force = true;
-    else if (a === "--unit-only") opts.unitOnly = true;
-    else if (a === "--session") opts.session = argv[++i];
-    else opts._.push(a);
+    const eq = a.startsWith("-") ? a.indexOf("=") : -1;
+    const name = eq > 0 ? a.slice(0, eq) : a;
+    const inline = eq > 0 ? a.slice(eq + 1) : null;
+    if (FLAG_PASSTHROUGH.has(a) || FLAG_VALUES.has(name) || FLAG_BOOLEANS.has(name)) {
+      // `--port 8998` and `--port=8998` mean the same thing.
+      const value = inline !== null ? inline : argv[++i];
+      if (FLAG_PASSTHROUGH.has(a)) { opts._.push(a); continue; }
+      if (FLAG_BOOLEANS.has(name)) opts[name.slice(2)] = true;
+      else if (value === undefined) {
+        console.error(`✗ ${name} 缺少取值`);
+        process.exit(1);
+      } else opts[name.slice(2)] = value;
+      continue;
+    }
+    // Anything dash-like that is not a known flag: refuse instead of
+    // silently ignoring it (a pasted "—-port" fell back to the default
+    // port and installed on 3080/3081 while the pilot asked for 8998).
+    // Catch look-alike dashes too (pasted "—-port" uses U+2014 + hyphen).
+    if (a.startsWith("-") || /[\u2010-\u2015\u2212]/.test(a.slice(0, 2))) {
+      const bad = [...a].map((ch) => "U+" + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")).join(" ");
+      console.error(`✗ 未知参数: ${a}（${bad}）`);
+      console.error(`  只认 ASCII 连字符 -，例如 --port 8998；全角/长破折号会失效。`);
+      process.exit(1);
+    }
+    opts._.push(a);
   }
   return opts;
 }
