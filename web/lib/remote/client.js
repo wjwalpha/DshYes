@@ -2499,7 +2499,9 @@ function __archiveFactory(require) {
 			if (!isIOS || !window.visualViewport) return;
 			var cleanup = null;
 			function findComposer() {
-				return document.querySelector('[data-slot="conversation-input"]')
+				// 0.4.0: the composer contenteditable carries [data-composer-input];
+				// the old [data-slot="conversation-input"] no longer exists.
+				return document.querySelector('[data-composer-input]')?.closest('[class*="composer"]')
 					|| document.querySelector('[class*="composer"] [contenteditable="true"]')?.closest('[class*="composer"]')
 					|| document.querySelector('[contenteditable="true"]')?.closest('form, [class*="input"], [class*="composer"]');
 			}
@@ -3346,17 +3348,16 @@ function __archiveFactory(require) {
 			var menu = null;
 
 			function findSessionItems() {
-				return document.querySelectorAll('[data-session-id], [class*="session-item"], [class*="SessionItem"], [class*="sessionRow"], [role="menuitem"][class*="session"]');
+				return document.querySelectorAll('[class*="session-item"], [class*="SessionItem"], [class*="sessionRow"], [role="menuitem"][class*="session"]');
 			}
-			// The host's real row is [class*="sessionRow"] (hashed CSS module,
-			// e.g. YDXeBa_sessionRow) carrying data-row-key="session:<id>";
-			// [data-session-id] alone is the display:none star slot inside the
-			// row, so closest() on it never matches a touch target.
-			var SESSION_HIT = '[data-session-id], [class*="session-item"], [class*="SessionItem"], [class*="sessionRow"]';
+			// The host's row is [class*="sessionRow"] (hashed CSS module, e.g.
+			// YDXeBa_sessionRow) carrying data-row-key="session:<id>" — the only
+			// stable identity; 0.4.0 has no data-session-id anywhere.
+			var SESSION_HIT = '[class*="session-item"], [class*="SessionItem"], [class*="sessionRow"]';
 			function sessionIdOf(item) {
 				var key = item.getAttribute("data-row-key") || "";
 				if (key.startsWith("session:")) return key.slice("session:".length);
-				return item.getAttribute("data-session-id") || "";
+				return "";
 			}
 			function createMenu(x, y, sessionId, label) {
 				removeMenu();

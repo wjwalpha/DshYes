@@ -4,7 +4,9 @@
 			if (!isIOS || !window.visualViewport) return;
 			var cleanup = null;
 			function findComposer() {
-				return document.querySelector('[data-slot="conversation-input"]')
+				// 0.4.0: the composer contenteditable carries [data-composer-input];
+				// the old [data-slot="conversation-input"] no longer exists.
+				return document.querySelector('[data-composer-input]')?.closest('[class*="composer"]')
 					|| document.querySelector('[class*="composer"] [contenteditable="true"]')?.closest('[class*="composer"]')
 					|| document.querySelector('[contenteditable="true"]')?.closest('form, [class*="input"], [class*="composer"]');
 			}

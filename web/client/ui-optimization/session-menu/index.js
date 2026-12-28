@@ -4,17 +4,16 @@
 			var menu = null;
 
 			function findSessionItems() {
-				return document.querySelectorAll('[data-session-id], [class*="session-item"], [class*="SessionItem"], [class*="sessionRow"], [role="menuitem"][class*="session"]');
+				return document.querySelectorAll('[class*="session-item"], [class*="SessionItem"], [class*="sessionRow"], [role="menuitem"][class*="session"]');
 			}
-			// The host's real row is [class*="sessionRow"] (hashed CSS module,
-			// e.g. YDXeBa_sessionRow) carrying data-row-key="session:<id>";
-			// [data-session-id] alone is the display:none star slot inside the
-			// row, so closest() on it never matches a touch target.
-			var SESSION_HIT = '[data-session-id], [class*="session-item"], [class*="SessionItem"], [class*="sessionRow"]';
+			// The host's row is [class*="sessionRow"] (hashed CSS module, e.g.
+			// YDXeBa_sessionRow) carrying data-row-key="session:<id>" — the only
+			// stable identity; 0.4.0 has no data-session-id anywhere.
+			var SESSION_HIT = '[class*="session-item"], [class*="SessionItem"], [class*="sessionRow"]';
 			function sessionIdOf(item) {
 				var key = item.getAttribute("data-row-key") || "";
 				if (key.startsWith("session:")) return key.slice("session:".length);
-				return item.getAttribute("data-session-id") || "";
+				return "";
 			}
 			function createMenu(x, y, sessionId, label) {
 				removeMenu();
