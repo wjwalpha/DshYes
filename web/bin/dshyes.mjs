@@ -72,7 +72,10 @@ function shInherit(cmd) {
 
 /** Known flags; `--port=<n>` style is accepted as well as `--port <n>`. */
 const FLAG_VALUES = new Set(["--port", "--bind", "--session"]);
-const FLAG_BOOLEANS = new Set(["--force", "--unit-only"]);
+// `--unit-only` must land on opts.unitOnly: slicing the dashes off yields
+// "unit-only", which no caller reads — that silently re-ran the whole install
+// as root and died on `spawn pnpm ENOENT`.
+const FLAG_BOOLEANS = new Map([["--force", "force"], ["--unit-only", "unitOnly"]]);
 /** Flags the command dispatcher handles itself. */
 const FLAG_PASSTHROUGH = new Set(["-h", "--help"]);
 
@@ -84,11 +87,13 @@ function parseArgs(argv) {
     const name = eq > 0 ? a.slice(0, eq) : a;
     const inline = eq > 0 ? a.slice(eq + 1) : null;
     if (FLAG_PASSTHROUGH.has(a) || FLAG_VALUES.has(name) || FLAG_BOOLEANS.has(name)) {
+      if (FLAG_PASSTHROUGH.has(a)) { opts._.push(a); continue; }
+      // Booleans never consume the next argv slot: `--unit-only --force`
+      // would otherwise swallow --force as a value.
+      if (FLAG_BOOLEANS.has(name)) { opts[FLAG_BOOLEANS.get(name)] = true; continue; }
       // `--port 8998` and `--port=8998` mean the same thing.
       const value = inline !== null ? inline : argv[++i];
-      if (FLAG_PASSTHROUGH.has(a)) { opts._.push(a); continue; }
-      if (FLAG_BOOLEANS.has(name)) opts[name.slice(2)] = true;
-      else if (value === undefined) {
+      if (value === undefined) {
         console.error(`✗ ${name} 缺少取值`);
         process.exit(1);
       } else opts[name.slice(2)] = value;
